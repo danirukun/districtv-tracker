@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import data from './data/districtv.json'
 type P = (typeof data.participants)[number]
-const START = new Date('2026-11-03T00:00:00Z'), END = new Date('2026-11-15T23:59:59Z')
+const START = new Date('2026-11-03T23:00:00Z'), END = new Date('2026-11-15T23:59:59Z') // boarding pass: 03 Nov 3PM PST / 04 Nov 8AM JST; passport expiry 14–15 Nov
 const NONE = 'Unaffiliated / unknown'
 const grp = (p: P) => p.group ?? NONE
 const handle = (p: P) => p.x?.split('/').pop()
@@ -18,24 +18,34 @@ function Avatar({ p, size = 56 }: { p: P; size?: number }) {
     : <img src={p.avatar} alt="" width={size} height={size} loading="lazy" onError={() => setBad(true)} className="object-cover shrink-0 bg-tower" style={{ width: size, height: size }} />
 }
 
-function Card({ p }: { p: P }) {
+function mrz(p: P, i: number) {
+  const up = (x: string | null) => (x ?? 'TBA').toUpperCase().replace(/[^A-Z0-9]+/g, '<')
+  return [`DV2<<NO${String(i + 1).padStart(3, '0')}<<${up(p.vtuber)}<<${up(p.character)}`, `${up(p.group)}<<${up(p.role)}<<${up(p.stream.platform)}`].map(l => (l + '<'.repeat(44)).slice(0, 44))
+}
+function F({ k, v, accent }: { k: string; v: string | null; accent?: boolean }) {
+  return <div className="min-w-0"><dt className="pp-label">{k}</dt><dd className={`truncate font-display font-bold uppercase ${accent ? 'text-[#5B8CFF]' : 'text-white'} ${v ? '' : 'opacity-40'}`}>{v ?? 'TBA'}</dd></div>
+}
+function Card({ p, i }: { p: P; i: number }) {
   const w = watchUrl(p)
-  return <article className="relative bg-white p-3 flex gap-3 outline-card min-w-0">
-    <Avatar p={p} />
-    <div className="min-w-0 flex-1">
-      <div className="font-display font-bold italic text-tower text-[15px] leading-tight truncate">{p.character ?? <span className="text-ink/45 not-italic font-medium">Character TBA</span>}</div>
-      <div className="text-sm truncate">{p.vtuber}</div>
-      <div className="mt-1.5 flex flex-wrap gap-1 text-[11px] font-display font-medium uppercase tracking-wide">
-        <span className="px-1.5 py-0.5 bg-ink/10">{grp(p)}</span>
-        {p.role && <span className="px-1.5 py-0.5 bg-cyan text-ink outline-chip">{p.role}{p.callSign && ` · ${p.callSign}`}</span>}
-        {p.conflicts.length > 0 && <span className="px-1.5 py-0.5 bg-amber-400 text-ink" title={p.conflicts.join('\n')}>Sources differ</span>}
-      </div>
-      <div className="mt-2 flex gap-1.5 text-xs whitespace-nowrap">
-        {w ? <a href={w} target="_blank" rel="noreferrer" className={`${plat[p.stream.platform]} px-2 py-1 font-semibold text-white`} title={p.stream.linkSource}>{p.stream.platform} ↗</a>
-          : <span className="px-2 py-1 bg-ink/10 text-ink/55">Stream unknown</span>}
-        {p.x && <a href={p.x} target="_blank" rel="noreferrer" className="px-2 py-1 bg-ink text-paper font-semibold">@{handle(p)}</a>}
-      </div>
+  return <article className="passport relative text-white min-w-0 overflow-hidden">
+    <div className="flex items-start justify-between px-3 pt-2.5">
+      <span className="pp-logo">DISTRICT<span className="text-white">V</span></span>
+      <span className="pp-label text-right leading-tight">No. {String(i + 1).padStart(3, '0')}<br />Welcome to Los Santos</span>
     </div>
+    <div className="grid grid-cols-[88px_1fr] gap-3 px-3 pt-2">
+      <div className="pp-photo"><Avatar p={p} size={86}  /></div>
+      <dl className="grid grid-cols-1 gap-1.5 text-[13px] min-w-0">
+        <div className="min-w-0"><dt className="pp-label">Name</dt><dd className="font-display font-medium uppercase leading-tight text-[#C9D6FF] break-words">{p.vtuber}<br /><span className={p.character ? '' : 'opacity-40'}>({p.character ?? 'TBA'})</span></dd></div>
+        <div className="grid grid-cols-2 gap-2"><F k="Affiliation" v={p.group} accent /><F k="Occupation" v={p.role ? p.role + (p.callSign ? ` · ${p.callSign}` : '') : null} /></div>
+      </dl>
+    </div>
+    <div className="flex flex-wrap gap-1.5 px-3 pt-2.5 text-xs whitespace-nowrap">
+      {w ? <a href={w} target="_blank" rel="noreferrer" className={`${plat[p.stream.platform]} px-2 py-1 font-semibold`} title={p.stream.linkSource}>Watch on {p.stream.platform} ↗</a>
+        : <span className="px-2 py-1 bg-white/10 text-white/60">Stream TBA</span>}
+      {p.x && <a href={p.x} target="_blank" rel="noreferrer" className="px-2 py-1 bg-white/10 hover:bg-white/20 font-semibold">@{handle(p)}</a>}
+      {p.conflicts.length > 0 && <span className="px-2 py-1 bg-amber-400 text-ink font-semibold" title={p.conflicts.join('\n')}>Sources differ</span>}
+    </div>
+    <div className="pp-mrz mt-2.5" aria-hidden>{mrz(p, i).map(l => <div key={l}>{l}</div>)}</div>
   </article>
 }
 
@@ -78,7 +88,7 @@ export default function App() {
             {[['All', ps.length] as [string, number], ...groups].map(([x, n]) => <button key={x} onClick={() => setG(x)} className={chip(g === x)}>{x} <span className="opacity-60">{n}</span></button>)}
           </div>
         </div>
-        <div className="mt-4 grid sm:grid-cols-2 xl:grid-cols-3 gap-3">{shown.map(p => <Card key={p.vtuber} p={p} />)}</div>
+        <div className="mt-4 grid sm:grid-cols-2 xl:grid-cols-3 gap-3">{shown.map(p => <Card key={p.vtuber} p={p} i={ps.indexOf(p)} />)}</div>
         {!shown.length && <p className="mt-8 text-center text-sm text-ink/55">No one matches those filters.</p>}
       </section>
 
@@ -100,15 +110,18 @@ export default function App() {
           <p className="mt-2 text-[11px] text-ink/55">Only <b>{ps.filter(p => p.role).length}</b> roles announced so far. Relationships aren't published yet.</p>
         </section>
 
-        <section className="bg-white outline-card p-4">
-          <h2 className="font-display font-bold italic text-tower uppercase tracking-wide">Event</h2>
-          <table className="mt-2 w-full text-xs"><tbody>{[
-            ['Game', 'GTA V roleplay'], ['Dates', 'From 11.03.26 · ends ~Nov 15*'], ['Daily hours', 'Unknown'], ['Server', 'Unknown'], ['Official account', 'Not found'], ['Hashtag', '#DistrictV2'],
-          ].map(([k, v]) => <tr key={k} className="border-t border-ink/10"><th className="py-1.5 text-left font-semibold text-ink/60 pr-2">{k}</th><td className={v.match(/Unknown|Not found/) ? 'text-ink/45' : 'font-semibold'}>{v}</td></tr>)}</tbody></table>
-          <a href="https://youtu.be/_bFsxdBlHLs" target="_blank" rel="noreferrer" className="mt-3 block relative group">
-            <img src="/keyart.jpg" alt="District V cinematic trailer" className="w-full sticker" />
-            <span className="absolute bottom-2 left-2 bg-night px-2 py-1 text-xs font-display font-bold">Watch trailer ↗</span></a>
-          <p className="mt-2 text-[11px] text-ink/55">Start 11.03.26 is printed on the official logo art. *End date from participants' posts.</p>
+        <section className="boarding outline-card overflow-hidden">
+          <div className="bg-[#3D6BE0] text-white px-4 py-2 flex justify-between items-center"><span className="pp-logo !text-white">DV2</span><span className="font-display font-bold tracking-widest text-sm">SANTOS AIR</span></div>
+          <div className="px-4 py-3 bg-[#E4E6EC]">
+            <div className="pp-label !text-ink/60">To</div>
+            <div className="font-display font-bold text-4xl leading-none text-ink">LOS</div><div className="text-xs font-semibold text-ink">Los Santos, SA · GTA V RP</div>
+            <table className="mt-3 w-full text-xs text-ink border-t border-ink/20"><tbody>{[
+              ['Departs', '03 Nov 2026 · 3PM PST / 6PM EST / 11PM GMT'], ['Arrives (Asia)', '04 Nov 2026 · 12AM CET / 8AM JST'], ['Expiry', '14–15 Nov 2026'], ['Daily hours', 'TBA'], ['Server', 'TBA'], ['Hashtag', '#DistrictV2'],
+            ].map(([k, v]) => <tr key={k} className="border-b border-ink/10"><th className="py-1.5 pr-2 text-left font-semibold text-ink/55 whitespace-nowrap align-top">{k}</th><td className={v === 'TBA' ? 'opacity-40' : 'font-bold'}>{v}</td></tr>)}</tbody></table>
+            <div className="barcode mt-3 h-8" aria-hidden />
+          </div>
+          <a href="https://youtu.be/_bFsxdBlHLs" target="_blank" rel="noreferrer" className="block bg-ink text-paper px-4 py-2 text-xs font-display font-bold">Watch the cinematic trailer ↗</a>
+          <p className="px-4 py-2 text-[11px] text-ink/55 bg-white">Times from the boarding-pass template shared by participants (e.g. @erisavtuber); expiry from the passport template.</p>
         </section>
       </aside>
     </main>
