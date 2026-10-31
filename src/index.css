@@ -1,7 +1,11 @@
 @import "tailwindcss";
-@theme{--color-sky:#8FB0F5;--color-mist:#E6EDFF;--color-navy:#141B4F;--color-night:#0D1238;--color-tower:#2B3A9A;--color-cyan:#3FC8F5;--color-ice:#9BE7FF;--font-display:"Chakra Petch",sans-serif;--font-body:"IBM Plex Sans",sans-serif}
-body{background:var(--color-night);color:var(--color-mist);font-family:var(--font-body)}
-.wordmark{font-family:var(--font-display);font-style:italic;font-weight:700;letter-spacing:.02em;color:var(--color-cyan);-webkit-text-stroke:1px #fff;text-shadow:3px 3px 0 var(--color-tower)}
-.sticker{box-shadow:0 0 0 2px #fff,4px 4px 0 2px var(--color-tower)}
-.halftone{background-image:radial-gradient(#ffffff22 1px,transparent 1.5px);background-size:8px 8px}
-.skyline{background:linear-gradient(var(--color-sky),var(--color-mist))}
+/* Tokens from Lan Philia's official District V2 logo art (design-refs/lanphilia-logo.jpg) */
+@theme{--color-paper:#EFEFEF;--color-ink:#1A2160;--color-tower:#2A3A8F;--color-sky:#4A63C9;--color-cyan:#5FD0F7;--color-ice:#B8ECFF;--color-window:#B9A8F0;--font-display:"Chakra Petch",sans-serif;--font-body:"IBM Plex Sans",sans-serif;--font-label:"Montserrat",sans-serif}
+body{background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body)}
+.label,.corner{font-family:var(--font-label);font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.corner{position:absolute;color:var(--color-ink)}.corner.tl{left:16px;top:12px}.corner.tr{right:16px;top:12px}.corner.bl{left:16px;bottom:10px}.corner.br{right:16px;bottom:10px}
+.logo-crop{aspect-ratio:2.3/1;object-fit:cover;object-position:50% 47%}
+.outline-card{box-shadow:0 0 0 2.5px var(--color-ink),4px 4px 0 2.5px var(--color-ink)}
+.outline-chip{box-shadow:0 0 0 1.5px var(--color-ink)}
+.halftone{background-image:radial-gradient(#5FD0F733 1.2px,transparent 1.6px);background-size:7px 7px}
+h2{font-family:var(--font-label)!important;font-style:normal!important;font-weight:800!important;font-size:11px;letter-spacing:.14em;color:var(--color-ink)!important}
