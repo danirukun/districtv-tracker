@@ -3,6 +3,9 @@ import data from './data/districtv.json'
 type P = (typeof data.participants)[number]
 const START = new Date('2026-11-03T23:00:00Z'), END = new Date('2026-11-15T23:59:59Z') // boarding pass: 03 Nov 3PM PST / 04 Nov 8AM JST; passport expiry 14–15 Nov
 const NONE = 'Unaffiliated / unknown'
+// Normalise for matching: case, accents, 【tags】, "EN"/"ID"/"JP" branch suffixes, punctuation
+const norm = (x: string) => x.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/g, ' ').trim()
+const agencyKey = (x: string) => norm(x).replace(/\b(en|id|jp|kr)\b/g, '').replace(/\s+/g, '').replace('にじさんじ', 'nijisanji')
 const grp = (p: P) => p.group ?? NONE
 const handle = (p: P) => p.x?.split('/').pop()
 const plat = { Twitch: 'bg-[#9146FF]', YouTube: 'bg-[#FF0033]', Other: 'bg-tower', Unknown: 'bg-ink/10' } as Record<string, string>
@@ -55,8 +58,13 @@ export default function App() {
   const groups = useMemo(() => Object.entries(ps.reduce((a, p) => (a[grp(p)] = (a[grp(p)] ?? 0) + 1, a), {} as Record<string, number>)).sort((a, b) => a[0] === NONE ? 1 : b[0] === NONE ? -1 : b[1] - a[1]), [ps])
   const plats = useMemo(() => Object.entries(ps.reduce((a, p) => (a[p.stream.platform] = (a[p.stream.platform] ?? 0) + 1, a), {} as Record<string, number>)).sort((a, b) => b[1] - a[1]), [ps])
   const roles = useMemo(() => Object.entries(ps.filter(p => p.role).reduce((a, p) => ((a[p.role!] ??= []).push(p), a), {} as Record<string, P[]>)), [ps])
-  const shown = ps.filter(p => (g === 'All' || grp(p) === g) && (pf === 'All' || p.stream.platform === pf) && (!roleOnly || p.role) &&
-    [p.vtuber, p.character, p.role, p.group, handle(p)].join(' ').toLowerCase().includes(q.toLowerCase()))
+  const match = (p: P, o: { g?: string; pf?: string; role?: boolean; q?: string } = {}) => {
+    const G = o.g ?? g, PF = o.pf ?? pf, R = o.role ?? roleOnly, Q = norm(o.q ?? q)
+    return (G === 'All' || agencyKey(grp(p)) === agencyKey(G)) && (PF === 'All' || p.stream.platform === PF) && (!R || !!p.role) &&
+      (!Q || norm([p.vtuber, p.character, p.role, p.group, handle(p), p.stream.label].join(' ')).includes(Q))
+  }
+  const shown = ps.filter(p => match(p))
+  const count = (o: Parameters<typeof match>[1]) => ps.filter(p => match(p, o)).length
   const now = new Date(), days = Math.ceil((+START - +now) / 864e5)
   const status = now < START ? `T−${days} day${days === 1 ? "" : "s"}` : now <= END ? 'Event running now' : 'Event ended'
   const chip = (on: boolean) => `px-2.5 py-1 text-xs font-display font-medium whitespace-nowrap ${on ? 'bg-cyan text-ink outline-chip' : 'bg-ink/5 hover:bg-ink/10'}`
@@ -77,19 +85,19 @@ export default function App() {
         <div className="sticky top-0 z-10 bg-paper/95 py-3 space-y-2 border-b border-ink/10">
           <div className="flex gap-2 items-center">
             <input value={q} onChange={e => setQ(e.target.value)} placeholder="Find a VTuber, character or role" className="flex-1 min-w-0 bg-white px-3 py-2 text-sm outline-none focus:ring-2 ring-cyan" />
-            <span className="text-xs font-display whitespace-nowrap"><b className="text-tower">{shown.length}</b> shown</span>
+            <span data-testid="shown" data-count={shown.length} className="text-xs font-display whitespace-nowrap"><b className="text-tower">{shown.length}</b> shown</span>
           </div>
           <div className="flex gap-1.5 overflow-x-auto pb-1">
-            {['All', ...plats.map(x => x[0])].map(x => <button key={x} onClick={() => setPf(x)} className={chip(pf === x)}>{x}</button>)}
+            {['All', ...plats.map(x => x[0])].map(x => { const n = count({ pf: x }); return <button key={x} data-chip="platform" data-value={x} data-count={n} onClick={() => setPf(x)} className={chip(pf === x) + (n ? '' : ' opacity-40')}>{x} <span className="opacity-60">{n}</span></button> })}
             <span className="w-px bg-ink/20 mx-1" />
-            <button onClick={() => setRoleOnly(!roleOnly)} className={chip(roleOnly)}>Has known role</button>
+            <button data-chip="role" data-count={count({ role: true })} onClick={() => setRoleOnly(!roleOnly)} className={chip(roleOnly)}>Has known role <span className="opacity-60">{count({ role: true })}</span></button>
           </div>
           <div className="flex gap-1.5 overflow-x-auto pb-1">
-            {[['All', ps.length] as [string, number], ...groups].map(([x, n]) => <button key={x} onClick={() => setG(x)} className={chip(g === x)}>{x} <span className="opacity-60">{n}</span></button>)}
+            {['All', ...groups.map(x => x[0])].map(x => { const n = count({ g: x }); return <button key={x} data-chip="agency" data-value={x} data-count={n} onClick={() => setG(x)} className={chip(g === x) + (n ? '' : ' opacity-40')}>{x} <span className="opacity-60">{n}</span></button> })}
           </div>
         </div>
         <div className="mt-4 grid sm:grid-cols-2 xl:grid-cols-3 gap-3">{shown.map(p => <Card key={p.vtuber} p={p} i={ps.indexOf(p)} />)}</div>
-        {!shown.length && <p className="mt-8 text-center text-sm text-ink/55">No one matches those filters.</p>}
+        {!shown.length && <div className="mt-8 text-center text-sm text-ink/55">No one matches <b>{[pf !== 'All' && pf, g !== 'All' && g, roleOnly && 'known role', q && `"${q}"`].filter(Boolean).join(' + ')}</b>. <button onClick={() => { setPf('All'); setG('All'); setRoleOnly(false); setQ('') }} className="ml-1 px-2 py-1 bg-cyan text-ink font-semibold outline-chip">Clear filters</button></div>}
       </section>
 
       <aside className="space-y-5 text-sm">
