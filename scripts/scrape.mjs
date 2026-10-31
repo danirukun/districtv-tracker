@@ -5,8 +5,10 @@ const SHEET='https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxH
 const wiki=await (await fetch(WIKI)).text(), csv=await (await fetch(SHEET)).text();
 const norm=s=>(s||'').toLowerCase().split('/')[0].replace(/[^a-z0-9]/g,'');
 function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
-const clean=s=>(s||'').trim()||null;
-function link(s){s=(s||'').trim();let m;
+// Strip emoji / pictographic symbols from scraped text so the UI never renders them
+const EMOJI=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2190}-\u{21FF}\u{2300}-\u{23FF}\u{25A0}-\u{25FF}\u{FE0F}\u{200D}]/gu;
+const clean=s=>(s||'').replace(EMOJI,' ').replace(/\s+/g,' ').trim()||null;
+function link(s){s=clean(s)||'';let m;
   if(m=s.match(/https?:\/\/\S+/))return{label:s,url:m[0],platform:/twitch/.test(m[0])?'Twitch':/youtu/.test(m[0])?'YouTube':'Other',linkSource:'sheet'};
   if(m=s.match(/^(\S+) - (?:Live on )?Twitch$/))return{label:s,url:'https://www.twitch.tv/'+m[1],platform:'Twitch',linkSource:'derived from Twitch channel name'};
   if(/- YouTube$/.test(s))return{label:s.replace(/ - YouTube$/,''),url:null,platform:'YouTube',linkSource:'unknown (sheet gives channel title only)'};

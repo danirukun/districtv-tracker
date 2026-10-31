@@ -13,7 +13,7 @@
    "wiki": "https://nijien.miraheze.org/w/index.php?title=District_V/Characters/Season_2&action=raw",
    "sheet": "https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/export?format=csv"
   },
-  "scrapedAt": "2026-10-31T14:28:14.387Z"
+  "scrapedAt": "2026-10-31T15:51:32.591Z"
  },
  "participants": [
   {
@@ -35,6 +35,26 @@
    ],
    "conflicts": [],
    "avatar": "https://unavatar.io/x/hatsukivt"
+  },
+  {
+   "vtuber": "Akira Tsukiyono (月夜乃あきら)",
+   "character": null,
+   "stream": {
+    "label": "https://www.youtube.com/@AkiraTsukiyono",
+    "url": "https://www.youtube.com/@AkiraTsukiyono",
+    "platform": "YouTube",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/AkiraTsukiyono",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/AkiraTsukiyono"
   },
   {
    "vtuber": "Altus Zendoji",
@@ -300,6 +320,26 @@
    "avatar": "https://unavatar.io/x/Bee2br"
   },
   {
+   "vtuber": "bibe",
+   "character": "Belle Yvmi",
+   "stream": {
+    "label": "https://www.twitch.tv/bebeduckVT",
+    "url": "https://www.twitch.tv/bebeduckVT",
+    "platform": "Twitch",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/bebeduckVT",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/bebeduckVT"
+  },
+  {
    "vtuber": "Bloome",
    "character": "Ms. Blaire Beaumont",
    "stream": {
@@ -363,10 +403,10 @@
    "vtuber": "Celys",
    "character": "Jaycee",
    "stream": {
-    "label": "https://t.co/O4Glh9xwGk",
-    "url": "https://t.co/O4Glh9xwGk",
-    "platform": "Other",
-    "linkSource": "sheet"
+    "label": "Celys_VT - Twitch",
+    "url": "https://www.twitch.tv/Celys_VT",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
    },
    "x": "https://x.com/Celys_VT",
    "group": null,
@@ -561,6 +601,26 @@
    "avatar": "https://unavatar.io/x/thesillyduffa"
   },
   {
+   "vtuber": "Elia Stellaria",
+   "character": "Cadet Judy Jumps",
+   "stream": {
+    "label": "https://www.twitch.tv/eliastellaria",
+    "url": "https://www.twitch.tv/eliastellaria",
+    "platform": "Twitch",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/EliaStellaria",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/EliaStellaria"
+  },
+  {
    "vtuber": "Elira Pendora",
    "character": null,
    "stream": {
@@ -663,6 +723,27 @@
    "avatar": "https://unavatar.io/x/erisavtuber"
   },
   {
+   "vtuber": "Eru Erudite",
+   "character": null,
+   "stream": {
+    "label": "Eru Erudite 【Aegis-Link】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/EruErudite",
+   "group": "Aegis-Link",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/EruErudite"
+  },
+  {
    "vtuber": "Eve",
    "character": "Goodnight Allday",
    "stream": {
@@ -701,6 +782,26 @@
    ],
    "conflicts": [],
    "avatar": "https://unavatar.io/x/ewickid"
+  },
+  {
+   "vtuber": "eysi",
+   "character": null,
+   "stream": {
+    "label": null,
+    "url": null,
+    "platform": "Unknown",
+    "linkSource": "unknown"
+   },
+   "x": "https://x.com/iamnoteysi",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/iamnoteysi"
   },
   {
    "vtuber": "fibbi",
@@ -942,6 +1043,26 @@
    ],
    "conflicts": [],
    "avatar": "https://unavatar.io/x/dewmslayer"
+  },
+  {
+   "vtuber": "Hoshiumi Toshi",
+   "character": null,
+   "stream": {
+    "label": "https://www.twitch.tv/hoshitoshii",
+    "url": "https://www.twitch.tv/hoshitoshii",
+    "platform": "Twitch",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/hoshitoshii",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/hoshitoshii"
   },
   {
    "vtuber": "Hylo",
@@ -1414,21 +1535,22 @@
    "vtuber": "Lucius Merryweather",
    "character": "Bob Burgerweather",
    "stream": {
-    "label": null,
-    "url": null,
-    "platform": "Unknown",
-    "linkSource": "not in sheet"
+    "label": "Merryweather - Twitch",
+    "url": "https://www.twitch.tv/Merryweather",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
    },
-   "x": null,
+   "x": "https://x.com/Merrydawg",
    "group": "Astraline",
    "role": null,
    "callSign": null,
    "reference": null,
    "sources": [
+    "sheet",
     "wiki"
    ],
    "conflicts": [],
-   "avatar": null
+   "avatar": "https://unavatar.io/x/Merrydawg"
   },
   {
    "vtuber": "Lucks Shi",
@@ -1514,6 +1636,26 @@
    "avatar": "https://unavatar.io/x/LykoLianna"
   },
   {
+   "vtuber": "MADDIE",
+   "character": "Berry Sue L. Eepie",
+   "stream": {
+    "label": "rqmaddie - Twitch",
+    "url": "https://www.twitch.tv/rqmaddie",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/rqmaddiee",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/rqmaddiee"
+  },
+  {
    "vtuber": "Mao",
    "character": null,
    "stream": {
@@ -1592,6 +1734,26 @@
    ],
    "conflicts": [],
    "avatar": "https://unavatar.io/x/VAMichaelaLaws"
+  },
+  {
+   "vtuber": "Mii",
+   "character": null,
+   "stream": {
+    "label": "https://www.twitch.tv/bun_mii",
+    "url": "https://www.twitch.tv/bun_mii",
+    "platform": "Twitch",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/bun_mii",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/bun_mii"
   },
   {
    "vtuber": "Mima Meidou",
@@ -2002,7 +2164,7 @@
    "vtuber": "POKO",
    "character": "Havoc Daze",
    "stream": {
-    "label": "POKO 🐡⛓️ | Pufferfish Bossu (@PokoPokyu) / X",
+    "label": "POKO | Pufferfish Bossu (@PokoPokyu) / X",
     "url": null,
     "platform": "Other",
     "linkSource": "unknown"
@@ -2261,6 +2423,26 @@
    "avatar": "https://unavatar.io/x/RiiKami"
   },
   {
+   "vtuber": "Riko Solari",
+   "character": "Riko Neko",
+   "stream": {
+    "label": "https://www.youtube.com/@rikosolari",
+    "url": "https://www.youtube.com/@rikosolari",
+    "platform": "YouTube",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/rikosolari",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/rikosolari"
+  },
+  {
    "vtuber": "RoraKyun",
    "character": null,
    "stream": {
@@ -2325,7 +2507,7 @@
    "avatar": "https://unavatar.io/x/RoyChiato"
   },
   {
-   "vtuber": "Ruri ✦ Lazuli Solvayne",
+   "vtuber": "Ruri Lazuli Solvayne",
    "character": null,
    "stream": {
     "label": "gachiruri - Twitch",
@@ -2729,6 +2911,26 @@
    ],
    "conflicts": [],
    "avatar": "https://unavatar.io/x/tokiriel"
+  },
+  {
+   "vtuber": "TRiGGERPHiSH",
+   "character": "Sia N. Court",
+   "stream": {
+    "label": "https://www.youtube.com/@TRiGGERPHiSH",
+    "url": "https://www.youtube.com/@TRiGGERPHiSH",
+    "platform": "YouTube",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/TRiGGERPH1SH",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/TRiGGERPH1SH"
   },
   {
    "vtuber": "Vantacrow Bringer",

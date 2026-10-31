@@ -1,5 +1,8 @@
 import { useMemo, useState } from 'react'
 import data from './data/districtv.json'
+import { TwitchLogo, YoutubeLogo, XLogo, ArrowSquareOut, Warning, Broadcast, Airplane, Play, MagnifyingGlass, XCircle } from '@phosphor-icons/react'
+const W = 'bold' as const
+const PlatIcon = ({ p, size = 14 }: { p: string; size?: number }) => p === 'Twitch' ? <TwitchLogo size={size} weight="fill" /> : p === 'YouTube' ? <YoutubeLogo size={size} weight="fill" /> : <Broadcast size={size} weight={W} />
 type P = (typeof data.participants)[number]
 const START = new Date('2026-11-03T23:00:00Z'), END = new Date('2026-11-15T23:59:59Z') // boarding pass: 03 Nov 3PM PST / 04 Nov 8AM JST; passport expiry 14–15 Nov
 const NONE = 'Unaffiliated / unknown'
@@ -43,10 +46,10 @@ function Card({ p, i }: { p: P; i: number }) {
       </dl>
     </div>
     <div className="flex flex-wrap gap-1.5 px-3 pt-2.5 text-xs whitespace-nowrap">
-      {w ? <a href={w} target="_blank" rel="noreferrer" className={`${plat[p.stream.platform]} px-2 py-1 font-semibold`} title={p.stream.linkSource}>Watch on {p.stream.platform} ↗</a>
+      {w ? <a href={w} target="_blank" rel="noreferrer" className={`${plat[p.stream.platform]} px-2 py-1 font-semibold inline-flex items-center gap-1`} title={p.stream.linkSource}><PlatIcon p={p.stream.platform} /> Watch on {p.stream.platform} <ArrowSquareOut size={12} weight={W} /></a>
         : <span className="px-2 py-1 bg-white/10 text-white/60">Stream TBA</span>}
-      {p.x && <a href={p.x} target="_blank" rel="noreferrer" className="px-2 py-1 bg-white/10 hover:bg-white/20 font-semibold">@{handle(p)}</a>}
-      {p.conflicts.length > 0 && <span className="px-2 py-1 bg-amber-400 text-ink font-semibold" title={p.conflicts.join('\n')}>Sources differ</span>}
+      {p.x && <a href={p.x} target="_blank" rel="noreferrer" className="px-2 py-1 bg-white/10 hover:bg-white/20 font-semibold inline-flex items-center gap-1"><XLogo size={12} weight={W} />{handle(p)}</a>}
+      {p.conflicts.length > 0 && <span className="px-2 py-1 bg-amber-400 text-ink font-semibold inline-flex items-center gap-1" title={p.conflicts.join('\n')}><Warning size={12} weight={W} />Sources differ</span>}
     </div>
     <div className="pp-mrz mt-2.5" aria-hidden>{mrz(p, i).map(l => <div key={l}>{l}</div>)}</div>
   </article>
@@ -84,7 +87,7 @@ export default function App() {
       <section className="min-w-0">
         <div className="sticky top-0 z-10 bg-paper/95 py-3 space-y-2 border-b border-ink/10">
           <div className="flex gap-2 items-center">
-            <input value={q} onChange={e => setQ(e.target.value)} placeholder="Find a VTuber, character or role" className="flex-1 min-w-0 bg-white px-3 py-2 text-sm outline-none focus:ring-2 ring-cyan" />
+            <label className="relative flex-1 min-w-0"><MagnifyingGlass size={16} weight={W} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink/50 pointer-events-none" /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Find a VTuber, character or role" className="w-full bg-white pl-9 pr-3 py-2 text-sm outline-none focus:ring-2 ring-cyan" /></label>
             <span data-testid="shown" data-count={shown.length} className="text-xs font-display whitespace-nowrap"><b className="text-tower">{shown.length}</b> shown</span>
           </div>
           <div className="chip-row flex gap-1.5 overflow-x-auto pb-1 min-w-0 max-w-full">
@@ -97,14 +100,14 @@ export default function App() {
           </div>
         </div>
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">{shown.map(p => <Card key={p.vtuber} p={p} i={ps.indexOf(p)} />)}</div>
-        {!shown.length && <div className="mt-8 text-center text-sm text-ink/55">No one matches <b>{[pf !== 'All' && pf, g !== 'All' && g, roleOnly && 'known role', q && `"${q}"`].filter(Boolean).join(' + ')}</b>. <button onClick={() => { setPf('All'); setG('All'); setRoleOnly(false); setQ('') }} className="ml-1 px-2 py-1 bg-cyan text-ink font-semibold outline-chip">Clear filters</button></div>}
+        {!shown.length && <div className="mt-8 text-center text-sm text-ink/55">No one matches <b>{[pf !== 'All' && pf, g !== 'All' && g, roleOnly && 'known role', q && `"${q}"`].filter(Boolean).join(' + ')}</b>. <button onClick={() => { setPf('All'); setG('All'); setRoleOnly(false); setQ('') }} className="ml-1 px-2 py-1 bg-cyan text-ink font-semibold outline-chip inline-flex items-center gap-1"><XCircle size={14} weight={W} />Clear filters</button></div>}
       </section>
 
       <aside className="min-w-0 space-y-5 text-sm">
         <section className="bg-white outline-card halftone p-4">
           <h2 className="font-display font-bold italic text-tower uppercase tracking-wide">Where to watch</h2>
           <table className="mt-2 w-full"><tbody>{plats.map(([k, n]) => <tr key={k} className="border-t border-ink/10">
-            <td className="py-1.5"><span className={`inline-block w-2.5 h-2.5 mr-2 ${plat[k]}`} />{k}</td>
+            <td className="py-1.5"><span className="inline-flex items-center gap-2"><span className={`inline-grid place-items-center w-5 h-5 text-white ${plat[k]}`}><PlatIcon p={k} size={12} /></span>{k}</span></td>
             <td className="text-right font-bold font-display">{n}</td>
             <td className="w-24 pl-2"><div className="h-1.5 bg-cyan" style={{ width: `${n / ps.length * 100}%` }} /></td></tr>)}</tbody></table>
           <p className="mt-2 text-[11px] text-ink/55"><b>Live status</b> isn't connected yet; links open each channel.</p>
@@ -122,13 +125,13 @@ export default function App() {
           <div className="bg-[#3D6BE0] text-white px-4 py-2 flex justify-between items-center"><span className="pp-logo !text-white">DV2</span><span className="font-display font-bold tracking-widest text-sm">SANTOS AIR</span></div>
           <div className="px-4 py-3 bg-[#E4E6EC]">
             <div className="pp-label !text-ink/60">To</div>
-            <div className="font-display font-bold text-4xl leading-none text-ink">LOS</div><div className="text-xs font-semibold text-ink">Los Santos, SA · GTA V RP</div>
+            <div className="font-display font-bold text-4xl leading-none text-ink inline-flex items-center gap-2"><Airplane size={26} weight="fill" className="text-[#3D6BE0]" />LOS</div><div className="text-xs font-semibold text-ink">Los Santos, SA · GTA V RP</div>
             <table className="mt-3 w-full text-xs text-ink border-t border-ink/20"><tbody>{[
               ['Departs', '03 Nov 2026 · 3PM PST / 6PM EST / 11PM GMT'], ['Arrives (Asia)', '04 Nov 2026 · 12AM CET / 8AM JST'], ['Expiry', '14–15 Nov 2026'], ['Daily hours', 'TBA'], ['Server', 'TBA'], ['Hashtag', '#DistrictV2'],
             ].map(([k, v]) => <tr key={k} className="border-b border-ink/10"><th className="py-1.5 pr-2 text-left font-semibold text-ink/55 whitespace-nowrap align-top">{k}</th><td className={v === 'TBA' ? 'opacity-40' : 'font-bold'}>{v}</td></tr>)}</tbody></table>
             <div className="barcode mt-3 h-8" aria-hidden />
           </div>
-          <a href="https://youtu.be/_bFsxdBlHLs" target="_blank" rel="noreferrer" className="block bg-ink text-paper px-4 py-2 text-xs font-display font-bold">Watch the cinematic trailer ↗</a>
+          <a href="https://youtu.be/_bFsxdBlHLs" target="_blank" rel="noreferrer" className="block bg-ink text-paper px-4 py-2 text-xs font-display font-bold"><span className="inline-flex items-center gap-1.5"><Play size={12} weight="fill" />Watch the cinematic trailer<ArrowSquareOut size={12} weight={W} /></span></a>
           <p className="px-4 py-2 text-[11px] text-ink/55 bg-white">Times from the boarding-pass template shared by participants (e.g. @erisavtuber); expiry from the passport template.</p>
         </section>
       </aside>
