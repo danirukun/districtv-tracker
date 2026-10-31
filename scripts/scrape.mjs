@@ -32,8 +32,8 @@ for(const w of wikiRows){let p=people.find(p=>norm(p.vtuber)===norm(w.vtuber)||n
   if(w.character){if(p.character&&norm(p.character)!==norm(w.character))p.conflicts.push(`character: sheet "${p.character}" vs wiki "${w.character}"`);else p.character=p.character||w.character}}
 for(const p of people){if(!p.group){const l=p.stream.label||'';const m=l.match(/【([^】]+)】/);if(m)p.group=m[1].replace(/ EN$/,''),p.groupSource='sheet channel tag';else if(/NIJISANJI/i.test(l))p.group='NIJISANJI';}
   if(p.group&&/first stage/i.test(p.group))p.group='First Stage Production';
-  p.avatar=p.x?`https://unavatar.io/x/${p.x.split('/').pop()}`:null}
-const meta={event:'District V — Season 2 (DistrictV2)',format:'GTA V roleplay server event (per wiki categories: Series, Roleplay)',hashtag:'#DistrictV2 (unverified)',dates:null,officialAccount:null,notes:['Dates, server name and official account not stated in either source','Avatars fetched via unavatar.io from X handles (may fail)'],sources:{wiki:WIKI,sheet:SHEET},scrapedAt:new Date().toISOString()};
+  p.avatar=null}  // filled by scripts/fetch-avatars.mjs (npm run avatars)
+const meta={event:'District V — Season 2 (DistrictV2)',format:'GTA V roleplay server event (per wiki categories: Series, Roleplay)',hashtag:'#DistrictV2 (unverified)',dates:null,officialAccount:null,notes:['Dates, server name and official account not stated in either source','Avatars self-hosted under /avatars (see scripts/fetch-avatars.mjs)'],sources:{wiki:WIKI,sheet:SHEET},scrapedAt:new Date().toISOString()};
 fs.writeFileSync('src/data/districtv.json',JSON.stringify({meta,participants:people.sort((a,b)=>a.vtuber.localeCompare(b.vtuber))},null,1));
 console.log(people.length,'participants;',wikiRows.length,'wiki rows; wiki-only:',people.filter(p=>!p.sources.includes('sheet')).map(p=>p.vtuber).join(', '));
 console.log('conflicts:',people.flatMap(p=>p.conflicts.map(c=>p.vtuber+': '+c)));
