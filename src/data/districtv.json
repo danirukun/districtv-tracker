@@ -1,0 +1,2999 @@
+{
+ "meta": {
+  "event": "District V — Season 2 (DistrictV2)",
+  "format": "GTA V roleplay server event (per wiki categories: Series, Roleplay)",
+  "hashtag": "#DistrictV2 (unverified)",
+  "dates": null,
+  "officialAccount": null,
+  "notes": [
+   "Dates, server name and official account not stated in either source",
+   "Avatars fetched via unavatar.io from X handles (may fail)"
+  ],
+  "sources": {
+   "wiki": "https://nijien.miraheze.org/w/index.php?title=District_V/Characters/Season_2&action=raw",
+   "sheet": "https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/export?format=csv"
+  },
+  "scrapedAt": "2026-10-31T14:28:14.387Z"
+ },
+ "participants": [
+  {
+   "vtuber": "Aito Hatsuki",
+   "character": null,
+   "stream": {
+    "label": "HatsukiVT - Twitch",
+    "url": "https://www.twitch.tv/HatsukiVT",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/hatsukivt",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/hatsukivt"
+  },
+  {
+   "vtuber": "Altus Zendoji",
+   "character": "Key Dinn",
+   "stream": {
+    "label": "Altus Zendoji【FIRST STAGE PRODUCTION EN】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/AltusZendoji",
+   "group": "First Stage Production",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/AltusZendoji"
+  },
+  {
+   "vtuber": "Amai Konpeito",
+   "character": "Candy",
+   "stream": {
+    "label": "AmaiKonpeito - Twitch",
+    "url": "https://www.twitch.tv/AmaiKonpeito",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/konkonpeipeipei",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/konkonpeipeipei"
+  },
+  {
+   "vtuber": "Andreia Herz",
+   "character": null,
+   "stream": {
+    "label": "Andreia Herz",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/AndreiaHerz",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/AndreiaHerz"
+  },
+  {
+   "vtuber": "Apollo",
+   "character": null,
+   "stream": {
+    "label": "https://www.twitch.tv/ApolloBugman",
+    "url": "https://www.twitch.tv/ApolloBugman",
+    "platform": "Twitch",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/ApolloBugman",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/ApolloBugman"
+  },
+  {
+   "vtuber": "AQUA+VERS",
+   "character": "Agua Fresca",
+   "stream": {
+    "label": "AQUAV3RS - Live on Twitch",
+    "url": "https://www.twitch.tv/AQUAV3RS",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/AQUAV3RS",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/AQUAV3RS"
+  },
+  {
+   "vtuber": "Ashkariel",
+   "character": "Tucker Lightsout",
+   "stream": {
+    "label": "Ashkariel【FIRST STAGE PRODUCTION EN】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/Ashkariel_FSP",
+   "group": "First Stage Production",
+   "role": "Weazel News",
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Ashkariel_FSP"
+  },
+  {
+   "vtuber": "Azeria",
+   "character": "Izzy Koehen",
+   "stream": {
+    "label": "Azeria",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/azeriadayo",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/azeriadayo"
+  },
+  {
+   "vtuber": "Azeru",
+   "character": "Louis S. Pher",
+   "stream": {
+    "label": "AzeruOfficial - Twitch",
+    "url": "https://www.twitch.tv/AzeruOfficial",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/AzeruOfficial",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/AzeruOfficial"
+  },
+  {
+   "vtuber": "B.B. -MuaMua",
+   "character": null,
+   "stream": {
+    "label": "B.B. -MuaMua / べべ もあもあ【IZIGENIA】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/BB_MuaMua",
+   "group": "IZIGENIA",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/BB_MuaMua"
+  },
+  {
+   "vtuber": "Baleela",
+   "character": "Beau Galano",
+   "stream": {
+    "label": "Baleela - Twitch",
+    "url": "https://www.twitch.tv/Baleela",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/bahleelah",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/bahleelah"
+  },
+  {
+   "vtuber": "Banark",
+   "character": "Solena Opalinne",
+   "stream": {
+    "label": "Banarkie - Twitch",
+    "url": "https://www.twitch.tv/Banarkie",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/Banark_",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Banark_"
+  },
+  {
+   "vtuber": "Banena",
+   "character": "Roachella Kluliz",
+   "stream": {
+    "label": "Banenaa - Twitch",
+    "url": "https://www.twitch.tv/Banenaa",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/BanenaBee",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/BanenaBee"
+  },
+  {
+   "vtuber": "Bee2br",
+   "character": "Aria Adler",
+   "stream": {
+    "label": "Bee2br - Twitch",
+    "url": "https://www.twitch.tv/Bee2br",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/Bee2br",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Bee2br"
+  },
+  {
+   "vtuber": "Bloome",
+   "character": "Ms. Blaire Beaumont",
+   "stream": {
+    "label": "antibloome - Twitch",
+    "url": "https://www.twitch.tv/antibloome",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/antibloome",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/antibloome"
+  },
+  {
+   "vtuber": "Bluebell",
+   "character": null,
+   "stream": {
+    "label": "Bluebell Ch.",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/bluebellscript",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/bluebellscript"
+  },
+  {
+   "vtuber": "CeladonVA",
+   "character": "Mari Sue",
+   "stream": {
+    "label": "CeladonVA - Twitch",
+    "url": "https://www.twitch.tv/CeladonVA",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/Celadon_VA",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Celadon_VA"
+  },
+  {
+   "vtuber": "Celys",
+   "character": "Jaycee",
+   "stream": {
+    "label": "https://t.co/O4Glh9xwGk",
+    "url": "https://t.co/O4Glh9xwGk",
+    "platform": "Other",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/Celys_VT",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Celys_VT"
+  },
+  {
+   "vtuber": "Cesela",
+   "character": null,
+   "stream": {
+    "label": "https://www.twitch.tv/cesela",
+    "url": "https://www.twitch.tv/cesela",
+    "platform": "Twitch",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/ceselaaa",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/ceselaaa"
+  },
+  {
+   "vtuber": "Claude Clawmark",
+   "character": null,
+   "stream": {
+    "label": null,
+    "url": null,
+    "platform": "Unknown",
+    "linkSource": "not in sheet"
+   },
+   "x": null,
+   "group": "NIJISANJI",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": null
+  },
+  {
+   "vtuber": "Crimzon Ruze",
+   "character": null,
+   "stream": {
+    "label": null,
+    "url": null,
+    "platform": "Unknown",
+    "linkSource": "not in sheet"
+   },
+   "x": "https://x.com/crimzonruze",
+   "group": "Holostars",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/crimzonruze"
+  },
+  {
+   "vtuber": "CROC",
+   "character": "Chief Shelby Right",
+   "stream": {
+    "label": "CROC - Twitch",
+    "url": "https://www.twitch.tv/CROC",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/crocvt",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/crocvt"
+  },
+  {
+   "vtuber": "crystalmilktea",
+   "character": "Staruu-chan",
+   "stream": {
+    "label": "crystalmilktea - Twitch",
+    "url": "https://www.twitch.tv/crystalmilktea",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/crystalmilktea_",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/crystalmilktea_"
+  },
+  {
+   "vtuber": "Derem Kado",
+   "character": null,
+   "stream": {
+    "label": "Derem Kado - にじさんじ / NIJISANJI",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/DeremKado",
+   "group": "NIJISANJI",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/DeremKado"
+  },
+  {
+   "vtuber": "Derpy",
+   "character": "Phil O'Knees",
+   "stream": {
+    "label": "OnlyDerps - Twitch",
+    "url": "https://www.twitch.tv/OnlyDerps",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/OnlyDerps",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/OnlyDerps"
+  },
+  {
+   "vtuber": "DubsteP",
+   "character": "Dubby",
+   "stream": {
+    "label": "DubsteP / ダブステップ【IZIGENIA】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/DubstxP",
+   "group": "IZIGENIA",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/DubstxP"
+  },
+  {
+   "vtuber": "Duffa",
+   "character": "Sgt. Roman Breaker",
+   "stream": {
+    "label": "Duffa - Twitch",
+    "url": "https://www.twitch.tv/Duffa",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/thesillyduffa",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/thesillyduffa"
+  },
+  {
+   "vtuber": "Elira Pendora",
+   "character": null,
+   "stream": {
+    "label": "Elira Pendora 【NIJISANJI EN】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/EliraPendora",
+   "group": "NIJISANJI",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/EliraPendora"
+  },
+  {
+   "vtuber": "Elvara Throne Rozalia",
+   "character": "Eva B. Sober",
+   "stream": {
+    "label": "Elvara Throne Rozalia【IZIGENIA】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/ElvaraTRozalia",
+   "group": "IZIGENIA",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/ElvaraTRozalia"
+  },
+  {
+   "vtuber": "Elveira",
+   "character": "Ivy Bagh",
+   "stream": {
+    "label": "Elveira - Twitch",
+    "url": "https://www.twitch.tv/Elveira",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/ElveiraVT",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/ElveiraVT"
+  },
+  {
+   "vtuber": "ENVI",
+   "character": "Hillby Smilin",
+   "stream": {
+    "label": "https://www.twitch.tv/Envi/",
+    "url": "https://www.twitch.tv/Envi/",
+    "platform": "Twitch",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/Envi_vt",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Envi_vt"
+  },
+  {
+   "vtuber": "erisa",
+   "character": "Arisa Vice",
+   "stream": {
+    "label": "erisavtuber - Twitch",
+    "url": "https://www.twitch.tv/erisavtuber",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/erisavtuber",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/erisavtuber"
+  },
+  {
+   "vtuber": "Eve",
+   "character": "Goodnight Allday",
+   "stream": {
+    "label": "archangel_eve - Twitch",
+    "url": "https://www.twitch.tv/archangel_eve",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/archangel_eve",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/archangel_eve"
+  },
+  {
+   "vtuber": "Ewick",
+   "character": "Flynn Zaniel",
+   "stream": {
+    "label": "itsEwick_ - Twitch",
+    "url": "https://www.twitch.tv/itsEwick_",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/ewickid",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/ewickid"
+  },
+  {
+   "vtuber": "fibbi",
+   "character": "Captain Max Load",
+   "stream": {
+    "label": "fibbiforg - Live on Twitch",
+    "url": "https://www.twitch.tv/fibbiforg",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/fibbiforg",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/fibbiforg"
+  },
+  {
+   "vtuber": "FiFi",
+   "character": "Penny Cillin",
+   "stream": {
+    "label": "fifigoesree - Twitch",
+    "url": "https://www.twitch.tv/fifigoesree",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/FiFiGoesRee",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/FiFiGoesRee"
+  },
+  {
+   "vtuber": "Finana Ryugu",
+   "character": "Clover Field",
+   "stream": {
+    "label": "Finana Ryugu 【NIJISANJI EN】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/FinanaRyugu",
+   "group": "NIJISANJI",
+   "role": "Police",
+   "callSign": "999",
+   "reference": null,
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/FinanaRyugu"
+  },
+  {
+   "vtuber": "Fluffisbuff",
+   "character": "Jason 'Bazooka' 'Humble' Ho (Yin Wan Jason Ho)",
+   "stream": {
+    "label": "https://www.twitch.tv/fluffisbuff",
+    "url": "https://www.twitch.tv/fluffisbuff",
+    "platform": "Twitch",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/Fluffoisbuffo",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Fluffoisbuffo"
+  },
+  {
+   "vtuber": "Hachi",
+   "character": null,
+   "stream": {
+    "label": "Hachi - Twitch",
+    "url": "https://www.twitch.tv/Hachi",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/Hachi_VT",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Hachi_VT"
+  },
+  {
+   "vtuber": "Harmony Yume",
+   "character": null,
+   "stream": {
+    "label": "HarmonyYume - Twitch",
+    "url": "https://www.twitch.tv/HarmonyYume",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/Harmony_Yume",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Harmony_Yume"
+  },
+  {
+   "vtuber": "Hazumi",
+   "character": "Grace A. Natomi",
+   "stream": {
+    "label": "https://www.twitch.tv/hazumi/",
+    "url": "https://www.twitch.tv/hazumi/",
+    "platform": "Twitch",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/hazumiaileen",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/hazumiaileen"
+  },
+  {
+   "vtuber": "Hazumi Aileen Okazaki",
+   "character": "Grace A. Natomi",
+   "stream": {
+    "label": null,
+    "url": null,
+    "platform": "Unknown",
+    "linkSource": "not in sheet"
+   },
+   "x": null,
+   "group": "Heirs",
+   "role": "Paramedic",
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": null
+  },
+  {
+   "vtuber": "Heiri",
+   "character": "Annie Depression",
+   "stream": {
+    "label": "ItsMeHeiri - Twitch",
+    "url": "https://www.twitch.tv/ItsMeHeiri",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/ItsMeHeiri",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/ItsMeHeiri"
+  },
+  {
+   "vtuber": "Hiktsu",
+   "character": null,
+   "stream": {
+    "label": "Hiktsu - Twitch",
+    "url": "https://www.twitch.tv/Hiktsu",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/Hiktsu_",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Hiktsu_"
+  },
+  {
+   "vtuber": "Holmes Shiroyami",
+   "character": "Hacken Slash",
+   "stream": {
+    "label": "https://www.twitch.tv/HolmesShiroyami",
+    "url": "https://www.twitch.tv/HolmesShiroyami",
+    "platform": "Twitch",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/HolmesShiroyami",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/HolmesShiroyami"
+  },
+  {
+   "vtuber": "honeyDEW",
+   "character": "Mackenzie Swiss",
+   "stream": {
+    "label": "honeydewmelon_ - Twitch",
+    "url": "https://www.twitch.tv/honeydewmelon_",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/dewmslayer",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/dewmslayer"
+  },
+  {
+   "vtuber": "Hylo",
+   "character": "NiNi Lightsout",
+   "stream": {
+    "label": "HyloVT - Twitch",
+    "url": "https://www.twitch.tv/HyloVT",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/HyloVT",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/HyloVT"
+  },
+  {
+   "vtuber": "Ichika Maia",
+   "character": "Muscat Mignon",
+   "stream": {
+    "label": "maia - Twitch",
+    "url": "https://www.twitch.tv/maia",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/ichikamaia",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/ichikamaia"
+  },
+  {
+   "vtuber": "Jassy",
+   "character": "Momo Mei",
+   "stream": {
+    "label": "Jassy - Twitch",
+    "url": "https://www.twitch.tv/Jassy",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/clumsyjassy",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/clumsyjassy"
+  },
+  {
+   "vtuber": "jellydoughnut",
+   "character": "Dr. Robyn Harts",
+   "stream": {
+    "label": "jellydoughnut",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/jellydoughnut__",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/jellydoughnut__"
+  },
+  {
+   "vtuber": "Jira Jisaki",
+   "character": null,
+   "stream": {
+    "label": "Jira Jisaki 【VSPO! EN】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/jirajisaki",
+   "group": "VSPO!",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/jirajisaki"
+  },
+  {
+   "vtuber": "Juno Umezono",
+   "character": null,
+   "stream": {
+    "label": "Juno Umezono【VSPO! EN】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/junoumezono",
+   "group": "VSPO!",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/junoumezono"
+  },
+  {
+   "vtuber": "Jurard T Rexford",
+   "character": "Tim",
+   "stream": {
+    "label": "Jurard T Rexford Ch. HOLOSTARS-EN",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/jurardtrexford",
+   "group": "Holostars",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/jurardtrexford"
+  },
+  {
+   "vtuber": "kaheru",
+   "character": null,
+   "stream": {
+    "label": "Kaheru Ch. カヘルチャンネル",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/kaheru_orange",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/kaheru_orange"
+  },
+  {
+   "vtuber": "Kaiel",
+   "character": null,
+   "stream": {
+    "label": "Kaiel - Twitch",
+    "url": "https://www.twitch.tv/Kaiel",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/vKaielz",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/vKaielz"
+  },
+  {
+   "vtuber": "Kaine Knight",
+   "character": null,
+   "stream": {
+    "label": "KaineKnight - Twitch",
+    "url": "https://www.twitch.tv/KaineKnight",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/KaineKnight_",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/KaineKnight_"
+  },
+  {
+   "vtuber": "Karbon",
+   "character": "John Truther",
+   "stream": {
+    "label": "karbon - Twitch",
+    "url": "https://www.twitch.tv/karbon",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/KarbonVT",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/KarbonVT"
+  },
+  {
+   "vtuber": "Keiseira",
+   "character": null,
+   "stream": {
+    "label": "keiseira - Twitch",
+    "url": "https://www.twitch.tv/keiseira",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/keiseiraVT",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/keiseiraVT"
+  },
+  {
+   "vtuber": "KloeKroc",
+   "character": "Sgt. Randa Right",
+   "stream": {
+    "label": "KloeKroc - Twitch",
+    "url": "https://www.twitch.tv/KloeKroc",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/KloeKroc",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/KloeKroc"
+  },
+  {
+   "vtuber": "Koziichu",
+   "character": "Susanna Lynn/Susie",
+   "stream": {
+    "label": "koziichu - Twitch",
+    "url": "https://www.twitch.tv/koziichu",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/koziichu",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/koziichu"
+  },
+  {
+   "vtuber": "Kyun Shino",
+   "character": "Ken Feusd",
+   "stream": {
+    "label": "KyunShino - Live on Twitch",
+    "url": "https://www.twitch.tv/KyunShino",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/KyunShino",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/KyunShino"
+  },
+  {
+   "vtuber": "Kyuru Rin",
+   "character": null,
+   "stream": {
+    "label": "Kyuru Rin【Aegis-Link】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/KyuruRinSama",
+   "group": "Aegis-Link",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/KyuruRinSama"
+  },
+  {
+   "vtuber": "Lambriel",
+   "character": "Beef Jezos",
+   "stream": {
+    "label": "Lambriel - Twitch",
+    "url": "https://www.twitch.tv/Lambriel",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/LambrielVT",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/LambrielVT"
+  },
+  {
+   "vtuber": "Lan Philia",
+   "character": "Juniper Su",
+   "stream": {
+    "label": "Lan Philia 【Aegis-Link】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/LanPhilia",
+   "group": "Aegis-Link",
+   "role": "Police",
+   "callSign": null,
+   "reference": "\"143 going 10-41. How you doin'?\" From Liberty City con artist to LSPD officer. Juniper Su has spent years working the gray areas of the law. Now she's ready to see what life looks like on the other side. Though...old habits die hard.",
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/LanPhilia"
+  },
+  {
+   "vtuber": "Lemmie",
+   "character": "Hana Toolset",
+   "stream": {
+    "label": "https://www.twitch.tv/LEMMIE",
+    "url": "https://www.twitch.tv/LEMMIE",
+    "platform": "Twitch",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/residentlemonj",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/residentlemonj"
+  },
+  {
+   "vtuber": "Leo Kuga",
+   "character": "Roman Tique",
+   "stream": {
+    "label": "Leo Kuga / 久我レオ",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/kugaleo_Q",
+   "group": "Neo-Porte",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/kugaleo_Q"
+  },
+  {
+   "vtuber": "Liffeh",
+   "character": "Moody Raeteur",
+   "stream": {
+    "label": "liffeh - Twitch",
+    "url": "https://www.twitch.tv/liffeh",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/Liffeh",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Liffeh"
+  },
+  {
+   "vtuber": "Lindo Abyss",
+   "character": null,
+   "stream": {
+    "label": "https://www.twitch.tv/lindoabyss/",
+    "url": "https://www.twitch.tv/lindoabyss/",
+    "platform": "Twitch",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/LindoAbyss",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/LindoAbyss"
+  },
+  {
+   "vtuber": "Luca Kaneshiro",
+   "character": "Luca Santos",
+   "stream": {
+    "label": "Luca Kaneshiro【NIJISANJI EN】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/luca_kaneshiro",
+   "group": "NIJISANJI",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/luca_kaneshiro"
+  },
+  {
+   "vtuber": "Lucius Merryweather",
+   "character": "Bob Burgerweather",
+   "stream": {
+    "label": null,
+    "url": null,
+    "platform": "Unknown",
+    "linkSource": "not in sheet"
+   },
+   "x": null,
+   "group": "Astraline",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": null
+  },
+  {
+   "vtuber": "Lucks Shi",
+   "character": null,
+   "stream": {
+    "label": "https://www.twitch.tv/lucksshi",
+    "url": "https://www.twitch.tv/lucksshi",
+    "platform": "Twitch",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/LucksShi",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/LucksShi"
+  },
+  {
+   "vtuber": "LUIGIODAVINCII",
+   "character": "Mr. Hugh Wallen Kenneth Bossen",
+   "stream": {
+    "label": "LuigioDaVincii - Twitch",
+    "url": "https://www.twitch.tv/LuigioDaVincii",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/luigiodavincii",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/luigiodavincii"
+  },
+  {
+   "vtuber": "Lunaria",
+   "character": "Lucía García, \"Granny Lulu\"",
+   "stream": {
+    "label": "Lunaria - Twitch",
+    "url": "https://www.twitch.tv/Lunaria",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/LunariaAyaren",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/LunariaAyaren"
+  },
+  {
+   "vtuber": "LykoLianna",
+   "character": "Cadet Evie Dence",
+   "stream": {
+    "label": "Lyko Lianna Ch.【V4Mirai】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/LykoLianna",
+   "group": "V4Mirai",
+   "role": "Police",
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [
+    "character: sheet \"Cadet Evie Dence\" vs wiki \"Evie Dence\""
+   ],
+   "avatar": "https://unavatar.io/x/LykoLianna"
+  },
+  {
+   "vtuber": "Mao",
+   "character": null,
+   "stream": {
+    "label": "itsukimao - Twitch",
+    "url": "https://www.twitch.tv/itsukimao",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/ItsukiMaoVT",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/ItsukiMaoVT"
+  },
+  {
+   "vtuber": "Marie Forager",
+   "character": "Holly Daze",
+   "stream": {
+    "label": "marieforager - Twitch",
+    "url": "https://www.twitch.tv/marieforager",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/MarieForager",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/MarieForager"
+  },
+  {
+   "vtuber": "Marika Kurenai",
+   "character": null,
+   "stream": {
+    "label": "marika_krn - Twitch",
+    "url": "https://www.twitch.tv/marika_krn",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/marika_krn",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/marika_krn"
+  },
+  {
+   "vtuber": "Michaela Laws",
+   "character": "Seraphina Salvador",
+   "stream": {
+    "label": "VAMichaelaLaws - Twitch",
+    "url": "https://www.twitch.tv/VAMichaelaLaws",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/VAMichaelaLaws",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/VAMichaelaLaws"
+  },
+  {
+   "vtuber": "Mima Meidou",
+   "character": null,
+   "stream": {
+    "label": "https://www.youtube.com/@mimameidou",
+    "url": "https://www.youtube.com/@mimameidou",
+    "platform": "YouTube",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/MimaMeidou",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/MimaMeidou"
+  },
+  {
+   "vtuber": "Mintmai",
+   "character": null,
+   "stream": {
+    "label": "Mintmai",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/mintmaiVT",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/mintmaiVT"
+  },
+  {
+   "vtuber": "moka anon",
+   "character": "Winnie A. Nightveil",
+   "stream": {
+    "label": "AnonMoka - Twitch",
+    "url": "https://www.twitch.tv/AnonMoka",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/AnonMoka",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/AnonMoka"
+  },
+  {
+   "vtuber": "MrSilkASMR",
+   "character": "Norm Normalson",
+   "stream": {
+    "label": "MrSilkASMR - Twitch",
+    "url": "https://www.twitch.tv/MrSilkASMR",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/AsmrSilk",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/AsmrSilk"
+  },
+  {
+   "vtuber": "Namiji Freesia Ch. ナミジ・フリージア",
+   "character": "Michelle Hooker \"Mish\"",
+   "stream": {
+    "label": "Namiji Freesia Ch. ナミジ・フリージア【novamore】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/namijifreesia",
+   "group": "novamore",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/namijifreesia"
+  },
+  {
+   "vtuber": "Nana Asteria",
+   "character": "Baidi Suki",
+   "stream": {
+    "label": "Nana Asteria Ch. アステリアなな",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/NanaAsteria",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/NanaAsteria"
+  },
+  {
+   "vtuber": "Natsu Nami",
+   "character": "Tenshi Conscience",
+   "stream": {
+    "label": null,
+    "url": null,
+    "platform": "Unknown",
+    "linkSource": "not in sheet"
+   },
+   "x": "https://x.com/NatsuNamiVT",
+   "group": "Indie",
+   "role": "Paramedic",
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/NatsuNamiVT"
+  },
+  {
+   "vtuber": "Naya Torinko",
+   "character": null,
+   "stream": {
+    "label": "NayaTorinko - Twitch",
+    "url": "https://www.twitch.tv/NayaTorinko",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/nayatorinko",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/nayatorinko"
+  },
+  {
+   "vtuber": "Nayuta Umbrage",
+   "character": null,
+   "stream": {
+    "label": "Nayuta Umbrage【FIRST STAGE PRODUCTION EN】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/NayutaUmbrage",
+   "group": "First Stage Production",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/NayutaUmbrage"
+  },
+  {
+   "vtuber": "Notorious Goose",
+   "character": "Jeffrey Hootenanny",
+   "stream": {
+    "label": "TheNotoriousGoose - Twitch",
+    "url": "https://www.twitch.tv/TheNotoriousGoose",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/NotoriousGoose",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/NotoriousGoose"
+  },
+  {
+   "vtuber": "novagloss",
+   "character": null,
+   "stream": {
+    "label": "novaglosss - Twitch",
+    "url": "https://www.twitch.tv/novaglosss",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/novagloss",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/novagloss"
+  },
+  {
+   "vtuber": "Nyana",
+   "character": null,
+   "stream": {
+    "label": "https://www.twitch.tv/nyanimoo_",
+    "url": "https://www.twitch.tv/nyanimoo_",
+    "platform": "Twitch",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/Nyanimoo",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Nyanimoo"
+  },
+  {
+   "vtuber": "Nyra Nightclaw",
+   "character": "Officer Lila Nightshot",
+   "stream": {
+    "label": "Nyra Nightclaw【IZIGENIA】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/NyraNightclaw",
+   "group": "IZIGENIA",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/NyraNightclaw"
+  },
+  {
+   "vtuber": "Octavio",
+   "character": "Pansuelo \"Panny\" O. Macquiao",
+   "stream": {
+    "label": "Octavio Ch. HOLOSTARS-EN",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/octavio_holo",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/octavio_holo"
+  },
+  {
+   "vtuber": "Omi",
+   "character": "Omi No Joke",
+   "stream": {
+    "label": "omi_vt - Twitch",
+    "url": "https://www.twitch.tv/omi_vt",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/omi_vt",
+   "group": "Indie",
+   "role": "Police Captain",
+   "callSign": "077",
+   "reference": null,
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/omi_vt"
+  },
+  {
+   "vtuber": "Ophie Ouroboros",
+   "character": null,
+   "stream": {
+    "label": "Ophie Ouroboros",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/OphieOuroboros",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/OphieOuroboros"
+  },
+  {
+   "vtuber": "Paige Terner",
+   "character": "Dan G. Masters",
+   "stream": {
+    "label": "Paige Terner Ch. 【V4Mirai】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/paigeterner_",
+   "group": "V4Mirai",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/paigeterner_"
+  },
+  {
+   "vtuber": "Pan パン",
+   "character": null,
+   "stream": {
+    "label": "Pan VTuber パン",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/panthebread",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/panthebread"
+  },
+  {
+   "vtuber": "PeachTreeMcGee",
+   "character": "Sunny Savannah",
+   "stream": {
+    "label": "peachtreemcgee - Twitch",
+    "url": "https://www.twitch.tv/peachtreemcgee",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/PeachTreeMcGee",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/PeachTreeMcGee"
+  },
+  {
+   "vtuber": "Phreid",
+   "character": "Payton Dweemer",
+   "stream": {
+    "label": "Phreid",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/phreid_",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/phreid_"
+  },
+  {
+   "vtuber": "POKO",
+   "character": "Havoc Daze",
+   "stream": {
+    "label": "POKO 🐡⛓️ | Pufferfish Bossu (@PokoPokyu) / X",
+    "url": null,
+    "platform": "Other",
+    "linkSource": "unknown"
+   },
+   "x": "https://x.com/PokoPokyu",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/PokoPokyu"
+  },
+  {
+   "vtuber": "Pups",
+   "character": "Coraluna Paws",
+   "stream": {
+    "label": "pups - Twitch",
+    "url": "https://www.twitch.tv/pups",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/puppuppies2",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/puppuppies2"
+  },
+  {
+   "vtuber": "Rae Laveire",
+   "character": "Panacea Lasso",
+   "stream": {
+    "label": "RaeLaveire - Twitch",
+    "url": "https://www.twitch.tv/RaeLaveire",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/raelaveire",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/raelaveire"
+  },
+  {
+   "vtuber": "Rai Galilei",
+   "character": null,
+   "stream": {
+    "label": "Rai Galilei【NIJISANJI / にじさんじ】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/Rai_Galilei",
+   "group": "NIJISANJI",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Rai_Galilei"
+  },
+  {
+   "vtuber": "Raian Valerius",
+   "character": null,
+   "stream": {
+    "label": "Raian Valerius Ch.",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/raianvalerius",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/raianvalerius"
+  },
+  {
+   "vtuber": "Raizō",
+   "character": null,
+   "stream": {
+    "label": "Raizoshu - Live on Twitch",
+    "url": "https://www.twitch.tv/Raizoshu",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/Raizoshu",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Raizoshu"
+  },
+  {
+   "vtuber": "Ray Kasuta",
+   "character": null,
+   "stream": {
+    "label": "RayKasuta - Twitch",
+    "url": "https://www.twitch.tv/RayKasuta",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/RayKasuta",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/RayKasuta"
+  },
+  {
+   "vtuber": "Reisa Forte",
+   "character": "Rachel Ford",
+   "stream": {
+    "label": "reisaforte - Twitch",
+    "url": "https://www.twitch.tv/reisaforte",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/reisaforte",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/reisaforte"
+  },
+  {
+   "vtuber": "Remia Aotsuki",
+   "character": null,
+   "stream": {
+    "label": "Remia Aotsuki 【VSPO! EN】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/RemiaAotsuki",
+   "group": "VSPO!",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/RemiaAotsuki"
+  },
+  {
+   "vtuber": "RenNeedHealing",
+   "character": "Jin Nayah",
+   "stream": {
+    "label": "Renneedhealing",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/Renneedhealing",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Renneedhealing"
+  },
+  {
+   "vtuber": "Reya Skyheart",
+   "character": "Johnny Tallahassee",
+   "stream": {
+    "label": "ReyaSkyheart - Twitch",
+    "url": "https://www.twitch.tv/ReyaSkyheart",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/ReyaSkyheart",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/ReyaSkyheart"
+  },
+  {
+   "vtuber": "Ricky",
+   "character": "Howl Lynn",
+   "stream": {
+    "label": "Ricky",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/RickyVT_",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/RickyVT_"
+  },
+  {
+   "vtuber": "RiiKami",
+   "character": "Dr. Luscious Lavender",
+   "stream": {
+    "label": "riikamivt - Twitch",
+    "url": "https://www.twitch.tv/riikamivt",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/RiiKami",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/RiiKami"
+  },
+  {
+   "vtuber": "RoraKyun",
+   "character": null,
+   "stream": {
+    "label": "RoraKyun - Twitch",
+    "url": "https://www.twitch.tv/RoraKyun",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/RoraKyun",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/RoraKyun"
+  },
+  {
+   "vtuber": "Rosco Graves",
+   "character": null,
+   "stream": {
+    "label": "Rosco Graves【FIRST STAGE PRODUCTION EN】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/rosco_graves",
+   "group": "First Stage Production",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/rosco_graves"
+  },
+  {
+   "vtuber": "Roy Chiato",
+   "character": "Detective Regal Cortado",
+   "stream": {
+    "label": "roychiato - Twitch",
+    "url": "https://www.twitch.tv/roychiato",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/RoyChiato",
+   "group": "Indie",
+   "role": "Police Detective",
+   "callSign": "072",
+   "reference": null,
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [
+    "character: sheet \"Detective Regal Cortado\" vs wiki \"Regal Cortado\""
+   ],
+   "avatar": "https://unavatar.io/x/RoyChiato"
+  },
+  {
+   "vtuber": "Ruri ✦ Lazuli Solvayne",
+   "character": null,
+   "stream": {
+    "label": "gachiruri - Twitch",
+    "url": "https://www.twitch.tv/gachiruri",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/GachiRuri",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/GachiRuri"
+  },
+  {
+   "vtuber": "Ruridori Kafka | 璃鳥歌深",
+   "character": null,
+   "stream": {
+    "label": "Ruridori Kafka / 璃鳥歌深【IZIGENIA】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/RuridoriKafka",
+   "group": "IZIGENIA",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/RuridoriKafka"
+  },
+  {
+   "vtuber": "Sadewa Sagara",
+   "character": null,
+   "stream": {
+    "label": "Sadewa Sagara【PANDAVVA】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/Sadewa_Sagara",
+   "group": "PANDAVVA",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/Sadewa_Sagara"
+  },
+  {
+   "vtuber": "sadlights",
+   "character": "Victoria Thistlebottom",
+   "stream": {
+    "label": "sadlights - Twitch",
+    "url": "https://www.twitch.tv/sadlights",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/sadlightsch",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/sadlightsch"
+  },
+  {
+   "vtuber": "saiken, M.D.",
+   "character": "Dean Miks",
+   "stream": {
+    "label": "saiken, M.D.",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/saikenMD",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/saikenMD"
+  },
+  {
+   "vtuber": "SANA",
+   "character": "Waiwai",
+   "stream": {
+    "label": "https://twitch.tv/sanauchiha",
+    "url": "https://twitch.tv/sanauchiha",
+    "platform": "Twitch",
+    "linkSource": "sheet"
+   },
+   "x": "https://x.com/SanaUchiha1",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/SanaUchiha1"
+  },
+  {
+   "vtuber": "sanpaku",
+   "character": "Jimmy Umami",
+   "stream": {
+    "label": "sanpaku_ - Twitch",
+    "url": "https://www.twitch.tv/sanpaku_",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/sanpaku_ttv",
+   "group": "Indie",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/sanpaku_ttv"
+  },
+  {
+   "vtuber": "SciFri",
+   "character": "Jackson Bridges",
+   "stream": {
+    "label": "scifri - Twitch",
+    "url": "https://www.twitch.tv/scifri",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/SciFriTV",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/SciFriTV"
+  },
+  {
+   "vtuber": "Sclimbo",
+   "character": "Jortacus",
+   "stream": {
+    "label": "VTuberMale - Twitch",
+    "url": "https://www.twitch.tv/VTuberMale",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/vtubermale",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/vtubermale"
+  },
+  {
+   "vtuber": "Sedric Alfiere",
+   "character": "Sed Curry",
+   "stream": {
+    "label": "Sedric Alfiere【IZIGENIA】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/SedricAlfiere",
+   "group": "IZIGENIA",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/SedricAlfiere"
+  },
+  {
+   "vtuber": "SHAO AN | 宵安",
+   "character": "Dorian Rafe Justice Eunike Kensington Lawson/Sha'an \"Mr. Nothing\" Hyde",
+   "stream": {
+    "label": "SHAO AN【IZIGENIA】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/ShaoAnVT",
+   "group": "IZIGENIA",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/ShaoAnVT"
+  },
+  {
+   "vtuber": "Shun Nightsong",
+   "character": "Shnu P.",
+   "stream": {
+    "label": "Shun Nightsong",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/ShunNightsong",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/ShunNightsong"
+  },
+  {
+   "vtuber": "SleepyPhVT",
+   "character": null,
+   "stream": {
+    "label": "sleepyphvt - Twitch",
+    "url": "https://www.twitch.tv/sleepyphvt",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/Sleepyph1",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Sleepyph1"
+  },
+  {
+   "vtuber": "Sugi Aoki",
+   "character": "Blue (Lady Aoki)",
+   "stream": {
+    "label": "Sugi Aoki Ch. 杉青木",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/SugiAoki",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/SugiAoki"
+  },
+  {
+   "vtuber": "Syenite",
+   "character": "Sye NuTTTela",
+   "stream": {
+    "label": "syenut - Live on Twitch",
+    "url": "https://www.twitch.tv/syenut",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/syenut",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/syenut"
+  },
+  {
+   "vtuber": "𝒔𝒚𝒎𝒃𝒙𝒍",
+   "character": null,
+   "stream": {
+    "label": "symbxl",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/symbxl_",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/symbxl_"
+  },
+  {
+   "vtuber": "taehoongie",
+   "character": "Nugu Sayo",
+   "stream": {
+    "label": "taehoongie - Twitch",
+    "url": "https://www.twitch.tv/taehoongie",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/taehoongieVT",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/taehoongieVT"
+  },
+  {
+   "vtuber": "Taiga Chama",
+   "character": null,
+   "stream": {
+    "label": "TaigaChama - Twitch",
+    "url": "https://www.twitch.tv/TaigaChama",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/Taiga_Chama",
+   "group": "Invicta",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Taiga_Chama"
+  },
+  {
+   "vtuber": "Taiga Toragami",
+   "character": null,
+   "stream": {
+    "label": "Taiga Toragami Ch. ChromaSHIFT",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/TaigaToragami",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/TaigaToragami"
+  },
+  {
+   "vtuber": "TOKI",
+   "character": "Servink Fäyce",
+   "stream": {
+    "label": "TOKIRIEL - Twitch",
+    "url": "https://www.twitch.tv/TOKIRIEL",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/tokiriel",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/tokiriel"
+  },
+  {
+   "vtuber": "Vantacrow Bringer",
+   "character": "Vantacrow Bringett",
+   "stream": {
+    "label": "Vantacrow Bringer 【NIJISANJI EN】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/Tyrant_Vanta",
+   "group": "NIJISANJI",
+   "role": "Truck Driver",
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Tyrant_Vanta"
+  },
+  {
+   "vtuber": "Vezalius Bandage",
+   "character": null,
+   "stream": {
+    "label": null,
+    "url": null,
+    "platform": "Unknown",
+    "linkSource": "not in sheet"
+   },
+   "x": null,
+   "group": "NIJISANJI",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": null
+  },
+  {
+   "vtuber": "Vox Akuma",
+   "character": null,
+   "stream": {
+    "label": "Vox Akuma【NIJISANJI EN】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/Vox_Akuma",
+   "group": "NIJISANJI",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Vox_Akuma"
+  },
+  {
+   "vtuber": "Xochipilli",
+   "character": "Lowe Ryder",
+   "stream": {
+    "label": "XochipilliVT - Twitch",
+    "url": "https://www.twitch.tv/XochipilliVT",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/Xochipillivt",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Xochipillivt"
+  },
+  {
+   "vtuber": "YanderEgg",
+   "character": "Sammy the Sasquatch",
+   "stream": {
+    "label": "YanderEgg - Twitch",
+    "url": "https://www.twitch.tv/YanderEgg",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/YanderEggsmr",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/YanderEggsmr"
+  },
+  {
+   "vtuber": "Yoto 夜都",
+   "character": null,
+   "stream": {
+    "label": "Yoto 夜都 | JP Vtuber",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/kochirayoto",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/kochirayoto"
+  },
+  {
+   "vtuber": "Yu Q. Wilson",
+   "character": "Yukyun Willerton",
+   "stream": {
+    "label": "Yu Q. Wilson 【NIJISANJI EN】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/YuQWilson",
+   "group": "NIJISANJI",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/YuQWilson"
+  },
+  {
+   "vtuber": "yunerss",
+   "character": "Dianthus Thorne",
+   "stream": {
+    "label": null,
+    "url": null,
+    "platform": "Unknown",
+    "linkSource": "unknown"
+   },
+   "x": "https://x.com/yunerss",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/yunerss"
+  },
+  {
+   "vtuber": "Yupina",
+   "character": null,
+   "stream": {
+    "label": "Yupina_Ch - Live on Twitch",
+    "url": "https://www.twitch.tv/Yupina_Ch",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/Yupina_Ch",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Yupina_Ch"
+  },
+  {
+   "vtuber": "Yura Rikudou / 六道ユラ",
+   "character": "Rainer LaRue",
+   "stream": {
+    "label": "Yura Rikudou / 六道ユラ",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/YuraRikudou",
+   "group": "Requiem",
+   "role": "Weazel News",
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet",
+    "wiki"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/YuraRikudou"
+  },
+  {
+   "vtuber": "Yuu Ch. 絢世ユウ",
+   "character": null,
+   "stream": {
+    "label": "Yuu Ch. 絢世ユウ 【Phase Connect】",
+    "url": null,
+    "platform": "YouTube",
+    "linkSource": "unknown (sheet gives channel title only)"
+   },
+   "x": "https://x.com/ayaseyuuu",
+   "group": "Phase Connect",
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "groupSource": "sheet channel tag",
+   "avatar": "https://unavatar.io/x/ayaseyuuu"
+  },
+  {
+   "vtuber": "Yuya",
+   "character": null,
+   "stream": {
+    "label": "Yuyabi - Twitch",
+    "url": "https://www.twitch.tv/Yuyabi",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/Yuyabii",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Yuyabii"
+  },
+  {
+   "vtuber": "Zak Shadows",
+   "character": "Ryder Knox",
+   "stream": {
+    "label": "Zak_Shadows - Twitch",
+    "url": "https://www.twitch.tv/Zak_Shadows",
+    "platform": "Twitch",
+    "linkSource": "derived from Twitch channel name"
+   },
+   "x": "https://x.com/Zak_Shadows",
+   "group": null,
+   "role": null,
+   "callSign": null,
+   "reference": null,
+   "sources": [
+    "sheet"
+   ],
+   "conflicts": [],
+   "avatar": "https://unavatar.io/x/Zak_Shadows"
+  }
+ ]
+}
