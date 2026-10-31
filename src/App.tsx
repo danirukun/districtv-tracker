@@ -80,27 +80,27 @@ export default function App() {
       </div>
     </header>
 
-    <main className="max-w-7xl mx-auto px-4 py-6 grid lg:grid-cols-[1fr_300px] gap-6">
+    <main className="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-6">
       <section className="min-w-0">
         <div className="sticky top-0 z-10 bg-paper/95 py-3 space-y-2 border-b border-ink/10">
           <div className="flex gap-2 items-center">
             <input value={q} onChange={e => setQ(e.target.value)} placeholder="Find a VTuber, character or role" className="flex-1 min-w-0 bg-white px-3 py-2 text-sm outline-none focus:ring-2 ring-cyan" />
             <span data-testid="shown" data-count={shown.length} className="text-xs font-display whitespace-nowrap"><b className="text-tower">{shown.length}</b> shown</span>
           </div>
-          <div className="flex gap-1.5 overflow-x-auto pb-1">
+          <div className="chip-row flex gap-1.5 overflow-x-auto pb-1 min-w-0 max-w-full">
             {['All', ...plats.map(x => x[0])].map(x => { const n = count({ pf: x }); return <button key={x} data-chip="platform" data-value={x} data-count={n} onClick={() => setPf(x)} className={chip(pf === x) + (n ? '' : ' opacity-40')}>{x} <span className="opacity-60">{n}</span></button> })}
             <span className="w-px bg-ink/20 mx-1" />
             <button data-chip="role" data-count={count({ role: true })} onClick={() => setRoleOnly(!roleOnly)} className={chip(roleOnly)}>Has known role <span className="opacity-60">{count({ role: true })}</span></button>
           </div>
-          <div className="flex gap-1.5 overflow-x-auto pb-1">
+          <div className="chip-row flex gap-1.5 overflow-x-auto pb-1 min-w-0 max-w-full">
             {['All', ...groups.map(x => x[0])].map(x => { const n = count({ g: x }); return <button key={x} data-chip="agency" data-value={x} data-count={n} onClick={() => setG(x)} className={chip(g === x) + (n ? '' : ' opacity-40')}>{x} <span className="opacity-60">{n}</span></button> })}
           </div>
         </div>
-        <div className="mt-4 grid sm:grid-cols-2 xl:grid-cols-3 gap-3">{shown.map(p => <Card key={p.vtuber} p={p} i={ps.indexOf(p)} />)}</div>
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">{shown.map(p => <Card key={p.vtuber} p={p} i={ps.indexOf(p)} />)}</div>
         {!shown.length && <div className="mt-8 text-center text-sm text-ink/55">No one matches <b>{[pf !== 'All' && pf, g !== 'All' && g, roleOnly && 'known role', q && `"${q}"`].filter(Boolean).join(' + ')}</b>. <button onClick={() => { setPf('All'); setG('All'); setRoleOnly(false); setQ('') }} className="ml-1 px-2 py-1 bg-cyan text-ink font-semibold outline-chip">Clear filters</button></div>}
       </section>
 
-      <aside className="space-y-5 text-sm">
+      <aside className="min-w-0 space-y-5 text-sm">
         <section className="bg-white outline-card halftone p-4">
           <h2 className="font-display font-bold italic text-tower uppercase tracking-wide">Where to watch</h2>
           <table className="mt-2 w-full"><tbody>{plats.map(([k, n]) => <tr key={k} className="border-t border-ink/10">

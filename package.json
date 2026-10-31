@@ -10,7 +10,8 @@
   "shots": "node scripts/shots.mjs",
   "build:worker": "npm run build && node scripts/build-worker.mjs",
   "shots:live": "node scripts/shots-live.mjs",
-  "test:filters": "node scripts/filter-audit.mjs"
+  "test:filters": "node scripts/filter-audit.mjs",
+  "test:layout": "node scripts/layout-audit.mjs"
  },
  "dependencies": {
   "react": "^19.3.1",
