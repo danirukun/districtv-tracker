@@ -1,1 +1,28 @@
-{"name":"districtv-tracker","private":true,"type":"module","scripts":{"dev":"vite","build":"tsc -b && vite build","preview":"vite preview","scrape":"node scripts/scrape.mjs","shots":"node scripts/shots.mjs"},"dependencies":{"react":"^19.3.1","react-dom":"^19.3.1"},"devDependencies":{"@tailwindcss/vite":"^4.3.3","@types/react":"^19.3.0","@types/react-dom":"^19.3.0","@vitejs/plugin-react":"^6.1.2","playwright":"^1.64.1","tailwindcss":"^4.3.3","typescript":"^7.0.2","vite":"^8.3.5"}}
+{
+ "name": "districtv-tracker",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "dev": "vite",
+  "build": "tsc -b && vite build",
+  "preview": "vite preview",
+  "scrape": "node scripts/scrape.mjs",
+  "shots": "node scripts/shots.mjs",
+  "build:worker": "npm run build && node scripts/build-worker.mjs",
+  "shots:live": "node scripts/shots-live.mjs"
+ },
+ "dependencies": {
+  "react": "^19.3.1",
+  "react-dom": "^19.3.1"
+ },
+ "devDependencies": {
+  "@tailwindcss/vite": "^4.3.3",
+  "@types/react": "^19.3.0",
+  "@types/react-dom": "^19.3.0",
+  "@vitejs/plugin-react": "^6.1.2",
+  "playwright": "^1.64.1",
+  "tailwindcss": "^4.3.3",
+  "typescript": "^7.0.2",
+  "vite": "^8.3.5"
+ }
+}
