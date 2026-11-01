@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import data from './data/districtv.json'
-import { TwitchLogo, YoutubeLogo, XLogo, ArrowSquareOut, ShieldCheck, IdentificationCard, Hash, Broadcast, Airplane, Play, MagnifyingGlass, XCircle } from '@phosphor-icons/react'
+import { TwitchLogo, YoutubeLogo, XLogo, ArrowSquareOut, Coffee, ShieldCheck, IdentificationCard, Hash, Broadcast, Airplane, Play, MagnifyingGlass, XCircle } from '@phosphor-icons/react'
 const W = 'bold' as const
 const PlatIcon = ({ p, size = 14 }: { p: string; size?: number }) => p === 'Twitch' ? <TwitchLogo size={size} weight="fill" /> : p === 'YouTube' ? <YoutubeLogo size={size} weight="fill" /> : <Broadcast size={size} weight={W} />
 type P = (typeof data.participants)[number]
@@ -140,6 +140,6 @@ export default function App() {
       </aside>
     </main>
     <footer className="max-w-7xl mx-auto px-4 pb-8 text-[11px] text-ink/45">Fan tracker. Data: <a className="underline" href="https://nijien.miraheze.org/wiki/District_V/Characters/Season_2">NijiEN wiki</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/htmlview">community sheet</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/htmlview">ID card sheet</a> · scraped {data.meta.scrapedAt.slice(0, 10)}
-      <div className="mt-2"><a href="https://x.com/danirukun" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink"><XLogo size={12} weight={W} />Built by danirukun</a></div></footer>
+      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1"><a href="https://x.com/danirukun" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink"><XLogo size={12} weight={W} />Built by danirukun</a><a href="https://ko-fi.com/danirukun" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink"><Coffee size={12} weight={W} />Support on Ko-fi</a></div></footer>
   </div>
 }
