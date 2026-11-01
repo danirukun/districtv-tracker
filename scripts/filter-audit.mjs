@@ -2,7 +2,7 @@
 // URL=http://localhost:5173 node scripts/filter-audit.mjs
 import { chromium } from 'playwright'; import fs from 'node:fs'
 const ps = JSON.parse(fs.readFileSync(new URL('../src/data/districtv.json', import.meta.url))).participants
-const NONE = 'Unaffiliated / unknown', grp = p => p.group ?? NONE
+const NONE = 'Unaffiliated', grp = p => p.group ?? NONE
 const want = (pf, g, role) => ps.filter(p => (pf === 'All' || p.stream.platform === pf) && (g === 'All' || grp(p) === g) && (!role || p.role)).length
 const b = await chromium.launch(); const page = await b.newPage({ viewport: { width: Number(process.env.W ?? 1440), height: 900 } })
 const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => m.type() === 'error' && errs.push(m.text()))

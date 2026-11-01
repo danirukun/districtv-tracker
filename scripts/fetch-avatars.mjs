@@ -21,5 +21,6 @@ for(const p of d.participants){let s=slug(p.vtuber);while(used.has(s))s+='-2';us
     try{const u=await fn(p);if(!u)continue;const buf=Buffer.from(await(await get(u)).arrayBuffer());
       await sharp(buf).resize(256,256,{fit:'cover'}).webp({quality:72}).toFile(`public/avatars/${s}.webp`);
       p.avatar=`/avatars/${s}.webp`;p.avatarSource={type:name,url:u};cov[name]=(cov[name]||0)+1;break}catch(e){}}
+  if(!p.avatar&&fs.existsSync(`public/avatars/${s}.webp`)){p.avatar=`/avatars/${s}.webp`;p.avatarSource={type:"cached"}}
   if(!p.avatar)none.push(p.vtuber)}
 fs.writeFileSync(F,JSON.stringify(d,null,2));console.log(cov,'none:',none);

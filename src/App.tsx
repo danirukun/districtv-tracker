@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
 import data from './data/districtv.json'
-import { TwitchLogo, YoutubeLogo, XLogo, ArrowSquareOut, Warning, Broadcast, Airplane, Play, MagnifyingGlass, XCircle } from '@phosphor-icons/react'
+import { TwitchLogo, YoutubeLogo, XLogo, ArrowSquareOut, ShieldCheck, IdentificationCard, Hash, Broadcast, Airplane, Play, MagnifyingGlass, XCircle } from '@phosphor-icons/react'
 const W = 'bold' as const
 const PlatIcon = ({ p, size = 14 }: { p: string; size?: number }) => p === 'Twitch' ? <TwitchLogo size={size} weight="fill" /> : p === 'YouTube' ? <YoutubeLogo size={size} weight="fill" /> : <Broadcast size={size} weight={W} />
 type P = (typeof data.participants)[number]
 const START = new Date('2026-11-03T23:00:00Z'), END = new Date('2026-11-15T23:59:59Z') // boarding pass: 03 Nov 3PM PST / 04 Nov 8AM JST; passport expiry 14–15 Nov
-const NONE = 'Unaffiliated / unknown'
+const NONE = 'Unaffiliated'
 // Normalise for matching: case, accents, 【tags】, "EN"/"ID"/"JP" branch suffixes, punctuation
 const norm = (x: string) => x.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/g, ' ').trim()
 const agencyKey = (x: string) => norm(x).replace(/\b(en|id|jp|kr)\b/g, '').replace(/\s+/g, '').replace('にじさんじ', 'nijisanji')
@@ -20,19 +20,21 @@ function Avatar({ p, size = 56 }: { p: P; size?: number }) {
   const [bad, setBad] = useState(false)
   const init = p.vtuber.replace(/[^A-Za-z ]/g, '').split(' ').map(w => w[0]).join('').slice(0, 2) || '?'
   return bad || !p.avatar
-    ? <div style={{ width: size, height: size }} className="grid place-items-center bg-tower font-display font-bold text-tower shrink-0" title="No avatar available">{init}</div>
+    ? <div style={{ width: size, height: size }} className="grid place-items-center bg-tower font-display font-bold text-tower shrink-0">{init}</div>
     : <img src={p.avatar} alt="" width={size} height={size} loading="lazy" onError={() => setBad(true)} className="object-cover shrink-0 bg-tower" style={{ width: size, height: size }} />
 }
 
 function mrz(p: P, i: number) {
-  const up = (x: string | null) => (x ?? 'TBA').toUpperCase().replace(/[^A-Z0-9]+/g, '<')
+  const up = (x: string | null) => (x ?? '').toUpperCase().replace(/[^A-Z0-9]+/g, '<')
   return [`DV2<<NO${String(i + 1).padStart(3, '0')}<<${up(p.vtuber)}<<${up(p.character)}`, `${up(p.group)}<<${up(p.role)}<<${up(p.stream.platform)}`].map(l => (l + '<'.repeat(44)).slice(0, 44))
 }
 function F({ k, v, accent }: { k: string; v: string | null; accent?: boolean }) {
-  return <div className="min-w-0"><dt className="pp-label">{k}</dt><dd className={`truncate font-display font-bold uppercase ${accent ? 'text-[#5B8CFF]' : 'text-white'} ${v ? '' : 'opacity-40'}`}>{v ?? 'TBA'}</dd></div>
+  if (!v) return null
+  return <div className="min-w-0"><dt className="pp-label">{k}</dt><dd className={`truncate font-display font-bold uppercase ${accent ? 'text-[#5B8CFF]' : 'text-white'}`}>{v}</dd></div>
 }
 function Card({ p, i }: { p: P; i: number }) {
   const w = watchUrl(p)
+  const tag = p.tags?.live[0] ?? p.tags?.general[0]
   return <article className="passport relative text-white min-w-0 overflow-hidden">
     <div className="flex items-start justify-between px-3 pt-2.5">
       <span className="pp-logo">DISTRICT<span className="text-white">V</span></span>
@@ -41,16 +43,20 @@ function Card({ p, i }: { p: P; i: number }) {
     <div className="grid grid-cols-[88px_1fr] gap-3 px-3 pt-2">
       <div className="pp-photo"><Avatar p={p} size={86}  /></div>
       <dl className="grid grid-cols-1 gap-1.5 text-[13px] min-w-0">
-        <div className="min-w-0"><dt className="pp-label">Name</dt><dd className="font-display font-medium uppercase leading-tight text-[#C9D6FF] break-words">{p.vtuber}<br /><span className={p.character ? '' : 'opacity-40'}>({p.character ?? 'TBA'})</span></dd></div>
+        <div className="min-w-0"><dt className="pp-label">Name</dt><dd className="font-display font-medium uppercase leading-tight text-[#C9D6FF] break-words">{p.vtuber}{p.character && <><br /><span>({p.character})</span></>}</dd></div>
         <div className="grid grid-cols-2 gap-2"><F k="Affiliation" v={p.group} accent /><F k="Occupation" v={p.role ? p.role + (p.callSign ? ` · ${p.callSign}` : '') : null} /></div>
       </dl>
     </div>
     <div className="flex flex-wrap gap-1.5 px-3 pt-2.5 text-xs whitespace-nowrap">
       {w ? <a href={w} target="_blank" rel="noreferrer" className={`${plat[p.stream.platform]} px-2 py-1 font-semibold inline-flex items-center gap-1`} title={p.stream.linkSource}><PlatIcon p={p.stream.platform} /> Watch on {p.stream.platform} <ArrowSquareOut size={12} weight={W} /></a>
-        : <span className="px-2 py-1 bg-white/10 text-white/60">Stream TBA</span>}
+        : null}
+      {p.altStream && <a href={p.altStream.url} target="_blank" rel="noreferrer" className={`${plat[p.altStream.platform]} px-2 py-1 font-semibold inline-flex items-center gap-1`} aria-label={`Also on ${p.altStream.platform}`}><PlatIcon p={p.altStream.platform} /></a>}
+      {!p.altStream && p.platforms && p.platforms.filter(x => x !== p.stream.platform).map(x => <span key={x} className={`${plat[x]} px-2 py-1 inline-flex items-center`} title={`Also streams on ${x}`}><PlatIcon p={x} /></span>)}
       {p.x && <a href={p.x} target="_blank" rel="noreferrer" className="px-2 py-1 bg-white/10 hover:bg-white/20 font-semibold inline-flex items-center gap-1"><XLogo size={12} weight={W} />{handle(p)}</a>}
-      {p.conflicts.length > 0 && <span className="px-2 py-1 bg-amber-400 text-ink font-semibold inline-flex items-center gap-1" title={p.conflicts.join('\n')}><Warning size={12} weight={W} />Sources differ</span>}
+      {p.idTweet && <a href={p.idTweet} target="_blank" rel="noreferrer" className="px-2 py-1 bg-white/10 hover:bg-white/20 font-semibold inline-flex items-center gap-1"><IdentificationCard size={12} weight={W} />ID</a>}
+      {p.staff && <span className="px-2 py-1 bg-[#5B8CFF] text-ink font-semibold inline-flex items-center gap-1"><ShieldCheck size={12} weight={W} />{p.staff}</span>}
     </div>
+    {tag && <a href={`https://x.com/search?q=${encodeURIComponent(tag)}&f=live`} target="_blank" rel="noreferrer" className="block px-3 pt-2 text-xs text-[#C9D6FF] hover:text-white truncate"><span className="inline-flex items-center gap-1"><Hash size={12} weight={W} />{tag.slice(1)}</span></a>}
     <div className="pp-mrz mt-2.5" aria-hidden>{mrz(p, i).map(l => <div key={l}>{l}</div>)}</div>
   </article>
 }
@@ -64,7 +70,7 @@ export default function App() {
   const match = (p: P, o: { g?: string; pf?: string; role?: boolean; q?: string } = {}) => {
     const G = o.g ?? g, PF = o.pf ?? pf, R = o.role ?? roleOnly, Q = norm(o.q ?? q)
     return (G === 'All' || agencyKey(grp(p)) === agencyKey(G)) && (PF === 'All' || p.stream.platform === PF) && (!R || !!p.role) &&
-      (!Q || norm([p.vtuber, p.character, p.role, p.group, handle(p), p.stream.label].join(' ')).includes(Q))
+      (!Q || norm([p.vtuber, p.character, p.role, p.group, handle(p), p.stream.label, ...(p.tags ? Object.values(p.tags).flat() : [])].join(' ')).includes(Q))
   }
   const shown = ps.filter(p => match(p))
   const count = (o: Parameters<typeof match>[1]) => ps.filter(p => match(p, o)).length
@@ -110,7 +116,6 @@ export default function App() {
             <td className="py-1.5"><span className="inline-flex items-center gap-2"><span className={`inline-grid place-items-center w-5 h-5 text-white ${plat[k]}`}><PlatIcon p={k} size={12} /></span>{k}</span></td>
             <td className="text-right font-bold font-display">{n}</td>
             <td className="w-24 pl-2"><div className="h-1.5 bg-cyan" style={{ width: `${n / ps.length * 100}%` }} /></td></tr>)}</tbody></table>
-          <p className="mt-2 text-[11px] text-ink/55"><b>Live status</b> isn't connected yet; links open each channel.</p>
         </section>
 
         <section className="bg-white outline-card p-4">
@@ -118,7 +123,6 @@ export default function App() {
           <ul className="mt-2 space-y-2">{roles.map(([r, list]) => <li key={r}>
             <div className="font-display font-bold text-xs uppercase text-cyan">{r} <span className="text-ink/45">{list.length}</span></div>
             <div className="flex flex-wrap gap-1 mt-1">{list.map(p => <span key={p.vtuber} className="px-1.5 py-0.5 bg-ink/5 text-xs">{p.character ?? p.vtuber}</span>)}</div></li>)}</ul>
-          <p className="mt-2 text-[11px] text-ink/55">Only <b>{ps.filter(p => p.role).length}</b> roles announced so far. Relationships aren't published yet.</p>
         </section>
 
         <section className="boarding outline-card overflow-hidden">
@@ -127,15 +131,15 @@ export default function App() {
             <div className="pp-label !text-ink/60">To</div>
             <div className="font-display font-bold text-4xl leading-none text-ink inline-flex items-center gap-2"><Airplane size={26} weight="fill" className="text-[#3D6BE0]" />LOS</div><div className="text-xs font-semibold text-ink">Los Santos, SA · GTA V RP</div>
             <table className="mt-3 w-full text-xs text-ink border-t border-ink/20"><tbody>{[
-              ['Departs', '03 Nov 2026 · 3PM PST / 6PM EST / 11PM GMT'], ['Arrives (Asia)', '04 Nov 2026 · 12AM CET / 8AM JST'], ['Expiry', '14–15 Nov 2026'], ['Daily hours', 'TBA'], ['Server', 'TBA'], ['Hashtag', '#DistrictV2'],
-            ].map(([k, v]) => <tr key={k} className="border-b border-ink/10"><th className="py-1.5 pr-2 text-left font-semibold text-ink/55 whitespace-nowrap align-top">{k}</th><td className={v === 'TBA' ? 'opacity-40' : 'font-bold'}>{v}</td></tr>)}</tbody></table>
+              ['Departs', '03 Nov 2026 · 3PM PST / 6PM EST / 11PM GMT'], ['Arrives (Asia)', '04 Nov 2026 · 12AM CET / 8AM JST'], ['Expiry', '14–15 Nov 2026'], ['Hashtag', '#DistrictV2'],
+            ].map(([k, v]) => <tr key={k} className="border-b border-ink/10"><th className="py-1.5 pr-2 text-left font-semibold text-ink/55 whitespace-nowrap align-top">{k}</th><td className="font-bold">{v}</td></tr>)}</tbody></table>
             <div className="barcode mt-3 h-8" aria-hidden />
           </div>
           <a href="https://youtu.be/_bFsxdBlHLs" target="_blank" rel="noreferrer" className="block bg-ink text-paper px-4 py-2 text-xs font-display font-bold"><span className="inline-flex items-center gap-1.5"><Play size={12} weight="fill" />Watch the cinematic trailer<ArrowSquareOut size={12} weight={W} /></span></a>
-          <p className="px-4 py-2 text-[11px] text-ink/55 bg-white">Times from the boarding-pass template shared by participants (e.g. @erisavtuber); expiry from the passport template.</p>
         </section>
       </aside>
     </main>
-    <footer className="max-w-7xl mx-auto px-4 pb-8 text-[11px] text-ink/45">Fan tracker. Data: <a className="underline" href="https://nijien.miraheze.org/wiki/District_V/Characters/Season_2">NijiEN wiki</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/htmlview">community sheet</a> · scraped {data.meta.scrapedAt.slice(0, 10)}</footer>
+    <footer className="max-w-7xl mx-auto px-4 pb-8 text-[11px] text-ink/45">Fan tracker. Data: <a className="underline" href="https://nijien.miraheze.org/wiki/District_V/Characters/Season_2">NijiEN wiki</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/htmlview">community sheet</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/htmlview">ID card sheet</a> · scraped {data.meta.scrapedAt.slice(0, 10)}
+      <div className="mt-2"><a href="https://x.com/danirukun" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink"><XLogo size={12} weight={W} />Built by danirukun</a></div></footer>
   </div>
 }
