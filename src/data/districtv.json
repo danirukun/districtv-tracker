@@ -1,6 +1,6 @@
 {
   "meta": {
-    "event": "District V \u2014 Season 2 (DistrictV2)",
+    "event": "District V — Season 2 (DistrictV2)",
     "format": "GTA V roleplay server event (per wiki categories: Series, Roleplay)",
     "hashtag": "#DistrictV2 (unverified)",
     "dates": null,
@@ -14,7 +14,7 @@
       "sheet": "https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/export?format=csv",
       "sheet2": "https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/export?format=csv&gid=0"
     },
-    "scrapedAt": "2026-11-01T09:47:32.060Z"
+    "scrapedAt": "2026-11-01T20:19:51.365Z"
   },
   "participants": [
     {
@@ -55,7 +55,45 @@
       }
     },
     {
-      "vtuber": "Akira Tsukiyono (\u6708\u591c\u4e43\u3042\u304d\u3089)",
+      "vtuber": "Akira Kitsui (狐井アキラ)",
+      "character": "Akira Kitsui",
+      "stream": {
+        "label": "Kiichan Ch. 狐井アキラ",
+        "url": null,
+        "platform": "YouTube",
+        "linkSource": "unknown (sheet gives channel title only)"
+      },
+      "x": "https://x.com/KitsuiAkira",
+      "group": "PVB",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet",
+        "sheet2"
+      ],
+      "conflicts": [],
+      "avatar": null,
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#kitsuillust"
+        ],
+        "clip": [],
+        "live": [
+          "#KiichanLIVE"
+        ],
+        "general": []
+      },
+      "idTweet": "https://x.com/KitsuiAkira/status/2116835372269478041",
+      "avatarSource": null
+    },
+    {
+      "vtuber": "Akira Tsukiyono (月夜乃あきら)",
       "character": "Akira Tsukiyono",
       "stream": {
         "label": "https://www.youtube.com/@AkiraTsukiyono",
@@ -79,10 +117,10 @@
         "art": [],
         "clip": [],
         "live": [
-          "#\u6708\u591c\u4e43\u89b3\u5bdf\u5831\u544a"
+          "#月夜乃観察報告"
         ],
         "general": [
-          "#\u6708\u591c\u4e43\u3042\u304d\u3089"
+          "#月夜乃あきら"
         ]
       },
       "idTweet": "https://x.com/AkiraTsukiyono/status/2116460642903396600",
@@ -134,7 +172,7 @@
       "vtuber": "Altus Zendoji",
       "character": "Key Dinn",
       "stream": {
-        "label": "Altus Zendoji\u3010FIRST STAGE PRODUCTION EN\u3011",
+        "label": "Altus Zendoji【FIRST STAGE PRODUCTION EN】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -360,9 +398,15 @@
         "art": [
           "#Arikyagraphy"
         ],
-        "clip": [],
-        "live": [],
-        "general": []
+        "clip": [
+          "#CaughtKya"
+        ],
+        "live": [
+          "#Arikya"
+        ],
+        "general": [
+          "#Arikya"
+        ]
       },
       "idTweet": "https://x.com/arikyaVT/status/2116731165004398820",
       "avatarSource": {
@@ -374,7 +418,7 @@
       "vtuber": "Ashkariel",
       "character": "Tucker Lightsout",
       "stream": {
-        "label": "Ashkariel\u3010FIRST STAGE PRODUCTION EN\u3011",
+        "label": "Ashkariel【FIRST STAGE PRODUCTION EN】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -492,10 +536,10 @@
       "vtuber": "Azeria",
       "character": "Izzy Koehen",
       "stream": {
-        "label": "youtube.com/@azeriadayo",
-        "url": "https://youtube.com/@azeriadayo",
+        "label": "Azeria",
+        "url": null,
         "platform": "YouTube",
-        "linkSource": "sheet 2"
+        "linkSource": "unknown (sheet gives channel title only)"
       },
       "x": "https://x.com/azeriadayo",
       "group": "Indie",
@@ -525,8 +569,8 @@
       },
       "idTweet": "https://x.com/azeriadayo/status/2116354575829704937",
       "avatarSource": {
-        "type": "youtube",
-        "url": "https://yt3.googleusercontent.com/jduUoRWOCgrUOKYIecvPudyVH8uklHgt_t6fOwf-btin1Otx8SzsGnmVA4Jj5x8KA1AqMBRS=s900-c-k-c0x00ffffff-no-rj"
+        "type": "x",
+        "url": "https://pbs.twimg.com/profile_images/2096253349196865536/gwN3RGbF_400x400.jpg"
       }
     },
     {
@@ -568,7 +612,7 @@
       "vtuber": "B.B. -MuaMua",
       "character": "B.B.Muamua",
       "stream": {
-        "label": "B.B. -MuaMua / \u3079\u3079 \u3082\u3042\u3082\u3042\u3010IZIGENIA\u3011",
+        "label": "B.B. -MuaMua / べべ もあもあ【IZIGENIA】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -765,24 +809,30 @@
         "linkSource": "sheet"
       },
       "x": "https://x.com/bebeduckVT",
-      "group": "DAYJOBU",
+      "group": "DayJobÜ",
       "role": null,
       "callSign": null,
       "reference": null,
       "sources": [
         "sheet",
+        "wiki",
         "sheet2"
       ],
       "conflicts": [],
       "avatar": "/avatars/bibe.webp",
-      "groupSource": "sheet 2",
       "tags": {
         "art": [
           "#maganduck"
         ],
-        "clip": [],
-        "live": [],
-        "general": []
+        "clip": [
+          "#BibeClips"
+        ],
+        "live": [
+          "#BibeTime"
+        ],
+        "general": [
+          "#BebeDuck"
+        ]
       },
       "idTweet": "https://x.com/bebeduckVT/status/2116508430248943733",
       "avatarSource": {
@@ -875,6 +925,78 @@
       }
     },
     {
+      "vtuber": "BVG",
+      "character": "Eden Clair",
+      "stream": {
+        "label": "twitch.tv/honeybvg",
+        "url": "https://twitch.tv/honeybvg",
+        "platform": "Twitch",
+        "linkSource": "sheet 2"
+      },
+      "x": "https://x.com/honeybvg",
+      "group": "Indie",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet2",
+        "X"
+      ],
+      "conflicts": [],
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#artBVG"
+        ],
+        "clip": [],
+        "live": [],
+        "general": []
+      },
+      "idTweet": "https://x.com/honeybvg/status/2116985891717869634",
+      "avatar": "/avatars/bvg.webp",
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/3c502b3b-ea65-46a0-96fd-2d45c09133e2-profile_image-300x300.png"
+      }
+    },
+    {
+      "vtuber": "Cana",
+      "character": "Cassi Nova",
+      "stream": {
+        "label": "Cana - Twitch",
+        "url": "https://www.twitch.tv/Cana",
+        "platform": "Twitch",
+        "linkSource": "derived from Twitch channel name"
+      },
+      "x": "https://x.com/CanariaVTuber",
+      "group": "Indie",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet",
+        "sheet2"
+      ],
+      "conflicts": [],
+      "avatar": "/avatars/cana.webp",
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#canariadraw"
+        ],
+        "clip": [
+          "#canaclips"
+        ],
+        "live": [],
+        "general": []
+      },
+      "idTweet": "https://x.com/CanariaVTuber/status/2116880029032272217",
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/b78d73a2-1905-4ec1-94d9-c2aab7b2fccd-profile_image-300x300.png"
+      }
+    },
+    {
       "vtuber": "Captain Camille",
       "character": "Brooke Collie",
       "stream": {
@@ -913,6 +1035,41 @@
       "avatarSource": {
         "type": "twitch",
         "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/f3af9497-7a89-4440-8cce-cf824a05dcec-profile_image-300x300.png"
+      }
+    },
+    {
+      "vtuber": "Cela vann Ridian",
+      "character": "Cecilia 'Cece' Galloway",
+      "stream": {
+        "label": "https://www.youtube.com/@Cela_vR",
+        "url": "https://www.youtube.com/@Cela_vR",
+        "platform": "YouTube",
+        "linkSource": "sheet"
+      },
+      "x": "https://x.com/Cela_vR",
+      "group": "Releum",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet",
+        "sheet2"
+      ],
+      "conflicts": [],
+      "avatar": "/avatars/cela-vann-ridian.webp",
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#ArtCellar"
+        ],
+        "clip": [],
+        "live": [],
+        "general": []
+      },
+      "idTweet": "https://x.com/Cela_vR/status/2116805615922319706",
+      "avatarSource": {
+        "type": "youtube",
+        "url": "https://yt3.googleusercontent.com/OqAmHdTqnh1L2FYDpZLVQujM7iFJURLNQ-TaEDRWb28O-q6VDmTB0bofolHOuVa1_IZWB8TA=s900-c-k-c0x00ffffff-no-rj"
       }
     },
     {
@@ -1053,10 +1210,10 @@
       "vtuber": "cind",
       "character": "Cind",
       "stream": {
-        "label": "twitch.tv/cind",
-        "url": "https://twitch.tv/cind",
+        "label": "cind - Twitch",
+        "url": "https://www.twitch.tv/cind",
         "platform": "Twitch",
-        "linkSource": "sheet 2"
+        "linkSource": "derived from Twitch channel name"
       },
       "x": "https://x.com/cindrr_",
       "group": "VVebcore",
@@ -1064,9 +1221,11 @@
       "callSign": null,
       "reference": null,
       "sources": [
+        "sheet",
         "sheet2"
       ],
       "conflicts": [],
+      "avatar": "/avatars/cind.webp",
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -1077,7 +1236,6 @@
         "general": []
       },
       "idTweet": "https://x.com/cindrr_/status/2116761370293383510",
-      "avatar": "/avatars/cind.webp",
       "avatarSource": {
         "type": "twitch",
         "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/4908ab66-edf1-4be8-8309-c6533bfa75b3-profile_image-300x300.png"
@@ -1211,10 +1369,50 @@
       }
     },
     {
+      "vtuber": "Daiya Diamandis",
+      "character": "Mr. Yeast",
+      "stream": {
+        "label": "DaiyaDiamandis - Twitch",
+        "url": "https://www.twitch.tv/DaiyaDiamandis",
+        "platform": "Twitch",
+        "linkSource": "derived from Twitch channel name"
+      },
+      "x": "https://x.com/DaiyaDiamandis",
+      "group": "Indie",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet",
+        "sheet2",
+        "X"
+      ],
+      "conflicts": [],
+      "avatar": "/avatars/daiya-diamandis.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#DaiyArts"
+        ],
+        "clip": [],
+        "live": [],
+        "general": []
+      },
+      "idTweet": "https://x.com/DaiyaDiamandis/status/2116893020037537826",
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/be4f5d63-5e7f-4ffa-b312-faaea6385901-profile_image-300x300.png"
+      }
+    },
+    {
       "vtuber": "Derem Kado",
       "character": "Darem Kado",
       "stream": {
-        "label": "Derem Kado - \u306b\u3058\u3055\u3093\u3058 / NIJISANJI",
+        "label": "Derem Kado - にじさんじ / NIJISANJI",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -1268,9 +1466,7 @@
         "sheet",
         "sheet2"
       ],
-      "conflicts": [
-        "character: kept \"Phil O'Knees\", sheet 2 ID card says \"Only Derps\""
-      ],
+      "conflicts": [],
       "avatar": "/avatars/derpy.webp",
       "groupSource": "sheet 2",
       "tags": {
@@ -1280,8 +1476,12 @@
         "clip": [
           "#DerpyClips"
         ],
-        "live": [],
-        "general": []
+        "live": [
+          "#DerpsUnleashed"
+        ],
+        "general": [
+          "#DerpsUnleashed"
+        ]
       },
       "idTweet": "https://x.com/OnlyDerps/status/2116352311215755769",
       "avatarSource": {
@@ -1293,7 +1493,7 @@
       "vtuber": "DubsteP",
       "character": "Dubby",
       "stream": {
-        "label": "DubsteP / \u30c0\u30d6\u30b9\u30c6\u30c3\u30d7\u3010IZIGENIA\u3011",
+        "label": "DubsteP / ダブステップ【IZIGENIA】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -1406,7 +1606,7 @@
       "vtuber": "Elira Pendora",
       "character": "Elira Pendora",
       "stream": {
-        "label": "Elira Pendora \u3010NIJISANJI EN\u3011",
+        "label": "Elira Pendora 【NIJISANJI EN】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -1425,7 +1625,7 @@
       "avatar": "/avatars/elira-pendora.webp",
       "tags": {
         "art": [
-          "#\u7d75\u30ea\u30fc\u30e9",
+          "#絵リーラ",
           "#pendorART"
         ],
         "clip": [],
@@ -1446,7 +1646,7 @@
       "vtuber": "Elvara Throne Rozalia",
       "character": "Eva B. Sober",
       "stream": {
-        "label": "Elvara Throne Rozalia\u3010IZIGENIA\u3011",
+        "label": "Elvara Throne Rozalia【IZIGENIA】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -1524,7 +1724,7 @@
     },
     {
       "vtuber": "ENVI",
-      "character": "Hillby Smilin",
+      "character": "Commander Hillby Smilin",
       "stream": {
         "label": "https://www.twitch.tv/Envi/",
         "url": "https://www.twitch.tv/Envi/",
@@ -1540,7 +1740,9 @@
         "sheet",
         "sheet2"
       ],
-      "conflicts": [],
+      "conflicts": [
+        "character: kept \"Commander Hillby Smilin\", sheet 2 ID card says \"Hillby Smilin\""
+      ],
       "avatar": "/avatars/envi.webp",
       "groupSource": "sheet 2",
       "tags": {
@@ -1602,7 +1804,7 @@
       "vtuber": "Eru Erudite",
       "character": "Eru Erudite",
       "stream": {
-        "label": "Eru Erudite \u3010Aegis-Link\u3011",
+        "label": "Eru Erudite 【Aegis-Link】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -1801,6 +2003,10 @@
         "character: kept \"Captain Max Load\", sheet 2 ID card says \"Max Load\""
       ],
       "avatar": "/avatars/fibbi.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -1861,7 +2067,7 @@
       "vtuber": "Finana Ryugu",
       "character": "Clover Field",
       "stream": {
-        "label": "Finana Ryugu \u3010NIJISANJI EN\u3011",
+        "label": "Finana Ryugu 【NIJISANJI EN】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -1888,7 +2094,7 @@
         ],
         "general": [
           "#FinanaRyugu",
-          "#\u30d5\u30a3\u30ca\u30fc\u30ca\u7adc\u5bae"
+          "#フィナーナ竜宮"
         ]
       },
       "idTweet": "https://x.com/FinanaRyugu/status/2116359795586297897",
@@ -1967,7 +2173,7 @@
       "vtuber": "Hana Macchia",
       "character": "Hana Macchia",
       "stream": {
-        "label": "Hana Macchia Ch.\u3010NIJISANJI\u30fb\u306b\u3058\u3055\u3093\u3058\u3011",
+        "label": "Hana Macchia Ch.【NIJISANJI・にじさんじ】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -2004,7 +2210,7 @@
     },
     {
       "vtuber": "Harmony Yume",
-      "character": "Harmoney Yume",
+      "character": null,
       "stream": {
         "label": "HarmonyYume - Twitch",
         "url": "https://www.twitch.tv/HarmonyYume",
@@ -2012,18 +2218,16 @@
         "linkSource": "derived from Twitch channel name"
       },
       "x": "https://x.com/Harmony_Yume",
-      "group": "INVICTA",
+      "group": "Invicta / DayJobÜ",
       "role": null,
       "callSign": null,
       "reference": null,
       "sources": [
         "sheet",
-        "sheet2"
+        "wiki"
       ],
       "conflicts": [],
       "avatar": "/avatars/harmony-yume.webp",
-      "groupSource": "sheet 2",
-      "idTweet": "https://x.com/Harmony_Yume/status/2116362817284559222",
       "avatarSource": {
         "type": "twitch",
         "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/d1df0a75-c2f4-4941-8f28-4dcc7bf467ec-profile_image-300x300.png"
@@ -2292,13 +2496,13 @@
       }
     },
     {
-      "vtuber": "Hyouma Kohaku (\u6c37\u9b54 \u7425\u73c0)",
+      "vtuber": "Hyouma Kohaku (氷魔 琥珀)",
       "character": "Dixon Myaz",
       "stream": {
-        "label": "https://www.youtube.com/@HyoumaKohaku",
-        "url": "https://www.youtube.com/@HyoumaKohaku",
+        "label": "Kohaku Hyouma",
+        "url": null,
         "platform": "YouTube",
-        "linkSource": "sheet"
+        "linkSource": "unknown (sheet gives channel title only)"
       },
       "x": "https://x.com/HyoumaKohaku",
       "group": "Indie",
@@ -2326,8 +2530,45 @@
       },
       "idTweet": "https://x.com/HyoumaKohaku/status/2116552644999397633",
       "avatarSource": {
-        "type": "youtube",
-        "url": "https://yt3.googleusercontent.com/uwpNLdsZ48Q21mF4lzo7QDhlKCkKgugAYGmyhQDZH7pBNhckvmZMOxzBycOZv-lkxDVoe7Dn=s900-c-k-c0x00ffffff-no-rj"
+        "type": "cached"
+      }
+    },
+    {
+      "vtuber": "hyuni",
+      "character": "Hiyu Ni",
+      "stream": {
+        "label": "https://www.twitch.tv/hyunicat",
+        "url": "https://www.twitch.tv/hyunicat",
+        "platform": "Twitch",
+        "linkSource": "sheet"
+      },
+      "x": "https://x.com/stinkyowlcat",
+      "group": "melo*chu",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet",
+        "sheet2",
+        "X"
+      ],
+      "conflicts": [],
+      "avatar": "/avatars/hyuni.webp",
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#hyunillust"
+        ],
+        "clip": [],
+        "live": [],
+        "general": [
+          "#hyunicat"
+        ]
+      },
+      "idTweet": "https://x.com/stinkyowlcat/status/2116963225505804749",
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/70a8bcad-b4fc-42a9-b3c4-9ff8716b0668-profile_image-300x300.png"
       }
     },
     {
@@ -2353,7 +2594,7 @@
       "groupSource": "sheet 2",
       "tags": {
         "art": [
-          "#\u30de\u30fc\u30e4\u30c8"
+          "#マーヤト"
         ],
         "clip": [],
         "live": [],
@@ -2472,7 +2713,7 @@
       "vtuber": "Jira Jisaki",
       "character": "Jira Jisaki",
       "stream": {
-        "label": "Jira Jisaki \u3010VSPO! EN\u3011",
+        "label": "Jira Jisaki 【VSPO! EN】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -2509,7 +2750,7 @@
       "vtuber": "Juno Umezono",
       "character": "Junano Umebozo",
       "stream": {
-        "label": "Juno Umezono\u3010VSPO! EN\u3011",
+        "label": "Juno Umezono【VSPO! EN】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -2585,7 +2826,7 @@
       "vtuber": "kaheru",
       "character": "Kaheru Orange",
       "stream": {
-        "label": "Kaheru Ch. \u30ab\u30d8\u30eb\u30c1\u30e3\u30f3\u30cd\u30eb",
+        "label": "Kaheru Ch. カヘルチャンネル",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -2671,17 +2912,17 @@
         "linkSource": "derived from Twitch channel name"
       },
       "x": "https://x.com/KaineKnight_",
-      "group": "INVICTA",
+      "group": "Invicta",
       "role": null,
       "callSign": null,
       "reference": null,
       "sources": [
         "sheet",
+        "wiki",
         "sheet2"
       ],
       "conflicts": [],
       "avatar": "/avatars/kaine-knight.webp",
-      "groupSource": "sheet 2",
       "tags": {
         "art": [
           "#KaineCG"
@@ -2775,6 +3016,56 @@
       }
     },
     {
+      "vtuber": "Keyzmi Heart",
+      "character": "Keyzmi Heart",
+      "stream": {
+        "label": "Keyzmi - Twitch",
+        "url": "https://www.twitch.tv/Keyzmi",
+        "platform": "Twitch",
+        "linkSource": "derived from Twitch channel name"
+      },
+      "x": "https://x.com/keyzmi",
+      "group": "Indie",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet",
+        "sheet2",
+        "X"
+      ],
+      "conflicts": [],
+      "avatar": "/avatars/keyzmi-heart.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#kozydiart"
+        ],
+        "clip": [
+          "#keylips"
+        ],
+        "live": [
+          "#keyzmiNOW"
+        ],
+        "general": []
+      },
+      "idTweet": "https://x.com/keyzmi/status/2116900760046981459",
+      "altStream": {
+        "label": "youtube.com/@keyzmi",
+        "url": "https://www.youtube.com/@keyzmi",
+        "platform": "YouTube",
+        "linkSource": "X bio"
+      },
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/e3c0efde-688e-4203-9835-e542a28c6149-profile_image-300x300.png"
+      }
+    },
+    {
       "vtuber": "KloeKroc",
       "character": "Sgt. Randa Right",
       "stream": {
@@ -2833,10 +3124,6 @@
         "character: kept \"Susanna Lynn/Susie\", sheet 2 ID card says \"Koziichu\""
       ],
       "avatar": "/avatars/koziichu.webp",
-      "platforms": [
-        "YouTube",
-        "Twitch"
-      ],
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -2864,17 +3151,17 @@
         "linkSource": "derived from Twitch channel name"
       },
       "x": "https://x.com/KyunShino",
-      "group": "DAYJOBU",
+      "group": "DayJobÜ",
       "role": null,
       "callSign": null,
       "reference": null,
       "sources": [
         "sheet",
+        "wiki",
         "sheet2"
       ],
       "conflicts": [],
       "avatar": "/avatars/kyun-shino.webp",
-      "groupSource": "sheet 2",
       "tags": {
         "art": [
           "#kyunstagram"
@@ -2895,7 +3182,7 @@
       "vtuber": "Kyuru Rin",
       "character": "Kyuru Rin",
       "stream": {
-        "label": "Kyuru Rin\u3010Aegis-Link\u3011",
+        "label": "Kyuru Rin【Aegis-Link】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -2969,7 +3256,7 @@
       "vtuber": "Lan Philia",
       "character": "Juniper Su",
       "stream": {
-        "label": "Lan Philia \u3010Aegis-Link\u3011",
+        "label": "Lan Philia 【Aegis-Link】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -3045,7 +3332,7 @@
       "vtuber": "Leo Kuga",
       "character": "Roman Tique",
       "stream": {
-        "label": "Leo Kuga / \u4e45\u6211\u30ec\u30aa",
+        "label": "Leo Kuga / 久我レオ",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -3064,13 +3351,13 @@
       "avatar": "/avatars/leo-kuga.webp",
       "tags": {
         "art": [
-          "#\u30e9\u4e45\u6211\u30ad"
+          "#ラ久我キ"
         ],
         "clip": [
-          "#\u4e45\u30ea\u30c3\u30d7"
+          "#久リップ"
         ],
         "live": [
-          "#\u4e45\u6211\u30bc\u30df"
+          "#久我ゼミ"
         ],
         "general": []
       },
@@ -3158,7 +3445,7 @@
       "vtuber": "Luca Kaneshiro",
       "character": "Luca Santos",
       "stream": {
-        "label": "Luca Kaneshiro\u3010NIJISANJI EN\u3011",
+        "label": "Luca Kaneshiro【NIJISANJI EN】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -3207,7 +3494,7 @@
         "linkSource": "derived from Twitch channel name"
       },
       "x": "https://x.com/Merrydawg",
-      "group": "Astraline",
+      "group": "ASTRALINE",
       "role": null,
       "callSign": null,
       "reference": null,
@@ -3310,7 +3597,7 @@
     },
     {
       "vtuber": "Lunaria",
-      "character": "Luc\u00eda Garc\u00eda, \"Granny Lulu\"",
+      "character": "Lucía García, \"Granny Lulu\"",
       "stream": {
         "label": "Lunaria - Twitch",
         "url": "https://www.twitch.tv/Lunaria",
@@ -3327,7 +3614,7 @@
         "sheet2"
       ],
       "conflicts": [
-        "character: kept \"Luc\u00eda Garc\u00eda, \"Granny Lulu\"\", sheet 2 ID card says \"Luc\u00eda Garc\u00eda\""
+        "character: kept \"Lucía García, \"Granny Lulu\"\", sheet 2 ID card says \"Lucía García\""
       ],
       "avatar": "/avatars/lunaria.webp",
       "groupSource": "sheet 2",
@@ -3349,7 +3636,7 @@
       "vtuber": "LykoLianna",
       "character": "Cadet Evie Dence",
       "stream": {
-        "label": "Lyko Lianna Ch.\u3010V4Mirai\u3011",
+        "label": "Lyko Lianna Ch.【V4Mirai】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -3366,7 +3653,7 @@
       ],
       "conflicts": [
         "character: sheet \"Cadet Evie Dence\" vs wiki \"Evie Dence\"",
-        "character: kept \"Cadet Evie Dence\", sheet 2 ID card says \"Lyko Lianna / Evie Dence\""
+        "character: kept \"Cadet Evie Dence\", sheet 2 ID card says \"Evie Dence\""
       ],
       "avatar": "/avatars/lykolianna.webp",
       "tags": {
@@ -3579,7 +3866,7 @@
     },
     {
       "vtuber": "Mii",
-      "character": "Bun-Mii",
+      "character": "Miisu Terias",
       "stream": {
         "label": "https://www.twitch.tv/bun_mii",
         "url": "https://www.twitch.tv/bun_mii",
@@ -3593,9 +3880,12 @@
       "reference": null,
       "sources": [
         "sheet",
+        "sheet2",
         "sheet2"
       ],
-      "conflicts": [],
+      "conflicts": [
+        "character: kept \"Miisu Terias\", sheet 2 ID card says \"Bun-Mii\""
+      ],
       "avatar": "/avatars/mii.webp",
       "platforms": [
         "YouTube",
@@ -3801,7 +4091,7 @@
       }
     },
     {
-      "vtuber": "Namiji Freesia Ch. \u30ca\u30df\u30b8\u30fb\u30d5\u30ea\u30fc\u30b8\u30a2",
+      "vtuber": "Namiji Freesia Ch. ナミジ・フリージア",
       "character": "Michelle Hooker \"Mish\"",
       "stream": {
         "label": "youtube.com/c/NamijiFreesia",
@@ -3843,7 +4133,7 @@
       "vtuber": "Nana Asteria",
       "character": "Baidi Suki",
       "stream": {
-        "label": "Nana Asteria Ch. \u30a2\u30b9\u30c6\u30ea\u30a2\u306a\u306a",
+        "label": "Nana Asteria Ch. アステリアなな",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -3879,13 +4169,50 @@
       }
     },
     {
+      "vtuber": "Nari Koh (고나리)",
+      "character": "Daisy Jones",
+      "stream": {
+        "label": "nari_koh - Twitch",
+        "url": "https://www.twitch.tv/nari_koh",
+        "platform": "Twitch",
+        "linkSource": "derived from Twitch channel name"
+      },
+      "x": "https://x.com/gumikoh_nari",
+      "group": "Indie",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet",
+        "sheet2"
+      ],
+      "conflicts": [],
+      "avatar": "/avatars/nari-koh.webp",
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#NarirangArt"
+        ],
+        "clip": [],
+        "live": [
+          "#GumihoLive"
+        ],
+        "general": []
+      },
+      "idTweet": "https://x.com/gumikoh_nari/status/2116972910040772991",
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/6c7dd335-5695-471d-828b-6c37a4124729-profile_image-300x300.png"
+      }
+    },
+    {
       "vtuber": "NatsuNami",
       "character": "Nyatsu Nyami",
       "stream": {
-        "label": "https://www.twitch.tv/natsunami",
-        "url": "https://www.twitch.tv/natsunami",
+        "label": "NatsuNami - Twitch",
+        "url": "https://www.twitch.tv/NatsuNami",
         "platform": "Twitch",
-        "linkSource": "sheet"
+        "linkSource": "derived from Twitch channel name"
       },
       "x": "https://x.com/NatsuNami",
       "group": "Indie",
@@ -3964,7 +4291,7 @@
       "vtuber": "Nayuta Umbrage",
       "character": "Nayuta Umbrage",
       "stream": {
-        "label": "Nayuta Umbrage\u3010FIRST STAGE PRODUCTION EN\u3011",
+        "label": "Nayuta Umbrage【FIRST STAGE PRODUCTION EN】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -4339,7 +4666,7 @@
       "vtuber": "Paige Terner",
       "character": "Dan G. Masters",
       "stream": {
-        "label": "Paige Terner Ch. \u3010V4Mirai\u3011",
+        "label": "Paige Terner Ch. 【V4Mirai】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -4377,26 +4704,26 @@
       }
     },
     {
-      "vtuber": "Pan \u30d1\u30f3",
+      "vtuber": "Pan パン",
       "character": null,
       "stream": {
-        "label": "Pan VTuber \u30d1\u30f3",
+        "label": "Pan VTuber パン",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
       },
       "x": "https://x.com/panthebread",
-      "group": "Indie",
+      "group": "DayJobÜ",
       "role": null,
       "callSign": null,
       "reference": null,
       "sources": [
         "sheet",
+        "wiki",
         "sheet2"
       ],
       "conflicts": [],
       "avatar": "/avatars/pan.webp",
-      "groupSource": "sheet 2",
       "tags": {
         "art": [
           "#panart"
@@ -4516,9 +4843,15 @@
         "art": [
           "#PokoPaint"
         ],
-        "clip": [],
-        "live": [],
-        "general": []
+        "clip": [
+          "#BossuClips"
+        ],
+        "live": [
+          "#PokoLive"
+        ],
+        "general": [
+          "#pokopokyu"
+        ]
       },
       "idTweet": "https://x.com/PokoPokyu/status/2116358970457588205",
       "avatarSource": {
@@ -4608,7 +4941,7 @@
       "vtuber": "Rai Galilei",
       "character": "Rai Galilei",
       "stream": {
-        "label": "Rai Galilei\u3010NIJISANJI / \u306b\u3058\u3055\u3093\u3058\u3011",
+        "label": "Rai Galilei【NIJISANJI / にじさんじ】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -4685,7 +5018,7 @@
       }
     },
     {
-      "vtuber": "Raiz\u014d",
+      "vtuber": "Raizō",
       "character": "Ko Dean / Lo Ki",
       "stream": {
         "label": "Raizoshu - Live on Twitch",
@@ -4797,7 +5130,7 @@
       "vtuber": "Remia Aotsuki",
       "character": "Remia Aotsuki",
       "stream": {
-        "label": "Remia Aotsuki \u3010VSPO! EN\u3011",
+        "label": "Remia Aotsuki 【VSPO! EN】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -5030,6 +5363,43 @@
       }
     },
     {
+      "vtuber": "RioFukai ( 深海 璃零)",
+      "character": "Nya Ting Wong",
+      "stream": {
+        "label": "RioFukai - Twitch",
+        "url": "https://www.twitch.tv/RioFukai",
+        "platform": "Twitch",
+        "linkSource": "derived from Twitch channel name"
+      },
+      "x": "https://x.com/RioFukai",
+      "group": "Indie",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet",
+        "sheet2"
+      ],
+      "conflicts": [],
+      "avatar": "/avatars/riofukai.webp",
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#Rioillust"
+        ],
+        "clip": [],
+        "live": [],
+        "general": [
+          "#RioSushiya"
+        ]
+      },
+      "idTweet": "https://x.com/RioFukai/status/2116918668756144300",
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/5dba58d8-780f-4355-a16f-998bd65a3b42-profile_image-300x300.png"
+      }
+    },
+    {
       "vtuber": "RoraKyun",
       "character": "Rorakyun",
       "stream": {
@@ -5074,7 +5444,7 @@
       "vtuber": "Rosco Graves",
       "character": "Foo Firme",
       "stream": {
-        "label": "Rosco Graves\u3010FIRST STAGE PRODUCTION EN\u3011",
+        "label": "Rosco Graves【FIRST STAGE PRODUCTION EN】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -5154,6 +5524,80 @@
       }
     },
     {
+      "vtuber": "Rua Sakuraha (桜羽琉愛)",
+      "character": "Ru Chen",
+      "stream": {
+        "label": "https://www.youtube.com/@sakuraharua",
+        "url": "https://www.youtube.com/@sakuraharua",
+        "platform": "YouTube",
+        "linkSource": "sheet"
+      },
+      "x": "https://x.com/sakuraha_rua",
+      "group": "ASTRALINE",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet",
+        "sheet2",
+        "X"
+      ],
+      "conflicts": [],
+      "avatar": "/avatars/rua-sakuraha.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#RuAtelier"
+        ],
+        "clip": [],
+        "live": [
+          "#RuaOnAir"
+        ],
+        "general": [
+          "#SakurahaRua"
+        ]
+      },
+      "idTweet": "https://x.com/sakuraha_rua/status/2116895862144242084",
+      "avatarSource": {
+        "type": "youtube",
+        "url": "https://yt3.googleusercontent.com/yqFCSoHTxGgLlglS9Sltz10LiPFxC7KROmX92xxRfrVjrai6snS24haLMZj4yd8na8zhxokb=s900-c-k-c0x00ffffff-no-rj"
+      }
+    },
+    {
+      "vtuber": "RubenSargasm",
+      "character": "Robin Banks",
+      "stream": {
+        "label": "https://www.twitch.tv/rubensargasm",
+        "url": "https://www.twitch.tv/rubensargasm",
+        "platform": "Twitch",
+        "linkSource": "sheet"
+      },
+      "x": "https://x.com/RubenSargasm",
+      "group": "Indie",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet",
+        "sheet2",
+        "X"
+      ],
+      "conflicts": [
+        "character: kept \"Robin Banks\", sheet 2 ID card says \"Robin Sanks\""
+      ],
+      "avatar": "/avatars/rubensargasm.webp",
+      "groupSource": "sheet 2",
+      "idTweet": "https://x.com/RubenSargasm/status/2116967251052265758",
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/146a8b46-adfd-4114-85fd-bb093f755c88-profile_image-300x300.png"
+      }
+    },
+    {
       "vtuber": "Ruri Lazuli Solvayne",
       "character": "Lazuli Solvayne",
       "stream": {
@@ -5191,10 +5635,10 @@
       }
     },
     {
-      "vtuber": "Ruridori Kafka | \u7483\u9ce5\u6b4c\u6df1",
+      "vtuber": "Ruridori Kafka | 璃鳥歌深",
       "character": "Kafka Ruridori (Kfk-001)",
       "stream": {
-        "label": "Ruridori Kafka / \u7483\u9ce5\u6b4c\u6df1\u3010IZIGENIA\u3011",
+        "label": "Ruridori Kafka / 璃鳥歌深【IZIGENIA】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -5229,7 +5673,7 @@
       "vtuber": "Sadewa Sagara",
       "character": "Sagara",
       "stream": {
-        "label": "Sadewa Sagara\u3010PANDAVVA\u3011",
+        "label": "Sadewa Sagara【PANDAVVA】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -5341,7 +5785,7 @@
       }
     },
     {
-      "vtuber": "Sakino Airi (\u54b2\u4e43\u611b\u8389)",
+      "vtuber": "Sakino Airi (咲乃愛莉)",
       "character": "Ayamu Miyao",
       "stream": {
         "label": "youtube.com/@SakinoAiri",
@@ -5564,7 +6008,7 @@
       "vtuber": "Sedric Alfiere",
       "character": "Sed Curry",
       "stream": {
-        "label": "Sedric Alfiere\u3010IZIGENIA\u3011",
+        "label": "Sedric Alfiere【IZIGENIA】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -5639,10 +6083,10 @@
       }
     },
     {
-      "vtuber": "SHAO AN | \u5bb5\u5b89",
+      "vtuber": "SHAO AN | 宵安",
       "character": "Dorian Rafe Justice Eunike Kensington Lawson/Sha'an \"Mr. Nothing\" Hyde",
       "stream": {
-        "label": "SHAO AN\u3010IZIGENIA\u3011",
+        "label": "SHAO AN【IZIGENIA】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -5798,7 +6242,7 @@
       "vtuber": "Sugi Aoki",
       "character": "Blue (Lady Aoki)",
       "stream": {
-        "label": "Sugi Aoki Ch. \u6749\u9752\u6728",
+        "label": "Sugi Aoki Ch. 杉青木",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -5869,7 +6313,7 @@
       }
     },
     {
-      "vtuber": "\ud835\udc94\ud835\udc9a\ud835\udc8e\ud835\udc83\ud835\udc99\ud835\udc8d",
+      "vtuber": "𝒔𝒚𝒎𝒃𝒙𝒍",
       "character": "Symbxl",
       "stream": {
         "label": "symbxl",
@@ -5950,8 +6394,8 @@
         "linkSource": "derived from Twitch channel name"
       },
       "x": "https://x.com/Taiga_Chama",
-      "group": "INVICTA",
-      "role": null,
+      "group": "Invicta / DayJobÜ",
+      "role": "Mechanic",
       "callSign": null,
       "reference": null,
       "sources": [
@@ -6026,7 +6470,7 @@
     },
     {
       "vtuber": "Tochi",
-      "character": "Tochi Yje Fenrir",
+      "character": "Miomel Y Polunzuelo Dela Cruz",
       "stream": {
         "label": "twitch.tv/tochi_vt",
         "url": "https://twitch.tv/tochi_vt",
@@ -6053,7 +6497,7 @@
     },
     {
       "vtuber": "TOKI",
-      "character": "Servink F\u00e4yce",
+      "character": "Servink Fäyce",
       "stream": {
         "label": "TOKIRIEL - Twitch",
         "url": "https://www.twitch.tv/TOKIRIEL",
@@ -6094,7 +6538,7 @@
       "vtuber": "TRiGGERPHiSH",
       "character": "Sia N. Court",
       "stream": {
-        "label": "TRiGGERPHiSH\u3010Aegis-Link\u3011",
+        "label": "TRiGGERPHiSH【Aegis-Link】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -6130,16 +6574,16 @@
       }
     },
     {
-      "vtuber": "Tsunano Toro (\u7db1\u4e43\u3068\u308d)",
-      "character": "Tara Burgerweather\uff08\u30bf\u30e9\uff09",
+      "vtuber": "Tsunano Toro (綱乃とろ)",
+      "character": "Tara Burgerweather（タラ）",
       "stream": {
-        "label": "\u7db1\u4e43\u3068\u308d (tsunanotoro)",
+        "label": "綱乃とろ (tsunanotoro)",
         "url": null,
         "platform": "Other",
         "linkSource": "unknown"
       },
       "x": "https://x.com/tsunano_toro",
-      "group": "Astraline",
+      "group": "ASTRALINE",
       "role": null,
       "callSign": null,
       "reference": null,
@@ -6152,14 +6596,14 @@
       "groupSource": "sheet 2",
       "tags": {
         "art": [
-          "#\u3064\u306a\u306e\u3042\u30fc\u3068"
+          "#つなのあーと"
         ],
         "clip": [],
         "live": [
-          "#\u3068\u308d\u306e\u653e\u8ab2\u5f8c"
+          "#とろの放課後"
         ],
         "general": [
-          "#\u7db1\u4e43\u3068\u308d",
+          "#綱乃とろ",
           "#TsunanoToro"
         ]
       },
@@ -6210,7 +6654,7 @@
       "vtuber": "Vantacrow Bringer",
       "character": "Vantacrow Bringett",
       "stream": {
-        "label": "Vantacrow Bringer \u3010NIJISANJI EN\u3011",
+        "label": "Vantacrow Bringer 【NIJISANJI EN】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -6248,6 +6692,41 @@
       }
     },
     {
+      "vtuber": "Velaerys",
+      "character": "Velaerys",
+      "stream": {
+        "label": "velaerys - Twitch",
+        "url": "https://www.twitch.tv/velaerys",
+        "platform": "Twitch",
+        "linkSource": "derived from Twitch channel name"
+      },
+      "x": "https://x.com/velaerys",
+      "group": "Indie",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet",
+        "sheet2"
+      ],
+      "conflicts": [],
+      "avatar": "/avatars/velaerys.webp",
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#visionaerys"
+        ],
+        "clip": [],
+        "live": [],
+        "general": []
+      },
+      "idTweet": "https://x.com/velaerys/status/2116774900958728453",
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/0e36ee05-2042-4d38-906f-b7a1bdf51845-profile_image-300x300.png"
+      }
+    },
+    {
       "vtuber": "Velz",
       "character": null,
       "stream": {
@@ -6270,40 +6749,6 @@
       "avatarSource": {
         "type": "x",
         "url": "https://pbs.twimg.com/profile_images/2110464834261413889/z5KGErpJ_400x400.png"
-      }
-    },
-    {
-      "vtuber": "Vera",
-      "character": "Velaerys",
-      "stream": {
-        "label": "twitch.tv/velaerys",
-        "url": "https://twitch.tv/velaerys",
-        "platform": "Twitch",
-        "linkSource": "sheet 2"
-      },
-      "x": "https://x.com/velaerys",
-      "group": "Indie",
-      "role": null,
-      "callSign": null,
-      "reference": null,
-      "sources": [
-        "sheet2"
-      ],
-      "conflicts": [],
-      "groupSource": "sheet 2",
-      "tags": {
-        "art": [
-          "#visionaerys"
-        ],
-        "clip": [],
-        "live": [],
-        "general": []
-      },
-      "idTweet": "https://x.com/velaerys/status/2116774900958728453",
-      "avatar": "/avatars/vera.webp",
-      "avatarSource": {
-        "type": "twitch",
-        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/0e36ee05-2042-4d38-906f-b7a1bdf51845-profile_image-300x300.png"
       }
     },
     {
@@ -6331,7 +6776,7 @@
       "vtuber": "Vox Akuma",
       "character": null,
       "stream": {
-        "label": "Vox Akuma\u3010NIJISANJI EN\u3011",
+        "label": "Vox Akuma【NIJISANJI EN】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -6443,7 +6888,7 @@
       }
     },
     {
-      "vtuber": "Yoto \u591c\u90fd",
+      "vtuber": "Yoto 夜都",
       "character": "Yoto Kochira",
       "stream": {
         "label": "youtube.com/@kochirayoto",
@@ -6473,7 +6918,7 @@
         "live": [],
         "general": [
           "#YotoEN",
-          "#\u591c\u90fd"
+          "#夜都"
         ]
       },
       "idTweet": "https://x.com/kochirayoto/status/2116440623192432692",
@@ -6486,7 +6931,7 @@
       "vtuber": "Yu Q. Wilson",
       "character": "Yukyun Willerton",
       "stream": {
-        "label": "Yu Q. Wilson \u3010NIJISANJI EN\u3011",
+        "label": "Yu Q. Wilson 【NIJISANJI EN】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -6524,38 +6969,45 @@
       }
     },
     {
-      "vtuber": "Yumiduka Dango \u5f13\u585a\u3060\u3093\u3054",
+      "vtuber": "Yumiduka Dango (弓塚だんご)",
       "character": "Yumiduka Dango",
       "stream": {
-        "label": null,
+        "label": "Yumiduka Dango 弓塚だんご",
         "url": null,
-        "platform": "Unknown",
-        "linkSource": "not listed"
+        "platform": "YouTube",
+        "linkSource": "unknown (sheet gives channel title only)"
       },
-      "x": "https://x.com/yumidukadango",
+      "x": "https://x.com/YumidukaDango",
       "group": "Indie",
       "role": null,
       "callSign": null,
       "reference": null,
       "sources": [
+        "sheet",
         "sheet2"
       ],
       "conflicts": [],
+      "avatar": "/avatars/yumiduka-dango.webp",
       "platforms": [
         "YouTube",
         "Twitch"
       ],
       "groupSource": "sheet 2",
       "tags": {
-        "art": [],
-        "clip": [],
-        "live": [],
+        "art": [
+          "#だんギャラリー"
+        ],
+        "clip": [
+          "#DangoMoments"
+        ],
+        "live": [
+          "#だんごらいぶ"
+        ],
         "general": [
-          "#\u5f13\u585a\u3060\u3093\u3054"
+          "#弓塚だんご"
         ]
       },
       "idTweet": "https://x.com/YumidukaDango/status/2116758743300141172",
-      "avatar": "/avatars/yumiduka-dango.webp",
       "avatarSource": {
         "type": "x",
         "url": "https://pbs.twimg.com/profile_images/2099915666761625600/NdwLrCu4_400x400.jpg"
@@ -6626,7 +7078,7 @@
       }
     },
     {
-      "vtuber": "Yura Rikudou / \u516d\u9053\u30e6\u30e9",
+      "vtuber": "Yura Rikudou / 六道ユラ",
       "character": "Rainer LaRue",
       "stream": {
         "label": "youtube.com/c/YuraRikudou",
@@ -6658,7 +7110,7 @@
         ],
         "general": [
           "#YuraRikudou",
-          "#\u516d\u9053\u30e6\u30e9"
+          "#六道ユラ"
         ]
       },
       "idTweet": "https://x.com/YuraRikudou/status/2116355348055703816",
@@ -6668,10 +7120,10 @@
       }
     },
     {
-      "vtuber": "Yuu Ch. \u7d62\u4e16\u30e6\u30a6",
+      "vtuber": "Yuu Ch. 絢世ユウ",
       "character": "Yuu Ayase",
       "stream": {
-        "label": "Yuu Ch. \u7d62\u4e16\u30e6\u30a6 \u3010Phase Connect\u3011",
+        "label": "Yuu Ch. 絢世ユウ 【Phase Connect】",
         "url": null,
         "platform": "YouTube",
         "linkSource": "unknown (sheet gives channel title only)"
@@ -6690,15 +7142,15 @@
       "avatar": "/avatars/yuu-ch.webp",
       "tags": {
         "art": [
-          "#\u7d62\u4e16\u8abf\u67fb\u5831\u544a"
+          "#絢世調査報告"
         ],
         "clip": [],
         "live": [
-          "#\u7d62\u4e16\u63a8\u7406\u4e2d"
+          "#絢世推理中"
         ],
         "general": [
           "#AyaseYuu",
-          "#\u7d62\u4e16\u30e6\u30a6"
+          "#絢世ユウ"
         ]
       },
       "idTweet": "https://x.com/ayaseyuuu/status/2116399987722784819",
@@ -6743,6 +7195,43 @@
       }
     },
     {
+      "vtuber": "Ywuria",
+      "character": "Ywuria",
+      "stream": {
+        "label": "Ywuria - Twitch",
+        "url": "https://www.twitch.tv/Ywuria",
+        "platform": "Twitch",
+        "linkSource": "derived from Twitch channel name"
+      },
+      "x": "https://x.com/ywuria",
+      "group": "Indie",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet",
+        "sheet2"
+      ],
+      "conflicts": [],
+      "avatar": "/avatars/ywuria.webp",
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#𝚃𝚑𝚎𝙰𝚛𝚝𝚘𝚏𝚂𝚞𝚜"
+        ],
+        "clip": [],
+        "live": [],
+        "general": [
+          "#𝚈𝚠𝚞𝚛𝚒𝚊"
+        ]
+      },
+      "idTweet": "https://x.com/ywuria/status/2116797899355156854",
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/f51975bd-f155-4064-94cb-4405ff506334-profile_image-300x300.png"
+      }
+    },
+    {
       "vtuber": "Zak Shadows",
       "character": "Ryder Knox",
       "stream": {
@@ -6780,6 +7269,52 @@
       }
     },
     {
+      "vtuber": "zombabee",
+      "character": "Alita Bitmore",
+      "stream": {
+        "label": "thezombabee - Twitch",
+        "url": "https://www.twitch.tv/thezombabee",
+        "platform": "Twitch",
+        "linkSource": "derived from Twitch channel name"
+      },
+      "x": "https://x.com/TZombabee",
+      "group": "Indie",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet",
+        "sheet2",
+        "X"
+      ],
+      "conflicts": [],
+      "avatar": "/avatars/zombabee.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#zombaart"
+        ],
+        "clip": [],
+        "live": [],
+        "general": []
+      },
+      "idTweet": "https://x.com/TZombabee/status/2116955646998290802",
+      "altStream": {
+        "label": "youtube.com/@Thezombabee",
+        "url": "https://www.youtube.com/@Thezombabee",
+        "platform": "YouTube",
+        "linkSource": "X bio"
+      },
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/f6cd0abd-fac8-45ac-8db8-3766e38e4bd5-profile_image-300x300.png"
+      }
+    },
+    {
       "vtuber": "ZOREN",
       "character": "old man",
       "stream": {
@@ -6789,17 +7324,19 @@
         "linkSource": "derived from Twitch channel name"
       },
       "x": "https://x.com/SralZoren",
-      "group": "Indie",
+      "group": "DayJobÜ",
       "role": null,
       "callSign": null,
       "reference": null,
       "sources": [
         "sheet",
+        "wiki",
         "sheet2"
       ],
-      "conflicts": [],
+      "conflicts": [
+        "character: sheet \"old man\" vs wiki \"Old Man Z\""
+      ],
       "avatar": "/avatars/zoren.webp",
-      "groupSource": "sheet 2",
       "tags": {
         "art": [
           "#DoarkArts"

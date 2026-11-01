@@ -35,7 +35,7 @@ for(const p of people){if(!p.group){const l=p.stream.label||'';const m=l.match(/
   p.avatar=null}  // filled by scripts/fetch-avatars.mjs (npm run avatars)
 // ---- Sheet 2: "Basic Informations" (RP names per ID card, affiliation, tags, ID tweets) ----
 const SHEET2='https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/export?format=csv&gid=0';
-const s2=parseCSV(await (await fetch(SHEET2)).text());const h2=s2.findIndex(r=>/Virtual Liver/i.test(r[0]||''));
+const s2=parseCSV(await (await fetch(SHEET2)).text());const h2=s2.findIndex(r=>/^twitter$/i.test((r[3]||'').trim()));
 const handle=u=>(u||'').replace(/^@/,'').replace(/^https?:\/\/(x|twitter)\.com\//,'').split(/[/?]/)[0].trim().toLowerCase()||null;
 const title=s=>s&&s.toLowerCase().replace(/(^|[\s"(\-.])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\bMc(\p{L})/gu,(m,b)=>'Mc'+b.toUpperCase());
 const tags=s=>(s||'').split(/\s+/).filter(t=>t.startsWith('#')&&t.length>1);
@@ -60,6 +60,12 @@ for(const r of s2.slice(h2+1)){const name=clean(r[0]);if(!name)continue;const xh
   if(g&&!p.group){p.group=g;p.groupSource='sheet 2';bump('group')}else if(g&&g!=='Indie'&&norm(p.group)!==norm(g)&&!norm(p.group).includes(norm(g))&&!norm(g).includes(norm(p.group)))log.conflicts.push(`${p.vtuber}: group "${p.group}" vs "${g}"`);
   const t={art:tags(r[6]),clip:tags(r[7]),live:tags(r[8]),general:tags(r[9])};if(Object.values(t).some(a=>a.length)){p.tags=t;bump('tags')}
   const id=(r[10]||'').match(/https:\/\/(x|twitter)\.com\/[^/\s]+\/status\/\d+/);if(id){p.idTweet=id[0].replace('twitter.com','x.com');bump('idTweet')}}
+// ---- Manual additions verified from X announcement posts (scripts/data/manual-additions.json) ----
+const mk=u=>u?{label:u.replace(/^https?:\/\/(www\.)?/,''),url:u,platform:/twitch/.test(u)?'Twitch':/youtu/.test(u)?'YouTube':'Other',linkSource:'X bio'}:null;
+for(const m of JSON.parse(fs.readFileSync('scripts/data/manual-additions.json','utf8'))){
+  const ex=people.find(p=>handle(p.x)===handle(m.x)||norm(p.vtuber)===norm(m.vtuber)||(m.character&&p.character&&norm(p.character)===norm(m.character)));
+  if(ex){ex.idTweet??=m.idTweet;ex.character??=m.character;if(!ex.group||ex.group==='Indie'&&m.group!=='Indie')ex.group=m.group;if(m.alt&&!ex.altStream&&ex.stream.url!==m.alt)ex.altStream=mk(m.alt);if(!ex.stream.url&&m.stream)ex.stream=mk(m.stream);ex.sources.push('X');continue} // already listed: fill gaps only
+  people.push({vtuber:m.vtuber,character:m.character,stream:mk(m.stream)||{label:null,url:null,platform:'Unknown',linkSource:'not listed'},x:m.x,group:m.group,groupSource:'X',role:null,callSign:null,reference:null,sources:['X'],conflicts:[],idTweet:m.idTweet,...(m.alt?{altStream:mk(m.alt)}:{}),...(m.platforms?{platforms:m.platforms}:{})})}
 for(const p of people)p.avatar=null;
 // unify group spelling (e.g. HOLOSTARS vs Holostars): keep the most common variant per key
 {const key=g=>g.toLowerCase().replace(/[^a-z0-9]/g,'');const c={};for(const p of people)if(p.group)(c[key(p.group)]??={})[p.group]=(c[key(p.group)][p.group]||0)+1;

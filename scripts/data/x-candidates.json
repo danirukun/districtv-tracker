@@ -1,0 +1,116 @@
+{
+ "scannedAt": "2026-11-01T20:20:00Z",
+ "postsScanned": 275,
+ "window": "2026-10-31T02:00Z to 2026-11-01T20:16Z",
+ "note": "Not merged into the site.",
+ "candidates": [
+  {
+   "handle": "honeybvg",
+   "displayName": "BVG",
+   "followers": 8380,
+   "evidenceUrl": "https://x.com/honeybvg/status/2116985891717869634",
+   "quote": "Hey, my name is Eden Clair. Just a simple girl with a simple life in Los Santos",
+   "rpName": "Eden Clair",
+   "platform": "Twitch + YouTube partner (per bio); honeybvg.carrd.co",
+   "confidence": "high"
+  },
+  {
+   "handle": "hyunicat",
+   "displayName": "hyuni [melo*chu]",
+   "followers": 31155,
+   "evidenceUrl": "https://x.com/hyunicat/status/2116981724215488844",
+   "quote": "i'll be joining #DistrictV2 as Hiyu Ni",
+   "rpName": "Hiyu Ni",
+   "platform": "Agency: melo*chu; info alt @stinkyowlcat posted the ticket too",
+   "confidence": "high"
+  },
+  {
+   "handle": "TZombabee",
+   "displayName": "Zombabee",
+   "followers": 14864,
+   "evidenceUrl": "https://x.com/TZombabee/status/2116955646998290802",
+   "quote": "I will be joining #DistrictV2 as ALITA BITMORE!",
+   "rpName": "Alita Bitmore",
+   "platform": "twitch.tv/thezombabee, youtube.com/@Thezombabee",
+   "confidence": "high"
+  },
+  {
+   "handle": "DaiyaDiamandis",
+   "displayName": "Daiya Diamandis",
+   "followers": 1190,
+   "evidenceUrl": "https://x.com/DaiyaDiamandis/status/2116893020037537826",
+   "quote": "I'll be participating in #DistrictV2 ... unleash Mr. Yeast into Los Santos",
+   "rpName": "Mr. Yeast",
+   "platform": "twitch.tv/daiyadiamandis",
+   "confidence": "high"
+  },
+  {
+   "handle": "sakuraha_rua",
+   "displayName": "Rua (Sakuraha Rua) - ASTRALINE",
+   "followers": 1648,
+   "evidenceUrl": "https://x.com/sakuraha_rua/status/2116895862144242084",
+   "quote": "a new face is landing in Los Santos for #DistrictV2 ... Meet Ru Chen!",
+   "rpName": "Ru Chen",
+   "platform": "twitch.tv/sakuraharua, youtube.com/@sakuraharua; agency ASTRALINE",
+   "confidence": "high"
+  },
+  {
+   "handle": "RubenSargasm",
+   "displayName": "RubenSargasm",
+   "followers": 9490,
+   "evidenceUrl": "https://x.com/RubenSargasm/status/2116967251052265758",
+   "quote": "Get ready for Robin Banks to make his debut on #DistrictV2",
+   "rpName": "Robin Banks",
+   "platform": "twitch.tv/rubensargasm",
+   "confidence": "high"
+  },
+  {
+   "handle": "keyzmi",
+   "displayName": "Keyzmi",
+   "followers": 2683,
+   "evidenceUrl": "https://x.com/keyzmi/status/2116900760046981459",
+   "quote": "I'll be participating in #DistrictV2 soon! ... streaming on Twitch and YouTube",
+   "rpName": "unknown",
+   "platform": "twitch.tv/keyzmi, youtube.com/@keyzmi",
+   "confidence": "high"
+  },
+  {
+   "handle": "Cela_vR",
+   "displayName": "Cela",
+   "followers": 4681,
+   "evidenceUrl": "https://x.com/Cela_vR (intro seen only via retweets; original post id not captured)",
+   "quote": "Cecilia 'Cece' Galloway. Some call her delusional but Cece calls herself determined.",
+   "rpName": "Cecilia 'Cece' Galloway",
+   "platform": "cela-vr.carrd.co",
+   "confidence": "medium"
+  },
+  {
+   "handle": "gumikoh_nari",
+   "displayName": "Nari Koh",
+   "followers": 1492,
+   "evidenceUrl": "https://x.com/gumikoh_nari/status/2116972910040772991",
+   "quote": "A flower blooms in a new city. #DistrictV2 (character art, no name in text)",
+   "rpName": "unknown",
+   "platform": "gumikoh-nari.carrd.co",
+   "confidence": "medium"
+  }
+ ],
+ "excluded": {
+  "declined": [
+   "gavisbettel",
+   "AkoSiV0mPeePee"
+  ],
+  "aspiring_not_joining": [
+   "RaivyRain",
+   "PlushyBunni",
+   "arinlight_vt"
+  ],
+  "fan_clip_accounts": [
+   "Key_Diva",
+   "mochittini",
+   "kalimama69",
+   "sedricsays",
+   "RanindyaDewi"
+  ]
+ }
+}
