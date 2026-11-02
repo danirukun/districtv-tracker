@@ -14,7 +14,7 @@
       "sheet": "https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/export?format=csv",
       "sheet2": "https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/export?format=csv&gid=0"
     },
-    "scrapedAt": "2026-11-01T20:19:51.365Z"
+    "scrapedAt": "2026-11-02T02:16:45.493Z"
   },
   "participants": [
     {
@@ -764,7 +764,7 @@
     },
     {
       "vtuber": "Bee2br",
-      "character": "Aria Adler",
+      "character": "Assistant Chief Aria Adler",
       "stream": {
         "label": "Bee2br - Twitch",
         "url": "https://www.twitch.tv/Bee2br",
@@ -780,7 +780,9 @@
         "sheet",
         "sheet2"
       ],
-      "conflicts": [],
+      "conflicts": [
+        "character: kept \"Assistant Chief Aria Adler\", sheet 2 ID card says \"Aria Adler\""
+      ],
       "avatar": "/avatars/bee2br.webp",
       "groupSource": "sheet 2",
       "tags": {
@@ -928,10 +930,10 @@
       "vtuber": "BVG",
       "character": "Eden Clair",
       "stream": {
-        "label": "twitch.tv/honeybvg",
-        "url": "https://twitch.tv/honeybvg",
+        "label": "honeybvg - Twitch",
+        "url": "https://www.twitch.tv/honeybvg",
         "platform": "Twitch",
-        "linkSource": "sheet 2"
+        "linkSource": "derived from Twitch channel name"
       },
       "x": "https://x.com/honeybvg",
       "group": "Indie",
@@ -939,10 +941,12 @@
       "callSign": null,
       "reference": null,
       "sources": [
+        "sheet",
         "sheet2",
         "X"
       ],
       "conflicts": [],
+      "avatar": "/avatars/bvg.webp",
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -953,7 +957,6 @@
         "general": []
       },
       "idTweet": "https://x.com/honeybvg/status/2116985891717869634",
-      "avatar": "/avatars/bvg.webp",
       "avatarSource": {
         "type": "twitch",
         "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/3c502b3b-ea65-46a0-96fd-2d45c09133e2-profile_image-300x300.png"
@@ -1459,15 +1462,20 @@
       },
       "x": "https://x.com/OnlyDerps",
       "group": "Indie",
-      "role": null,
+      "role": "Police",
       "callSign": null,
       "reference": null,
       "sources": [
         "sheet",
-        "sheet2"
+        "sheet2",
+        "X"
       ],
       "conflicts": [],
       "avatar": "/avatars/derpy.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -1484,6 +1492,7 @@
         ]
       },
       "idTweet": "https://x.com/OnlyDerps/status/2116352311215755769",
+      "roleSource": "X",
       "avatarSource": {
         "type": "twitch",
         "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/512e0676-3a0a-4f2a-8eed-1096b2e1ba8c-profile_image-300x300.png"
@@ -1546,6 +1555,10 @@
       ],
       "conflicts": [],
       "avatar": "/avatars/duffa.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -1701,9 +1714,7 @@
         "sheet",
         "sheet2"
       ],
-      "conflicts": [
-        "character: kept \"Ivy Bagh\", sheet 2 ID card says \"Elveira\""
-      ],
+      "conflicts": [],
       "avatar": "/avatars/elveira.webp",
       "groupSource": "sheet 2",
       "tags": {
@@ -2160,7 +2171,9 @@
         "clip": [
           "#Hachiroll"
         ],
-        "live": [],
+        "live": [
+          "#TheDogtorIsIn"
+        ],
         "general": []
       },
       "idTweet": "https://x.com/Hachi_VT/status/2116352660882493546",
@@ -2355,6 +2368,43 @@
       "avatarSource": {
         "type": "twitch",
         "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/1357c1f6-001e-40ba-9523-7d12eac37547-profile_image-300x300.png"
+      }
+    },
+    {
+      "vtuber": "HIMUIMO",
+      "character": "Himuimo",
+      "stream": {
+        "label": "himuimo - Live on Twitch",
+        "url": "https://www.twitch.tv/himuimo",
+        "platform": "Twitch",
+        "linkSource": "derived from Twitch channel name"
+      },
+      "x": "https://x.com/himuimo",
+      "group": "Indie",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet",
+        "sheet2"
+      ],
+      "conflicts": [],
+      "avatar": "/avatars/himuimo.webp",
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#himuseum"
+        ],
+        "clip": [
+          "#clipmu"
+        ],
+        "live": [],
+        "general": []
+      },
+      "idTweet": "https://x.com/himuimo/status/2117055454945869990",
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/17214c76-f87a-4c20-bdf1-0b308d785d99-profile_image-300x300.png"
       }
     },
     {
@@ -5105,9 +5155,7 @@
         "sheet",
         "sheet2"
       ],
-      "conflicts": [
-        "character: kept \"Rachel Ford\", sheet 2 ID card says \"Racheal Ford\""
-      ],
+      "conflicts": [],
       "avatar": "/avatars/reisa-forte.webp",
       "groupSource": "sheet 2",
       "tags": {
@@ -7096,9 +7144,7 @@
         "wiki",
         "sheet2"
       ],
-      "conflicts": [
-        "character: kept \"Rainer LaRue\", sheet 2 ID card says \"Yura Rikudou\""
-      ],
+      "conflicts": [],
       "avatar": "/avatars/yura-rikudou.webp",
       "tags": {
         "art": [

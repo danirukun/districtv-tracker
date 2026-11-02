@@ -1,32 +1,31 @@
 {
  "filled": {
-  "character": 65,
-  "tags": 174,
-  "idTweet": 189,
-  "multiPlatform": 32,
-  "group": 141,
-  "x": 7,
-  "streamUrl": 12,
-  "staff": 7
+  "character": 64,
+  "group": 142,
+  "tags": 175,
+  "idTweet": 190,
+  "x": 6,
+  "streamUrl": 11,
+  "staff": 7,
+  "multiPlatform": 34
  },
  "added": [
-  "Minu Hana",
-  "Non Anon",
-  "BVG",
   "Akun",
   "Jei",
+  "Minu Hana",
+  "Non Anon",
   "Tochi",
   "Velz"
  ],
  "conflicts": [
   "Amai Konpeito: character \"Candy\" vs \"Amai Konpeito\"",
   "Azeria: character \"Izzy Koehen\" vs \"Azeria\"",
+  "Bee2br: character \"Assistant Chief Aria Adler\" vs \"Aria Adler\"",
   "Bloome: character \"Ms. Blaire Beaumont\" vs \"Blaire Beaumont\"",
   "Celys: character \"Jaycee\" vs \"Celys\"",
   "CROC: character \"Chief Shelby Right\" vs \"Shelby Right\"",
   "crystalmilktea: character \"Staruu-chan\" vs \"Crystal Milktea\"",
   "Elia Stellaria: character \"Cadet Judy Jumps\" vs \"Judy Jumps\"",
-  "Elveira: character \"Ivy Bagh\" vs \"Elveira\"",
   "ENVI: character \"Commander Hillby Smilin\" vs \"Hillby Smilin\"",
   "erisa: character \"Arisa Vice\" vs \"Erisa (Arisa Vice)\"",
   "fibbi: character \"Captain Max Load\" vs \"Max Load\"",
@@ -38,13 +37,15 @@
   "Keiseira: character \"Detective Chris Xross\" vs \"Kei Seira\"",
   "KloeKroc: character \"Sgt. Randa Right\" vs \"Kloe Kroc\"",
   "Koziichu: character \"Susanna Lynn/Susie\" vs \"Koziichu\"",
+  "Luca Kaneshiro: character \"Luca Santos\" vs \"Luca Kaneshiro\"",
   "LUIGIODAVINCII: character \"Mr. Hugh Wallen Kenneth Bossen\" vs \"Hugh Wallen Kenneth Bossen\"",
   "Lunaria: character \"Lucía García, \"Granny Lulu\"\" vs \"Lucía García\"",
+  "LykoLianna: character \"Cadet Evie Dence\" vs \"Evie Dence\"",
   "Mii: character \"Miisu Terias\" vs \"Bun-Mii\"",
   "Namiji Freesia Ch. ナミジ・フリージア: character \"Michelle Hooker \"Mish\"\" vs \"Nmichelle Hooker\"",
+  "Nyra Nightclaw: character \"Officer Lila Nightshot\" vs \"Lila Nightshot\"",
   "Ophie Ouroboros: platform YouTube vs Twitch (https://www.twitch.tv/OphieOuroboros), kept existing",
   "Phreid: character \"Payton Dweemer\" vs \"Phreid\"",
-  "Reisa Forte: character \"Rachel Ford\" vs \"Racheal Ford\"",
   "RenNeedHealing: platform YouTube vs Twitch (https://www.twitch.tv/renneedhealing), kept existing",
   "Reya Skyheart: character \"Johnny Tallahassee\" vs \"Reya Skyheart\"",
   "RiiKami: character \"Dr. Luscious Lavender\" vs \"Luscious Lavender\"",
@@ -52,10 +53,6 @@
   "RubenSargasm: character \"Robin Banks\" vs \"Robin Sanks\"",
   "SANA: character \"Waiwai\" vs \"Sana\"",
   "Seika: character \"Sgt. Vera Traven\" vs \"Vera Traven\"",
-  "Shun Nightsong: platform YouTube vs Twitch (https://twitch.tv/shunnightsong), kept existing",
-  "Nyra Nightclaw: character \"Officer Lila Nightshot\" vs \"Lila Nightshot\"",
-  "Luca Kaneshiro: character \"Luca Santos\" vs \"Luca Kaneshiro\"",
-  "Yura Rikudou / 六道ユラ: character \"Rainer LaRue\" vs \"Yura Rikudou\"",
-  "LykoLianna: character \"Cadet Evie Dence\" vs \"Evie Dence\""
+  "Shun Nightsong: platform YouTube vs Twitch (https://twitch.tv/shunnightsong), kept existing"
  ]
 }
