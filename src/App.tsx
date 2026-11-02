@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
-import data from './data/districtv.json'
-import { TwitchLogo, YoutubeLogo, XLogo, ArrowSquareOut, Coffee, ShieldCheck, IdentificationCard, Hash, Broadcast, Airplane, Play, MagnifyingGlass, XCircle } from '@phosphor-icons/react'
+import type Data from './data/districtv.json'
+import { TwitchLogo, YoutubeLogo, XLogo, ArrowSquareOut, Coffee, ShieldCheck, IdentificationCard, Hash, Broadcast, Airplane, Play, MagnifyingGlass, XCircle, CircleNotch } from '@phosphor-icons/react'
 const W = 'bold' as const
 const PlatIcon = ({ p, size = 14 }: { p: string; size?: number }) => p === 'Twitch' ? <TwitchLogo size={size} weight="fill" /> : p === 'YouTube' ? <YoutubeLogo size={size} weight="fill" /> : <Broadcast size={size} weight={W} />
-type P = (typeof data.participants)[number]
+export type D = typeof Data
+type P = D['participants'][number]
 const START = new Date('2026-11-03T23:00:00Z'), END = new Date('2026-11-15T23:59:59Z') // boarding pass: 03 Nov 3PM PST / 04 Nov 8AM JST; passport expiry 14–15 Nov
 const NONE = 'Unaffiliated'
 // Normalise for matching: case, accents, 【tags】, "EN"/"ID"/"JP" branch suffixes, punctuation
@@ -61,8 +62,8 @@ function Card({ p, i }: { p: P; i: number }) {
   </article>
 }
 
-export default function App() {
-  const ps = data.participants as P[]
+export default function App({ data }: { data: D | null }) {
+  const ps = (data?.participants ?? []) as P[]
   const [q, setQ] = useState(''), [g, setG] = useState('All'), [pf, setPf] = useState('All'), [roleOnly, setRoleOnly] = useState(false)
   const groups = useMemo(() => Object.entries(ps.reduce((a, p) => (a[grp(p)] = (a[grp(p)] ?? 0) + 1, a), {} as Record<string, number>)).sort((a, b) => a[0] === NONE ? 1 : b[0] === NONE ? -1 : b[1] - a[1]), [ps])
   const plats = useMemo(() => Object.entries(ps.reduce((a, p) => (a[p.stream.platform] = (a[p.stream.platform] ?? 0) + 1, a), {} as Record<string, number>)).sort((a, b) => b[1] - a[1]), [ps])
@@ -84,7 +85,7 @@ export default function App() {
       <div className="max-w-7xl mx-auto px-4 pt-10 pb-8 md:py-10 grid md:grid-cols-[1fr_auto] gap-5 items-center">
         <h1><img src="/logo-art.jpg" alt="District V" className="logo-crop w-full max-w-[620px] [mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_75%)]" /><span className="sr-only">District V Season 2</span></h1>
         <dl className="grid grid-cols-3 bg-white outline-card text-xs md:text-sm">
-          {[['Status', status], ['Dates', 'Nov 3 – 15'], ['Cast', `${ps.length}`]].map(([k, v]) => <div key={k} className="px-3 md:px-4 py-2 border-r-2 border-tower last:border-0"><dt className="label text-ink/50">{k}</dt><dd className="font-display font-bold italic text-tower whitespace-nowrap">{v}</dd></div>)}
+          {[['Status', status], ['Dates', 'Nov 3 – 15'], ['Cast', data ? `${ps.length}` : '–']].map(([k, v]) => <div key={k} className="px-3 md:px-4 py-2 border-r-2 border-tower last:border-0"><dt className="label text-ink/50">{k}</dt><dd className="font-display font-bold italic text-tower whitespace-nowrap">{v}</dd></div>)}
         </dl>
       </div>
     </header>
@@ -106,7 +107,8 @@ export default function App() {
           </div>
         </div>
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">{shown.map(p => <Card key={p.vtuber} p={p} i={ps.indexOf(p)} />)}</div>
-        {!shown.length && <div className="mt-8 text-center text-sm text-ink/55">No one matches <b>{[pf !== 'All' && pf, g !== 'All' && g, roleOnly && 'known role', q && `"${q}"`].filter(Boolean).join(' + ')}</b>. <button onClick={() => { setPf('All'); setG('All'); setRoleOnly(false); setQ('') }} className="ml-1 px-2 py-1 bg-cyan text-ink font-semibold outline-chip inline-flex items-center gap-1"><XCircle size={14} weight={W} />Clear filters</button></div>}
+        {!data && <div role="status" aria-label="Loading" className="mt-10 grid place-items-center text-tower"><CircleNotch size={28} weight={W} className="animate-spin" /></div>}
+        {data && !shown.length && <div className="mt-8 text-center text-sm text-ink/55">No one matches <b>{[pf !== 'All' && pf, g !== 'All' && g, roleOnly && 'known role', q && `"${q}"`].filter(Boolean).join(' + ')}</b>. <button onClick={() => { setPf('All'); setG('All'); setRoleOnly(false); setQ('') }} className="ml-1 px-2 py-1 bg-cyan text-ink font-semibold outline-chip inline-flex items-center gap-1"><XCircle size={14} weight={W} />Clear filters</button></div>}
       </section>
 
       <aside className="min-w-0 space-y-5 text-sm">
@@ -139,7 +141,7 @@ export default function App() {
         </section>
       </aside>
     </main>
-    <footer className="max-w-7xl mx-auto px-4 pb-8 text-[11px] text-ink/45">Fan tracker. Data: <a className="underline" href="https://nijien.miraheze.org/wiki/District_V/Characters/Season_2">NijiEN wiki</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/htmlview">community sheet</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/htmlview">ID card sheet</a> · scraped {data.meta.scrapedAt.slice(0, 10)}
+    <footer className="max-w-7xl mx-auto px-4 pb-8 text-[11px] text-ink/45">Fan tracker. Data: <a className="underline" href="https://nijien.miraheze.org/wiki/District_V/Characters/Season_2">NijiEN wiki</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/htmlview">community sheet</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/htmlview">ID card sheet</a> {data && <>· scraped {data.meta.scrapedAt.slice(0, 10)}</>}
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1"><a href="https://x.com/danirukun" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink"><XLogo size={12} weight={W} />Built by danirukun</a><a href="https://ko-fi.com/danirukun" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink"><Coffee size={12} weight={W} />Support on Ko-fi</a></div></footer>
   </div>
 }
