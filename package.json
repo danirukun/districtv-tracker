@@ -12,7 +12,7 @@
   "db:sync": "node scripts/db-sync.mjs && node scripts/db-connector-code.mjs dist-db/sync.sql",
   "shots:live": "node scripts/shots-live.mjs",
   "test:filters": "node scripts/filter-audit.mjs",
-  "test:layout": "node scripts/layout-audit.mjs && node scripts/align-audit.mjs",
+  "test:layout": "node scripts/layout-audit.mjs && node scripts/align-audit.mjs && node scripts/mrz-audit.mjs",
   "check:emoji": "node scripts/check-no-emoji.mjs",
   "check:avatars": "node scripts/check-avatars.mjs",
   "avatars": "node scripts/fetch-avatars.mjs"

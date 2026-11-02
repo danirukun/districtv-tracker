@@ -1,3 +1,4 @@
+import type React from 'react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type Data from './data/districtv.json'
 import { TwitchLogo, YoutubeLogo, XLogo, ArrowSquareOut, Coffee, ShieldCheck, IdentificationCard, Hash, Broadcast, Airplane, Play, MagnifyingGlass, XCircle, CircleNotch, CaretLeft, CaretRight } from '@phosphor-icons/react'
@@ -27,7 +28,7 @@ function Avatar({ p, size = 56 }: { p: P; size?: number }) {
 
 function mrz(p: P, i: number) {
   const up = (x: string | null) => (x ?? '').toUpperCase().replace(/[^A-Z0-9]+/g, '<')
-  return [`DV2<<NO${String(i + 1).padStart(3, '0')}<<${up(p.vtuber)}<<${up(p.character)}`, `${up(p.group)}<<${up(p.role)}<<${up(p.stream.platform)}`].map(l => (l + '<'.repeat(44)).slice(0, 44))
+  return [`DV2<<NO${String(i + 1).padStart(3, '0')}<<${up(p.vtuber)}<<${up(p.character)}`, `${up(p.group)}<<${up(p.role)}<<${up(p.stream.platform)}`].flatMap(l => (l.match(/.{1,44}/g) ?? ['']).map(c => c.padEnd(44, '<')))
 }
 function F({ k, v, accent }: { k: string; v: string | null; accent?: boolean }) {
   if (!v) return null
@@ -44,7 +45,7 @@ function Card({ p, i }: { p: P; i: number }) {
     <div className="grid grid-cols-[88px_1fr] gap-3 px-3 pt-2">
       <div className="pp-photo"><Avatar p={p} size={86}  /></div>
       <dl className="grid grid-cols-1 gap-1.5 text-[13px] min-w-0">
-        <div className="min-w-0"><dt className="pp-label">Name</dt><dd className="font-display font-medium uppercase leading-tight text-[#C9D6FF] break-words">{p.vtuber}{p.character && <><br /><span>({p.character})</span></>}</dd></div>
+        <div className="min-w-0"><dt className="pp-label">Name</dt><dd className="font-display font-medium uppercase leading-tight text-[#C9D6FF] break-words">{p.vtuber}{p.character && norm(p.character) !== norm(p.vtuber) && <><br /><span>({p.character})</span></>}</dd></div>
         <div className="grid grid-cols-2 gap-2"><F k="Affiliation" v={p.group} accent /><F k="Occupation" v={p.role ? p.role + (p.callSign ? ` · ${p.callSign}` : '') : null} /></div>
       </dl>
     </div>
@@ -58,7 +59,7 @@ function Card({ p, i }: { p: P; i: number }) {
       {p.staff && <span className="px-2 py-1 bg-[#5B8CFF] text-ink font-semibold inline-flex items-center gap-1"><ShieldCheck size={12} weight={W} />{p.staff}</span>}
     </div>
     {tag && <a href={`https://x.com/search?q=${encodeURIComponent(tag)}&f=live`} target="_blank" rel="noreferrer" className="block px-3 pt-2 text-xs text-[#C9D6FF] hover:text-white truncate"><span className="inline-flex items-center gap-1"><Hash size={12} weight={W} />{tag.slice(1)}</span></a>}
-    <div className="pp-mrz mt-2.5" aria-hidden>{mrz(p, i).map(l => <div key={l}>{l}</div>)}</div>
+    {(() => { const m = mrz(p, i); return <div className="pp-mrz mt-2.5" aria-hidden style={{ '--n': 44 } as React.CSSProperties}>{m.map((l, j) => <div key={j}>{l}</div>)}</div> })()}
   </article>
 }
 
