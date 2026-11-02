@@ -79,12 +79,12 @@ function ChipScroller({ children, label }: { children: ReactNode; label: string 
   const [edge, setEdge] = useState({ l: false, r: false })
   const update = () => { const el = ref.current; if (!el) return; const l = el.scrollLeft > 2, r = el.scrollLeft + el.clientWidth < el.scrollWidth - 2; setEdge(e => e.l === l && e.r === r ? e : { l, r }) }
   useEffect(() => { update(); const el = ref.current; if (!el) return; const ro = new ResizeObserver(update); ro.observe(el); Array.from(el.children).forEach(c => ro.observe(c)); return () => ro.disconnect() }, [children])
-  const go = (dir: number) => { const el = ref.current; if (el) el.scrollBy({ left: dir * el.clientWidth * 0.75, behavior: 'smooth' }) }
-  const btn = 'shrink-0 grid place-items-center w-7 h-7 bg-white text-tower outline-chip hover:bg-cyan hover:text-ink disabled:opacity-0 disabled:pointer-events-none transition-opacity'
-  return <div className="flex items-center gap-1 min-w-0">
-    <button type="button" aria-label={`Scroll ${label} back`} data-chev="left" disabled={!edge.l} onClick={() => go(-1)} className={btn}><CaretLeft size={14} weight={W} /></button>
-    <div ref={ref} onScroll={update} className={`chip-row flex gap-1.5 overflow-x-auto pb-1 min-w-0 flex-1 ${edge.l ? 'fade-l' : ''} ${edge.r ? 'fade-r' : ''}`}>{children}</div>
-    <button type="button" aria-label={`Scroll ${label} forward`} data-chev="right" disabled={!edge.r} onClick={() => go(1)} className={btn}><CaretRight size={14} weight={W} /></button>
+  const go = (dir: number) => { const el = ref.current; if (el) { const max = el.scrollWidth - el.clientWidth, t = Math.round(el.scrollLeft + dir * el.clientWidth * 0.75); el.scrollTo({ left: t < 8 ? 0 : t > max - 8 ? max : t, behavior: 'smooth' }) } }
+  const btn = 'absolute top-0 bottom-1 z-10 grid place-items-center w-7 bg-white text-tower outline-chip hover:bg-cyan hover:text-ink disabled:opacity-0 disabled:pointer-events-none transition-opacity'
+  return <div className="relative min-w-0" data-row={label}>
+    <div ref={ref} onScroll={update} className={`chip-row flex gap-1.5 overflow-x-auto pb-1 min-w-0 ${edge.l ? 'fade-l' : ''} ${edge.r ? 'fade-r' : ''}`}>{children}</div>
+    <button type="button" aria-label={`Scroll ${label} back`} data-chev="left" disabled={!edge.l} onClick={() => go(-1)} className={`${btn} left-0`}><CaretLeft size={14} weight={W} /></button>
+    <button type="button" aria-label={`Scroll ${label} forward`} data-chev="right" disabled={!edge.r} onClick={() => go(1)} className={`${btn} right-0`}><CaretRight size={14} weight={W} /></button>
   </div>
 }
 
@@ -122,11 +122,11 @@ export default function App({ data }: { data: D | null }) {
             <label className="relative flex-1 min-w-0"><MagnifyingGlass size={16} weight={W} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink/50 pointer-events-none" /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Find a VTuber, character or role" className="w-full bg-white pl-9 pr-3 py-2 text-sm outline-none focus:ring-2 ring-cyan" /></label>
             <span data-testid="shown" data-count={shown.length} className="text-xs font-display whitespace-nowrap"><b className="text-tower">{shown.length}</b> shown</span>
           </div>
-          <div className="chip-row flex gap-1.5 overflow-x-auto pb-1 min-w-0 max-w-full">
+          <ChipScroller label="platforms">
             {['All', ...plats.map(x => x[0])].map(x => { const n = count({ pf: x }); return <button key={x} data-chip="platform" data-value={x} data-count={n} onClick={() => setPf(x)} className={chip(pf === x) + (n ? '' : ' opacity-40')}>{x} <span className="opacity-60">{n}</span></button> })}
             <span className="w-px bg-ink/20 mx-1" />
             <button data-chip="role" data-count={count({ role: true })} onClick={() => setRoleOnly(!roleOnly)} className={chip(roleOnly)}>Has known role <span className="opacity-60">{count({ role: true })}</span></button>
-          </div>
+          </ChipScroller>
           {occs.length > 0 && <ChipScroller label="roles">
             {['All roles', ...occs].map(x => { const v = x === 'All roles' ? 'All' : x, n = count({ occ: v }); return <button key={x} data-chip="occupation" data-value={v} data-count={n} onClick={() => setOcc(v)} className={chip(occ === v) + (n ? '' : ' opacity-40')}>{x} <span className="opacity-60">{n}</span></button> })}
           </ChipScroller>}
