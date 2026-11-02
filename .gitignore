@@ -3,3 +3,6 @@ dist
 shots
 dist-worker
 dist-db
+.env
+.env.*
+.dev.vars
