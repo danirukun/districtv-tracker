@@ -23,6 +23,15 @@ await page.locator('[data-chip="role"]').click(); await chip('agency', 'All').cl
 await chip('agency', 'NIJISANJI').click()
 for (const n of ['Luca Kaneshiro', 'Vox Akuma', 'Elira Pendora', 'Finana Ryugu', 'Yu Q. Wilson']) { const ok = await page.locator('article', { hasText: new RegExp(n, 'i') }).count() === 1; if (!ok) fail++; rows.push({ label: `NIJISANJI contains ${n}`, ok }) }
 await chip('agency', 'All').click()
+const occs = [...new Set(ps.map(p => p.role).filter(Boolean))]
+const wantO = (o, g) => ps.filter(p => p.role === o && (g === 'All' || grp(p) === g)).length
+const shownOccs = await page.locator('[data-chip="occupation"]').evaluateAll(es => es.map(e => e.dataset.value).filter(v => v !== 'All'))
+{ const ok = shownOccs.length === occs.length && occs.every(o => shownOccs.includes(o)); if (!ok) fail++; rows.push({ label: 'role chips = distinct roles', expected: occs.length, shown: shownOccs.length, ok }) }
+for (const o of occs) { await chip('occupation', o).click(); await check(`role ${o}`, wantO(o, 'All'))
+  for (const g of ags.filter(g => g !== 'All' && ps.some(p => p.role === o && grp(p) === g))) { await chip('agency', g).click(); await check(`role ${o} × ${g}`, wantO(o, g)) }
+  await chip('agency', 'All').click() }
+await chip('occupation', 'Police').click(); await page.getByPlaceholder(/Find a VTuber/).fill('zzzz-nobody'); await check('role Police × search none', 0); await page.getByPlaceholder(/Find a VTuber/).fill('')
+await chip('occupation', 'All').click(); await check('role All', ps.length)
 const box = page.getByPlaceholder(/Find a VTuber/)
 for (const [q, min] of [['nijisanji', 10], ['NIJISANJI EN', 6], ['Nijisanji', 10], ['luca', 1], ['Vox', 1], ['police', 3], ['zzzz-nobody', 0]]) {
   await box.fill(q); const s = await shown(); const ok = min === 0 ? s === 0 : s >= min; if (!ok) fail++; rows.push({ label: `search "${q}"`, expected: min ? `>=${min}` : 0, shown: s, ok }) }

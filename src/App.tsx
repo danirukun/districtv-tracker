@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type Data from './data/districtv.json'
-import { TwitchLogo, YoutubeLogo, XLogo, ArrowSquareOut, Coffee, ShieldCheck, IdentificationCard, Hash, Broadcast, Airplane, Play, MagnifyingGlass, XCircle, CircleNotch } from '@phosphor-icons/react'
+import { TwitchLogo, YoutubeLogo, XLogo, ArrowSquareOut, Coffee, ShieldCheck, IdentificationCard, Hash, Broadcast, Airplane, Play, MagnifyingGlass, XCircle, CircleNotch, CaretLeft, CaretRight } from '@phosphor-icons/react'
 const W = 'bold' as const
 const PlatIcon = ({ p, size = 14 }: { p: string; size?: number }) => p === 'Twitch' ? <TwitchLogo size={size} weight="fill" /> : p === 'YouTube' ? <YoutubeLogo size={size} weight="fill" /> : <Broadcast size={size} weight={W} />
 export type D = typeof Data
@@ -62,21 +62,46 @@ function Card({ p, i }: { p: P; i: number }) {
   </article>
 }
 
+const pad = (n: number) => String(n).padStart(2, '0')
+function useNow() {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => { let t: number; const tick = () => { setNow(Date.now()); t = window.setTimeout(tick, 1000 - (Date.now() % 1000)) }; t = window.setTimeout(tick, 1000 - (Date.now() % 1000)); return () => clearTimeout(t) }, [])
+  return now
+}
+function Status() {
+  const now = useNow()
+  if (now >= +START) return <>{now <= +END ? 'Event running now' : 'Event ended'}</>
+  const s = Math.floor((+START - now) / 1000), d = Math.floor(s / 86400)
+  return <time dateTime={START.toISOString()} data-testid="countdown" className="tabular-nums not-italic">{d}d {pad(Math.floor(s / 3600) % 24)}:{pad(Math.floor(s / 60) % 60)}:{pad(s % 60)}</time>
+}
+function ChipScroller({ children, label }: { children: ReactNode; label: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [edge, setEdge] = useState({ l: false, r: false })
+  const update = () => { const el = ref.current; if (!el) return; const l = el.scrollLeft > 2, r = el.scrollLeft + el.clientWidth < el.scrollWidth - 2; setEdge(e => e.l === l && e.r === r ? e : { l, r }) }
+  useEffect(() => { update(); const el = ref.current; if (!el) return; const ro = new ResizeObserver(update); ro.observe(el); Array.from(el.children).forEach(c => ro.observe(c)); return () => ro.disconnect() }, [children])
+  const go = (dir: number) => { const el = ref.current; if (el) el.scrollBy({ left: dir * el.clientWidth * 0.75, behavior: 'smooth' }) }
+  const btn = 'shrink-0 grid place-items-center w-7 h-7 bg-white text-tower outline-chip hover:bg-cyan hover:text-ink disabled:opacity-0 disabled:pointer-events-none transition-opacity'
+  return <div className="flex items-center gap-1 min-w-0">
+    <button type="button" aria-label={`Scroll ${label} back`} data-chev="left" disabled={!edge.l} onClick={() => go(-1)} className={btn}><CaretLeft size={14} weight={W} /></button>
+    <div ref={ref} onScroll={update} className={`chip-row flex gap-1.5 overflow-x-auto pb-1 min-w-0 flex-1 ${edge.l ? 'fade-l' : ''} ${edge.r ? 'fade-r' : ''}`}>{children}</div>
+    <button type="button" aria-label={`Scroll ${label} forward`} data-chev="right" disabled={!edge.r} onClick={() => go(1)} className={btn}><CaretRight size={14} weight={W} /></button>
+  </div>
+}
+
 export default function App({ data }: { data: D | null }) {
   const ps = (data?.participants ?? []) as P[]
-  const [q, setQ] = useState(''), [g, setG] = useState('All'), [pf, setPf] = useState('All'), [roleOnly, setRoleOnly] = useState(false)
+  const [q, setQ] = useState(''), [g, setG] = useState('All'), [pf, setPf] = useState('All'), [roleOnly, setRoleOnly] = useState(false), [occ, setOcc] = useState('All')
   const groups = useMemo(() => Object.entries(ps.reduce((a, p) => (a[grp(p)] = (a[grp(p)] ?? 0) + 1, a), {} as Record<string, number>)).sort((a, b) => a[0] === NONE ? 1 : b[0] === NONE ? -1 : b[1] - a[1]), [ps])
   const plats = useMemo(() => Object.entries(ps.reduce((a, p) => (a[p.stream.platform] = (a[p.stream.platform] ?? 0) + 1, a), {} as Record<string, number>)).sort((a, b) => b[1] - a[1]), [ps])
+  const occs = useMemo(() => Object.entries(ps.reduce((a, p) => (p.role && (a[p.role] = (a[p.role] ?? 0) + 1), a), {} as Record<string, number>)).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(x => x[0]), [ps])
   const roles = useMemo(() => Object.entries(ps.filter(p => p.role).reduce((a, p) => ((a[p.role!] ??= []).push(p), a), {} as Record<string, P[]>)), [ps])
-  const match = (p: P, o: { g?: string; pf?: string; role?: boolean; q?: string } = {}) => {
-    const G = o.g ?? g, PF = o.pf ?? pf, R = o.role ?? roleOnly, Q = norm(o.q ?? q)
-    return (G === 'All' || agencyKey(grp(p)) === agencyKey(G)) && (PF === 'All' || p.stream.platform === PF) && (!R || !!p.role) &&
+  const match = (p: P, o: { g?: string; pf?: string; role?: boolean; q?: string; occ?: string } = {}) => {
+    const O = o.occ ?? occ, G = o.g ?? g, PF = o.pf ?? pf, R = o.role ?? roleOnly, Q = norm(o.q ?? q)
+    return (G === 'All' || agencyKey(grp(p)) === agencyKey(G)) && (PF === 'All' || p.stream.platform === PF) && (!R || !!p.role) && (O === 'All' || p.role === O) &&
       (!Q || norm([p.vtuber, p.character, p.role, p.group, handle(p), p.stream.label, ...(p.tags ? Object.values(p.tags).flat() : [])].join(' ')).includes(Q))
   }
   const shown = ps.filter(p => match(p))
   const count = (o: Parameters<typeof match>[1]) => ps.filter(p => match(p, o)).length
-  const now = new Date(), days = Math.ceil((+START - +now) / 864e5)
-  const status = now < START ? `T−${days} day${days === 1 ? "" : "s"}` : now <= END ? 'Event running now' : 'Event ended'
   const chip = (on: boolean) => `px-2.5 py-1 text-xs font-display font-medium whitespace-nowrap ${on ? 'bg-cyan text-ink outline-chip' : 'bg-ink/5 hover:bg-ink/10'}`
 
   return <div className="min-h-screen">
@@ -85,14 +110,14 @@ export default function App({ data }: { data: D | null }) {
       <div className="max-w-7xl mx-auto px-4 pt-10 pb-8 md:py-10 grid md:grid-cols-[1fr_auto] gap-5 items-center">
         <h1><img src="/logo-art.jpg" alt="District V" className="logo-crop w-full max-w-[620px] [mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_75%)]" /><span className="sr-only">District V Season 2</span></h1>
         <dl className="grid grid-cols-3 bg-white outline-card text-xs md:text-sm">
-          {[['Status', status], ['Dates', 'Nov 3 – 15'], ['Cast', data ? `${ps.length}` : '–']].map(([k, v]) => <div key={k} className="px-3 md:px-4 py-2 border-r-2 border-tower last:border-0"><dt className="label text-ink/50">{k}</dt><dd className="font-display font-bold italic text-tower whitespace-nowrap">{v}</dd></div>)}
+          {([['Status', <Status />], ['Dates', 'Nov 3 – 15'], ['Cast', data ? `${ps.length}` : '–']] as [string, ReactNode][]).map(([k, v]) => <div key={k} className="px-3 md:px-4 py-2 border-r-2 border-tower last:border-0"><dt className="label text-ink/50">{k}</dt><dd className="font-display font-bold italic text-tower whitespace-nowrap">{v}</dd></div>)}
         </dl>
       </div>
     </header>
 
     <main className="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-6">
       <section className="min-w-0">
-        <div className="sticky top-0 z-10 bg-paper/95 py-3 space-y-2 border-b border-ink/10">
+        <div className="sticky top-0 z-30 bg-paper py-3 isolate space-y-2 border-b border-ink/10">
           <div className="flex gap-2 items-center">
             <label className="relative flex-1 min-w-0"><MagnifyingGlass size={16} weight={W} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink/50 pointer-events-none" /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Find a VTuber, character or role" className="w-full bg-white pl-9 pr-3 py-2 text-sm outline-none focus:ring-2 ring-cyan" /></label>
             <span data-testid="shown" data-count={shown.length} className="text-xs font-display whitespace-nowrap"><b className="text-tower">{shown.length}</b> shown</span>
@@ -102,13 +127,16 @@ export default function App({ data }: { data: D | null }) {
             <span className="w-px bg-ink/20 mx-1" />
             <button data-chip="role" data-count={count({ role: true })} onClick={() => setRoleOnly(!roleOnly)} className={chip(roleOnly)}>Has known role <span className="opacity-60">{count({ role: true })}</span></button>
           </div>
-          <div className="chip-row flex gap-1.5 overflow-x-auto pb-1 min-w-0 max-w-full">
+          {occs.length > 0 && <ChipScroller label="roles">
+            {['All roles', ...occs].map(x => { const v = x === 'All roles' ? 'All' : x, n = count({ occ: v }); return <button key={x} data-chip="occupation" data-value={v} data-count={n} onClick={() => setOcc(v)} className={chip(occ === v) + (n ? '' : ' opacity-40')}>{x} <span className="opacity-60">{n}</span></button> })}
+          </ChipScroller>}
+          <ChipScroller label="groups">
             {['All', ...groups.map(x => x[0])].map(x => { const n = count({ g: x }); return <button key={x} data-chip="agency" data-value={x} data-count={n} onClick={() => setG(x)} className={chip(g === x) + (n ? '' : ' opacity-40')}>{x} <span className="opacity-60">{n}</span></button> })}
-          </div>
+          </ChipScroller>
         </div>
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">{shown.map(p => <Card key={p.vtuber} p={p} i={ps.indexOf(p)} />)}</div>
         {!data && <div role="status" aria-label="Loading" className="mt-10 grid place-items-center text-tower"><CircleNotch size={28} weight={W} className="animate-spin" /></div>}
-        {data && !shown.length && <div className="mt-8 text-center text-sm text-ink/55">No one matches <b>{[pf !== 'All' && pf, g !== 'All' && g, roleOnly && 'known role', q && `"${q}"`].filter(Boolean).join(' + ')}</b>. <button onClick={() => { setPf('All'); setG('All'); setRoleOnly(false); setQ('') }} className="ml-1 px-2 py-1 bg-cyan text-ink font-semibold outline-chip inline-flex items-center gap-1"><XCircle size={14} weight={W} />Clear filters</button></div>}
+        {data && !shown.length && <div className="mt-8 text-center text-sm text-ink/55">No one matches <b>{[pf !== 'All' && pf, g !== 'All' && g, roleOnly && 'known role', occ !== 'All' && occ, q && `"${q}"`].filter(Boolean).join(' + ')}</b>. <button onClick={() => { setPf('All'); setG('All'); setRoleOnly(false); setOcc('All'); setQ('') }} className="ml-1 px-2 py-1 bg-cyan text-ink font-semibold outline-chip inline-flex items-center gap-1"><XCircle size={14} weight={W} />Clear filters</button></div>}
       </section>
 
       <aside className="min-w-0 space-y-5 text-sm">
