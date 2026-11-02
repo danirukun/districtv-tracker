@@ -1,8 +1,8 @@
 {
-  "lastRun": "2026-11-02T17:13:00Z",
+  "lastRun": "2026-11-02T21:05:00Z",
   "window": {
-    "from": "2026-11-02T13:10:00Z",
-    "to": "2026-11-02T17:13:00Z"
+    "from": "2026-11-02T17:00:00Z",
+    "to": "2026-11-02T21:05:00Z"
   },
   "queries": [
     "#DistrictV2 (ID OR passport OR joining OR character)",
@@ -26,13 +26,19 @@
       "2117277056614445059": "RinaAstera (Rina Astera, Scamela; sheet also added)",
       "2117271299043041726": "LeiaMemoria (Leia Memoria, Cammy Raman; sheet also added)",
       "2117270106631798885": "JawsVT_ (Jaws, Manny Roles; sheet also added)",
-      "2117255412089270284": "OtoharuRiyo (Otoharu Riyo, Stitch Needlepoint; sheet also added)"
+      "2117255412089270284": "OtoharuRiyo (Otoharu Riyo, Stitch Needlepoint; sheet also added)",
+      "2117343089941430547": "sinister_doodle (Sinister Doodle, passport, character not named)",
+      "2117308110855610539": "XiulanLong (Xiulan Long, Xilia Long-Sterling; sheet also added)",
+      "2117307381579395269": "Laphipii (Laphi, Laphipi; sheet also added)",
+      "2117300794567643586": "sakimojika (saki, Peri Leegall, Lawyer; sheet also added)"
     },
     "corrected": {
       "2117177703233433928": "himuimo character -> Strawberry Kurosaki",
       "2117231693291749621": "VezaliusBandage character -> Jepard Zalibi, X link added",
       "2117187962584859032": "marika_krn character -> Rika Satou",
-      "2117245921536987558": "hoshitoshii character -> Masuki Ang Ine"
+      "2117245921536987558": "hoshitoshii character -> Masuki Ang Ine",
+      "2117326159025192986": "MimaMeidou character -> Brucie Wayne, role Police Detective",
+      "2117320619855667635": "ayaseyuuu character Yuu Ayase -> Yuu Ami, role Police (rookie LSPD cadet)"
     },
     "examples": {
       "2117055454945869990": "himuimo example post",
@@ -78,7 +84,17 @@
       "2117243789383479668": "SanaUchiha1 Waiwai - already listed",
       "2117299863557988635": "chatfly111 thanks reply to tracker",
       "2117294263478419784": "sovacide - clipper reply to editing question, not a correction",
-      "2117295661704253596": "SakuraChanMOTC - fan report"
+      "2117295661704253596": "SakuraChanMOTC - fan report",
+      "2117327606739612133": "beaqtiq - not clearly a VTuber/participant (fan/editor account)",
+      "2117339327676252465": "LunaCy520 - fan summary of others' IDs",
+      "2117346326417723871": "DaiyaDiamandis Mr. Yeast - already listed",
+      "2117336953943474193": "MarieForager - already listed",
+      "2117318828707266715": "SedricAlfiere Sed Curry - already listed",
+      "2117318468345471206": "AsmrSilk Norm - already listed",
+      "2117315407501746686": "luigiodavincii Hugh Bossen - already listed",
+      "2117313567498404034": "LanPhilia - already listed",
+      "2117335710902661231": "gohanhampter - compliment reply to tracker post, no correction",
+      "2117357138012148195": "ziyaa130 - fan post"
     },
     "uncertain": {
       "OpheliaZitaVT": "Name TBA (sheet: Tba)",

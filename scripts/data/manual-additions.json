@@ -224,5 +224,64 @@
     "idTweet": null,
     "characterOverride": "Masuki Ang Ine",
     "characterEvidence": "https://x.com/hoshitoshii/status/2117245921536987558"
+  },
+  {
+    "vtuber": "Sinister Doodle",
+    "character": null,
+    "x": "https://x.com/sinister_doodle",
+    "group": "Indie",
+    "stream": "https://www.twitch.tv/sinisterdoodle",
+    "alt": "https://www.youtube.com/@sinisterdoodle",
+    "idTweet": "https://x.com/sinister_doodle/status/2117343089941430547"
+  },
+  {
+    "vtuber": "Xiulan Long",
+    "character": "Xilia Long-Sterling",
+    "x": "https://x.com/XiulanLong",
+    "group": "Indie",
+    "stream": "https://www.twitch.tv/xiulanlong",
+    "alt": "https://www.youtube.com/@XiulanLong",
+    "idTweet": "https://x.com/XiulanLong/status/2117308110855610539"
+  },
+  {
+    "vtuber": "Laphi",
+    "character": "Laphipi",
+    "x": "https://x.com/Laphipii",
+    "group": "Indie",
+    "stream": "https://www.twitch.tv/Laphipi",
+    "idTweet": "https://x.com/Laphipii/status/2117307381579395269"
+  },
+  {
+    "vtuber": "saki mojika",
+    "character": "Peri Leegall",
+    "x": "https://x.com/sakimojika",
+    "group": "Indie",
+    "stream": "https://www.youtube.com/@sakimojika",
+    "role": "Lawyer",
+    "idTweet": "https://x.com/sakimojika/status/2117300794567643586"
+  },
+  {
+    "vtuber": "Mima Meidou",
+    "character": null,
+    "x": "https://x.com/MimaMeidou",
+    "group": "Indie",
+    "stream": "https://www.youtube.com/@mimameidou",
+    "role": "Police Detective",
+    "idTweet": null,
+    "characterOverride": "Brucie Wayne",
+    "characterEvidence": "https://x.com/MimaMeidou/status/2117326159025192986",
+    "roleEvidence": "https://x.com/MimaMeidou/status/2117326159025192986"
+  },
+  {
+    "vtuber": "Yuu Ch. 絢世ユウ",
+    "character": null,
+    "x": "https://x.com/ayaseyuuu",
+    "group": "Phase Connect",
+    "stream": null,
+    "role": "Police",
+    "idTweet": null,
+    "characterOverride": "Yuu Ami",
+    "characterEvidence": "https://x.com/ayaseyuuu/status/2117320619855667635",
+    "roleEvidence": "https://x.com/ayaseyuuu/status/2117320619855667635"
   }
 ]
