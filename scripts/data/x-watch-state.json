@@ -1,8 +1,8 @@
 {
-  "lastRun": "2026-11-02T13:10:00Z",
+  "lastRun": "2026-11-02T17:13:00Z",
   "window": {
-    "from": "2026-11-02T09:20:00Z",
-    "to": "2026-11-02T13:10:00Z"
+    "from": "2026-11-02T13:10:00Z",
+    "to": "2026-11-02T17:13:00Z"
   },
   "queries": [
     "#DistrictV2 (ID OR passport OR joining OR character)",
@@ -18,12 +18,21 @@
       "2117168310643220868": "uki_violeta (Uki Violeta, character obscured)",
       "2117159452160004464": "AmikotoAsh (Amikoto Ash, Anthony Ashford)",
       "2117238705400197520": "zachibee (passport, character not named)",
-      "2117216567805251609": "Kumaira01 (Kumaira, Ira Volcara)"
+      "2117216567805251609": "Kumaira01 (Kumaira, Ira Volcara)",
+      "2117300717559951748": "PaxyPop (Arthur Ritus)",
+      "2117296286554886368": "HitoriAchylz (Hitori, Hiro Hardinal)",
+      "2117296267277877717": "Fuwatoki_H (Fuwatoki Hamuko, Toki Chi)",
+      "2117283676413411523": "DreaminSpiritVT (Min, character not named)",
+      "2117277056614445059": "RinaAstera (Rina Astera, Scamela; sheet also added)",
+      "2117271299043041726": "LeiaMemoria (Leia Memoria, Cammy Raman; sheet also added)",
+      "2117270106631798885": "JawsVT_ (Jaws, Manny Roles; sheet also added)",
+      "2117255412089270284": "OtoharuRiyo (Otoharu Riyo, Stitch Needlepoint; sheet also added)"
     },
     "corrected": {
       "2117177703233433928": "himuimo character -> Strawberry Kurosaki",
       "2117231693291749621": "VezaliusBandage character -> Jepard Zalibi, X link added",
-      "2117187962584859032": "marika_krn character -> Rika Satou"
+      "2117187962584859032": "marika_krn character -> Rika Satou",
+      "2117245921536987558": "hoshitoshii character -> Masuki Ang Ine"
     },
     "examples": {
       "2117055454945869990": "himuimo example post",
@@ -40,14 +49,44 @@
       "2117233211889922051": "Renneedhealing Jin Nayah PNG - already listed",
       "2117206576499151065": "YumidukaDango stream alert - already listed",
       "2117197358719262749": "kentangbakor - artist for someone else",
-      "2117198671636996382": "farah_adibaYT - fan post"
+      "2117198671636996382": "farah_adibaYT - fan post",
+      "2117302716250951709": "chairkind - fan art",
+      "2117299565426880883": "ppupii_ - fan comment",
+      "2117297818008273080": "saikenMD - already listed",
+      "2117291177720623232": "kugaleo_Q stream alert - already listed",
+      "2117244496698380373": "kugaleo_Q - already listed",
+      "2117285931690742084": "tankcat_exe - fan",
+      "2117284276706402735": "YumidukaDango - already listed",
+      "2117283804763017676": "crystalmilktea_ - already listed",
+      "2117282170414719356": "taeleftmanboob - fan",
+      "2117281791723884958": "raelaveire - already listed",
+      "2117281253791866886": "nayatorinko - already listed",
+      "2117277689099022340": "Marikeens - fan",
+      "2117275052307833114": "fibbiforg - already listed",
+      "2117271753688825910": "UrbanUndead_VT - not a participant",
+      "2117271738321109144": "archangel_eve - already listed",
+      "2117271418849415192": "Kokemii_1 - viewer",
+      "2117265744283262978": "HuiMing_LiYap - fan art",
+      "2117265443610095796": "31mellaw - fan",
+      "2117264563565666739": "YuraRikudou - already listed",
+      "2117264356606185750": "boywifeyuji - fan",
+      "2117259568132788698": "justmaeko_ - viewer",
+      "2117258121857101933": "vortexvirus - not joining",
+      "2117255406431187185": "taehoongieVT Nugu Sayo - already listed",
+      "2117254182440984732": "feat_ujirideul - clipper",
+      "2117249358626423073": "omi_vt Captain Omi #101 - already Police Captain",
+      "2117243789383479668": "SanaUchiha1 Waiwai - already listed",
+      "2117299863557988635": "chatfly111 thanks reply to tracker",
+      "2117294263478419784": "sovacide - clipper reply to editing question, not a correction",
+      "2117295661704253596": "SakuraChanMOTC - fan report"
     },
     "uncertain": {
       "OpheliaZitaVT": "Name TBA (sheet: Tba)",
       "NyraNightclaw": "'#018 chasing criminals' implies police role; not requested",
       "Claude Clawmark": "only fan reports (_LuckyJay, theClawPR); no first-party post",
       "MassiveNutsSif": "'Character introduction coming soon'",
-      "AmikotoAsh role": "'Ask for Ashford' implies Lawyer; role not set"
+      "AmikotoAsh role": "'Ask for Ashford' implies Lawyer; role not set",
+      "sakimojika": "2117300794567643586: pre-debut (DEBUT: TBA) VTuber quoting official announcement with a lawyer character intro, character not named"
     }
   }
 }
