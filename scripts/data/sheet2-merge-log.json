@@ -1,13 +1,13 @@
 {
  "filled": {
-  "character": 64,
-  "group": 142,
-  "tags": 175,
-  "idTweet": 190,
-  "x": 6,
-  "streamUrl": 11,
+  "character": 67,
+  "group": 149,
+  "tags": 186,
+  "idTweet": 200,
+  "x": 7,
+  "streamUrl": 4,
   "staff": 7,
-  "multiPlatform": 34
+  "multiPlatform": 40
  },
  "added": [
   "Akun",
@@ -33,26 +33,27 @@
   "Fluffisbuff: character \"Jason 'Bazooka' 'Humble' Ho (Yin Wan Jason Ho)\" vs \"Yin Wan Jason Ho\"",
   "Jassy: character \"Momo Mei\" vs \"Jassy\"",
   "jellydoughnut: character \"Dr. Robyn Harts\" vs \"Robyn Harts\"",
-  "jellydoughnut: platform YouTube vs Twitch (https://twitch.tv/jellydoughnut), kept existing",
+  "jellydoughnut: platform YouTube vs Twitch (https://www.twitch.tv/jellydoughnut), kept existing",
   "Keiseira: character \"Detective Chris Xross\" vs \"Kei Seira\"",
-  "KloeKroc: character \"Sgt. Randa Right\" vs \"Kloe Kroc\"",
+  "KloeKroc: character \"Sgt. Randa Right\" vs \"Randa Right\"",
   "Koziichu: character \"Susanna Lynn/Susie\" vs \"Koziichu\"",
-  "Luca Kaneshiro: character \"Luca Santos\" vs \"Luca Kaneshiro\"",
   "LUIGIODAVINCII: character \"Mr. Hugh Wallen Kenneth Bossen\" vs \"Hugh Wallen Kenneth Bossen\"",
   "Lunaria: character \"Lucía García, \"Granny Lulu\"\" vs \"Lucía García\"",
   "LykoLianna: character \"Cadet Evie Dence\" vs \"Evie Dence\"",
-  "Mii: character \"Miisu Terias\" vs \"Bun-Mii\"",
-  "Namiji Freesia Ch. ナミジ・フリージア: character \"Michelle Hooker \"Mish\"\" vs \"Nmichelle Hooker\"",
+  "Mii: character \"Ms. Terri\" vs \"Bun-Mii\"",
+  "Namiji Freesia Ch. ナミジ・フリージア: character \"Michelle Hooker \"Mish\"\" vs \"Michelle Hooker\"",
   "Nyra Nightclaw: character \"Officer Lila Nightshot\" vs \"Lila Nightshot\"",
   "Ophie Ouroboros: platform YouTube vs Twitch (https://www.twitch.tv/OphieOuroboros), kept existing",
   "Phreid: character \"Payton Dweemer\" vs \"Phreid\"",
-  "RenNeedHealing: platform YouTube vs Twitch (https://www.twitch.tv/renneedhealing), kept existing",
+  "RenNeedHealing: platform YouTube vs Twitch (https://www.twitch.tv/RenNeedHealing), kept existing",
   "Reya Skyheart: character \"Johnny Tallahassee\" vs \"Reya Skyheart\"",
   "RiiKami: character \"Dr. Luscious Lavender\" vs \"Luscious Lavender\"",
   "Roy Chiato: character \"Detective Regal Cortado\" vs \"Regal Cortado\"",
   "RubenSargasm: character \"Robin Banks\" vs \"Robin Sanks\"",
   "SANA: character \"Waiwai\" vs \"Sana\"",
   "Seika: character \"Sgt. Vera Traven\" vs \"Vera Traven\"",
-  "Shun Nightsong: platform YouTube vs Twitch (https://twitch.tv/shunnightsong), kept existing"
+  "Shun Nightsong: platform YouTube vs Twitch (https://www.twitch.tv/ShunNightsong), kept existing",
+  "Tomoya: character \"Tomonya KittenNo1\" vs \"Tomonya Nekono1\"",
+  "XANDER: character \"Detective Ho Lee S.\" vs \"Ho Lee S.\""
  ]
 }

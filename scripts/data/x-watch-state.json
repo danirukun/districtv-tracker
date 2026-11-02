@@ -1,0 +1,37 @@
+{
+  "lastRun": "2026-11-02T09:25:00Z",
+  "window": { "from": "2026-11-01T18:00:00Z", "to": "2026-11-02T09:25:00Z" },
+  "queries": [
+    "#DistrictV2 (ID OR passport OR joining OR character)",
+    "#DistrictV",
+    "\"District V\" (ID OR passport OR joining)",
+    "quotes of luca_kaneshiro/2116351799745777757",
+    "to:danirukun / quotes of 2116826977667850592, 2116991646747484552, 2116904263775576065"
+  ],
+  "handled": {
+    "added": {
+      "2117180485915103635": "RIHSURI (RiRi, Lana Westwood)",
+      "2117171643265294498": "Sabiniani_ (Sabi, Cash Monet)",
+      "2117168310643220868": "uki_violeta (Uki Violeta, character obscured)",
+      "2117159452160004464": "AmikotoAsh (Amikoto Ash, Anthony Ashford)"
+    },
+    "corrected": {
+      "2117177703233433928": "himuimo character -> Strawberry Kurosaki"
+    },
+    "examples": {
+      "2117055454945869990": "himuimo example post",
+      "2117004604088984040": "onlyderps correction request (already handled)"
+    },
+    "skipped": {
+      "2117067792449241383": "yumekuwu - fan art (#Akurylic)",
+      "2116915261135880216": "OnikamiSeiji - aspiring ('Gimme a chance')"
+    },
+    "uncertain": {
+      "OpheliaZitaVT": "Name TBA (sheet: Tba)",
+      "NyraNightclaw": "'#018 chasing criminals' implies police role; not requested",
+      "Claude Clawmark": "only fan reports (_LuckyJay, theClawPR); no first-party post",
+      "MassiveNutsSif": "'Character introduction coming soon'",
+      "AmikotoAsh role": "'Ask for Ashford' implies Lawyer; role not set"
+    }
+  }
+}
