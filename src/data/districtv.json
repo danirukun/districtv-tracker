@@ -14,7 +14,7 @@
       "sheet": "https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/export?format=csv",
       "sheet2": "https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/export?format=csv&gid=0"
     },
-    "scrapedAt": "2026-11-02T09:15:27.406Z"
+    "scrapedAt": "2026-11-02T13:06:26.710Z"
   },
   "participants": [
     {
@@ -280,8 +280,7 @@
       "avatarSource": {
         "type": "twitch",
         "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/95949a6b-d25a-4646-957e-dfbfc66d2a46-profile_image-300x300.png"
-      },
-      "roleSource": "X"
+      }
     },
     {
       "vtuber": "Andreia Herz",
@@ -1527,7 +1526,9 @@
         "art": [
           "#DaiyArts"
         ],
-        "clip": [],
+        "clip": [
+          "#DaiyaCuts"
+        ],
         "live": [],
         "general": []
       },
@@ -3365,6 +3366,38 @@
       }
     },
     {
+      "vtuber": "Kumaira",
+      "character": "Ira Volcara",
+      "stream": {
+        "label": "twitch.tv/kumairavt",
+        "url": "https://www.twitch.tv/kumairavt",
+        "platform": "Twitch",
+        "linkSource": "X bio"
+      },
+      "x": "https://x.com/Kumaira01",
+      "group": "Indie",
+      "groupSource": "X",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "X"
+      ],
+      "conflicts": [],
+      "idTweet": "https://x.com/Kumaira01/status/2117216567805251609",
+      "altStream": {
+        "label": "youtube.com/@Kumaira_vt",
+        "url": "https://www.youtube.com/@Kumaira_vt",
+        "platform": "YouTube",
+        "linkSource": "X bio"
+      },
+      "avatar": "/avatars/kumaira.webp",
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/7de43a81-83f1-4b29-be83-92ff9a32a1ed-profile_image-300x300.png"
+      }
+    },
+    {
       "vtuber": "Kyun Shino",
       "character": "Ken Feusd",
       "stream": {
@@ -4005,7 +4038,7 @@
     },
     {
       "vtuber": "Marika Kurenai",
-      "character": "Marika Kurenai",
+      "character": "Rika Satou",
       "stream": {
         "label": "marika_krn - Twitch",
         "url": "https://www.twitch.tv/marika_krn",
@@ -4019,9 +4052,12 @@
       "reference": null,
       "sources": [
         "sheet",
-        "sheet2"
+        "sheet2",
+        "X"
       ],
-      "conflicts": [],
+      "conflicts": [
+        "character: sheet \"Marika Kurenai\" replaced by X post \"Rika Satou\""
+      ],
       "avatar": "/avatars/marika-kurenai.webp",
       "platforms": [
         "YouTube",
@@ -4041,6 +4077,7 @@
         ]
       },
       "idTweet": "https://x.com/marika_krn/status/2116358763162808621",
+      "characterSource": "X",
       "avatarSource": {
         "type": "twitch",
         "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/25396677-a0d8-4ffe-8ce5-2ac29f6b2564-profile_image-300x300.png"
@@ -7302,24 +7339,29 @@
     },
     {
       "vtuber": "Vezalius Bandage",
-      "character": null,
+      "character": "Jepard Zalibi",
       "stream": {
-        "label": null,
-        "url": null,
-        "platform": "Unknown",
-        "linkSource": "not in sheet"
+        "label": "youtube.com/@VezaliusBandage",
+        "url": "https://www.youtube.com/@VezaliusBandage",
+        "platform": "YouTube",
+        "linkSource": "X bio"
       },
-      "x": null,
+      "x": "https://x.com/VezaliusBandage",
       "group": "NIJISANJI",
       "role": null,
       "callSign": null,
       "reference": null,
       "sources": [
-        "wiki"
+        "wiki",
+        "X"
       ],
       "conflicts": [],
-      "avatar": null,
-      "avatarSource": null
+      "avatar": "/avatars/vezalius-bandage.webp",
+      "idTweet": "https://x.com/VezaliusBandage/status/2117231693291749621",
+      "avatarSource": {
+        "type": "youtube",
+        "url": "https://yt3.googleusercontent.com/Hlfo0rYDRlJ-zWyxUolixiJqZoEhzp2WAWmj5u5rfsHqeFTEHUR7osK_RA84m20kye5lSu2iEw=s900-c-k-c0x00ffffff-no-rj"
+      }
     },
     {
       "vtuber": "Vox Akuma",
@@ -7813,6 +7855,32 @@
       "avatarSource": {
         "type": "twitch",
         "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/f51975bd-f155-4064-94cb-4405ff506334-profile_image-300x300.png"
+      }
+    },
+    {
+      "vtuber": "zachibee",
+      "character": null,
+      "stream": {
+        "label": "twitch.tv/zachibee",
+        "url": "https://www.twitch.tv/zachibee",
+        "platform": "Twitch",
+        "linkSource": "X bio"
+      },
+      "x": "https://x.com/zachibee",
+      "group": "STARBYTE",
+      "groupSource": "X",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "X"
+      ],
+      "conflicts": [],
+      "idTweet": "https://x.com/zachibee/status/2117238705400197520",
+      "avatar": "/avatars/zachibee.webp",
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/dc1e0deb-b2bf-4f9e-a223-9a5d9a838ae0-profile_image-300x300.png"
       }
     },
     {

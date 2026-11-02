@@ -1,6 +1,9 @@
 {
-  "lastRun": "2026-11-02T09:25:00Z",
-  "window": { "from": "2026-11-01T18:00:00Z", "to": "2026-11-02T09:25:00Z" },
+  "lastRun": "2026-11-02T13:10:00Z",
+  "window": {
+    "from": "2026-11-02T09:20:00Z",
+    "to": "2026-11-02T13:10:00Z"
+  },
   "queries": [
     "#DistrictV2 (ID OR passport OR joining OR character)",
     "#DistrictV",
@@ -13,10 +16,14 @@
       "2117180485915103635": "RIHSURI (RiRi, Lana Westwood)",
       "2117171643265294498": "Sabiniani_ (Sabi, Cash Monet)",
       "2117168310643220868": "uki_violeta (Uki Violeta, character obscured)",
-      "2117159452160004464": "AmikotoAsh (Amikoto Ash, Anthony Ashford)"
+      "2117159452160004464": "AmikotoAsh (Amikoto Ash, Anthony Ashford)",
+      "2117238705400197520": "zachibee (passport, character not named)",
+      "2117216567805251609": "Kumaira01 (Kumaira, Ira Volcara)"
     },
     "corrected": {
-      "2117177703233433928": "himuimo character -> Strawberry Kurosaki"
+      "2117177703233433928": "himuimo character -> Strawberry Kurosaki",
+      "2117231693291749621": "VezaliusBandage character -> Jepard Zalibi, X link added",
+      "2117187962584859032": "marika_krn character -> Rika Satou"
     },
     "examples": {
       "2117055454945869990": "himuimo example post",
@@ -24,7 +31,16 @@
     },
     "skipped": {
       "2117067792449241383": "yumekuwu - fan art (#Akurylic)",
-      "2116915261135880216": "OnikamiSeiji - aspiring ('Gimme a chance')"
+      "2116915261135880216": "OnikamiSeiji - aspiring ('Gimme a chance')",
+      "2117215126659248413": "hatsukivt 'IT ME!!' reply to tracker post, no correction requested",
+      "2117225613052506227": "FinanaRyugu Clover Field LSPD 999 preview - already listed",
+      "2117203174972960923": "reisaforte Rachel Ford - already listed",
+      "2117201096745885827": "HolmesShiroyami Hacken Slash - already listed",
+      "2117220107458105654": "AltusZendoji Key Dinn - already listed",
+      "2117233211889922051": "Renneedhealing Jin Nayah PNG - already listed",
+      "2117206576499151065": "YumidukaDango stream alert - already listed",
+      "2117197358719262749": "kentangbakor - artist for someone else",
+      "2117198671636996382": "farah_adibaYT - fan post"
     },
     "uncertain": {
       "OpheliaZitaVT": "Name TBA (sheet: Tba)",
