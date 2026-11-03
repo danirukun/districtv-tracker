@@ -66,7 +66,7 @@ export function WidgetConfig() {
   const chip = (on: boolean) => `px-2.5 py-1 text-xs font-display font-medium ${on ? 'bg-cyan text-ink outline-chip' : 'bg-ink/5 hover:bg-ink/10'}`
   return <div className="min-h-screen max-w-3xl mx-auto px-4 py-8">
     <a href="/" className="label text-ink/60 hover:text-ink">DistrictV Season 2 tracker</a>
-    <h1 className="mt-2 font-display font-bold italic text-3xl text-tower flex items-center gap-2"><Clock weight="bold" />Stream clock</h1>
+    <h1 className="mt-2 font-display font-bold italic text-3xl text-tower">Stream clock</h1>
     <div className="mt-6 checker outline-card p-6 flex items-center justify-center min-h-[140px]"><div style={{ width: w, height: h }}><div className="p-2"><ClockFace o={o} /></div></div></div>
     <div className="mt-6 grid gap-3 text-sm">
       <div className={row}><span className="label text-ink/60">Time zone</span><select value={o.tz} onChange={e => set('tz', e.target.value)} className="bg-white outline-chip px-2 py-1 font-display">{ZONES.map(z => <option key={z}>{z}</option>)}</select></div>
