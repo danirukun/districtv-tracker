@@ -1,0 +1,93 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Clock, Copy, Check, ArrowSquareOut, DotsSixVertical } from '@phosphor-icons/react'
+
+const START = Date.UTC(2026, 10, 3, 23), END = Date.UTC(2026, 10, 15, 23, 59, 59)
+export type Opts = { tz: string; scale: number; theme: 'dark' | 'light'; brand: boolean; h12: boolean; date: boolean; day: boolean }
+const DEF: Opts = { tz: 'UTC', scale: 1, theme: 'dark', brand: true, h12: false, date: false, day: true }
+const validTz = (z: string) => { try { new Intl.DateTimeFormat('en', { timeZone: z }); return true } catch { return false } }
+export function parse(q: URLSearchParams): Opts {
+  const tz = q.get('tz') ?? 'UTC', s = Number(q.get('scale') ?? 1)
+  return { tz: validTz(tz) ? tz : 'UTC', scale: s >= 0.5 && s <= 4 ? s : 1, theme: q.get('theme') === 'light' ? 'light' : 'dark', brand: q.get('brand') !== '0', h12: q.get('h12') === '1', date: q.get('date') === '1', day: q.get('day') !== '0' }
+}
+export function query(o: Opts) {
+  const q = new URLSearchParams()
+  if (o.tz !== 'UTC') q.set('tz', o.tz); if (o.scale !== 1) q.set('scale', String(o.scale)); if (o.theme !== 'dark') q.set('theme', 'light')
+  if (!o.brand) q.set('brand', '0'); if (o.h12) q.set('h12', '1'); if (o.date) q.set('date', '1'); if (!o.day) q.set('day', '0')
+  const s = q.toString(); return s ? '?' + s : ''
+}
+export const size = (o: Opts) => ({ w: Math.ceil((o.brand ? 300 : 230) * o.scale + 16), h: Math.ceil((o.day || o.date ? 70 : 52) * o.scale + 16) })
+
+function useNow() {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => { let t = 0; const tick = () => { setNow(Date.now()); t = window.setTimeout(tick, 1000 - (Date.now() % 1000)) }; t = window.setTimeout(tick, 1000 - (Date.now() % 1000)); return () => clearTimeout(t) }, [])
+  return now
+}
+const tzLabel = (tz: string, now: number) => tz === 'UTC' ? 'UTC' : (new Intl.DateTimeFormat('en-GB', { timeZone: tz, timeZoneName: 'short' }).formatToParts(now).find(p => p.type === 'timeZoneName')?.value ?? tz)
+
+export function ClockFace({ o }: { o: Opts }) {
+  const now = useNow()
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: o.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: o.h12 }).formatToParts(now).map(p => [p.type, p.value]))
+  const dateStr = new Intl.DateTimeFormat('en-GB', { timeZone: o.tz, weekday: 'short', day: '2-digit', month: 'short' }).format(now)
+  const day = now >= START && now <= END ? `Day ${Math.floor((now - START) / 864e5) + 1}` : now < START ? 'Pre-event' : null
+  const dark = o.theme === 'dark'
+  const sub = [o.day && day, o.date && dateStr].filter(Boolean).join('  /  ')
+  return <div data-testid="clock" style={{ transform: `scale(${o.scale})`, transformOrigin: 'top left' }}
+    className={`inline-flex items-stretch rounded-md overflow-hidden ${dark ? 'bg-[#15172bE6] text-white shadow-[0_2px_10px_#0008]' : 'bg-[#EFEFEFF0] text-ink shadow-[0_2px_10px_#0004]'} ring-1 ${dark ? 'ring-white/10' : 'ring-ink/15'}`}>
+    {o.brand && <div className={`flex items-center px-3 ${dark ? 'bg-[#1A2160]' : 'bg-ink text-white'}`}><span className="font-display italic font-bold text-[17px] tracking-wide text-cyan [text-shadow:0_0_8px_#5FD0F780]">DV<span className="text-white">2</span></span></div>}
+    <div className="flex flex-col justify-center items-start px-3 py-1.5">
+      <div className="flex items-baseline gap-2 leading-none">
+        <span className="font-display font-bold text-[30px] tabular-nums tracking-wide">{parts.hour}:{parts.minute}<span className={dark ? 'text-cyan' : 'text-sky'}>:{parts.second}</span></span>
+        {o.h12 && <span className="font-display font-bold text-[13px] uppercase">{parts.dayPeriod}</span>}
+        <span className={`font-label font-extrabold text-[11px] tracking-[.14em] ${dark ? 'text-white/70' : 'text-ink/70'}`}>{tzLabel(o.tz, now)}</span>
+      </div>
+      {sub && <div className={`mt-1 font-label font-extrabold text-[10px] tracking-[.14em] uppercase leading-none ${dark ? 'text-white/55' : 'text-ink/55'}`}>{sub}</div>}
+    </div>
+  </div>
+}
+
+export function WidgetClock() {
+  const o = useMemo(() => parse(new URLSearchParams(location.search)), [])
+  useEffect(() => { document.documentElement.style.background = 'transparent'; document.body.style.background = 'transparent'; document.title = 'DistrictV Clock' }, [])
+  return <div className="p-2"><ClockFace o={o} /></div>
+}
+
+const ZONES = ['UTC', 'Europe/London', 'America/Los_Angeles', 'America/New_York', 'Asia/Tokyo', 'Asia/Manila', 'Australia/Sydney', 'Europe/Berlin']
+export function WidgetConfig() {
+  const [o, setO] = useState<Opts>(() => ({ ...DEF, ...parse(new URLSearchParams(location.search)) }))
+  const [copied, setCopied] = useState(false)
+  useEffect(() => { document.title = 'Stream clock | DistrictV Season 2 tracker' }, [])
+  const { w, h } = size(o)
+  const url = `${location.origin}/widget/clock${query(o)}`
+  const q = query(o), drag = `${url}${q ? '&' : '?'}layer-name=DistrictV%20Clock&layer-width=${w}&layer-height=${h}`
+  const set = <K extends keyof Opts>(k: K, v: Opts[K]) => setO(p => ({ ...p, [k]: v }))
+  const row = 'grid grid-cols-[120px_1fr] items-center gap-3'
+  const chip = (on: boolean) => `px-2.5 py-1 text-xs font-display font-medium ${on ? 'bg-cyan text-ink outline-chip' : 'bg-ink/5 hover:bg-ink/10'}`
+  return <div className="min-h-screen max-w-3xl mx-auto px-4 py-8">
+    <a href="/" className="label text-ink/60 hover:text-ink">DistrictV Season 2 tracker</a>
+    <h1 className="mt-2 font-display font-bold italic text-3xl text-tower flex items-center gap-2"><Clock weight="bold" />Stream clock</h1>
+    <p className="mt-2 text-sm text-ink/75 max-w-prose">A small clock for your stream, so clippers can match moments to a shared time without doing the math on a VOD. It shows UTC by default.</p>
+    <div className="mt-6 checker outline-card p-6 flex items-center justify-center min-h-[140px]"><div style={{ width: w, height: h }}><div className="p-2"><ClockFace o={o} /></div></div></div>
+    <div className="mt-6 grid gap-3 text-sm">
+      <div className={row}><span className="label text-ink/60">Time zone</span><select value={o.tz} onChange={e => set('tz', e.target.value)} className="bg-white outline-chip px-2 py-1 font-display">{ZONES.map(z => <option key={z}>{z}</option>)}</select></div>
+      <div className={row}><span className="label text-ink/60">Size</span><div className="flex gap-1.5">{[0.75, 1, 1.5, 2].map(s => <button key={s} className={chip(o.scale === s)} onClick={() => set('scale', s)}>{s}x</button>)}</div></div>
+      <div className={row}><span className="label text-ink/60">Theme</span><div className="flex gap-1.5">{(['dark', 'light'] as const).map(t => <button key={t} className={chip(o.theme === t)} onClick={() => set('theme', t)}>{t === 'dark' ? 'Dark' : 'Light'}</button>)}</div></div>
+      <div className={row}><span className="label text-ink/60">Format</span><div className="flex gap-1.5"><button className={chip(!o.h12)} onClick={() => set('h12', false)}>24h</button><button className={chip(o.h12)} onClick={() => set('h12', true)}>12h</button></div></div>
+      <div className={row}><span className="label text-ink/60">Show</span><div className="flex gap-1.5 flex-wrap">
+        <button className={chip(o.brand)} onClick={() => set('brand', !o.brand)}>Logo</button>
+        <button className={chip(o.day)} onClick={() => set('day', !o.day)}>Event day</button>
+        <button className={chip(o.date)} onClick={() => set('date', !o.date)}>Date</button></div></div>
+    </div>
+    <div className="mt-6 bg-white outline-card p-4 grid gap-3">
+      <div className="flex items-start gap-2"><code data-testid="widget-url" className="flex-1 min-w-0 break-all text-xs bg-ink/5 px-2 py-1.5">{url}</code>
+        <button data-testid="copy" onClick={() => navigator.clipboard.writeText(url).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500) })} className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 bg-ink text-white text-xs font-display font-bold">{copied ? <Check weight="bold" /> : <Copy weight="bold" />}{copied ? 'Copied' : 'Copy URL'}</button></div>
+      <div className="flex items-center gap-3 flex-wrap">
+        <a data-testid="obs-drag" href={drag} draggable onClick={e => e.preventDefault()} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-cyan text-ink outline-chip text-xs font-display font-bold cursor-grab"><DotsSixVertical weight="bold" />DistrictV Clock</a>
+        <span className="text-xs text-ink/70">Drag this into your OBS scene to add it as a browser source.</span></div>
+      <ol className="text-xs text-ink/75 list-decimal pl-4 grid gap-1">
+        <li>Or in OBS: Sources, then +, then Browser. Paste the URL.</li>
+        <li>Set width {w} and height {h}. Leave custom CSS as it is; the background is transparent.</li>
+        <li>Place it anywhere on your layout. <a href={url} target="_blank" rel="noreferrer" className="underline inline-flex items-center gap-0.5">Open the clock<ArrowSquareOut size={11} /></a></li>
+      </ol>
+    </div>
+  </div>
+}

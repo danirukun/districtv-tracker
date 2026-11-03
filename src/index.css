@@ -22,3 +22,4 @@ html,body{overflow-x:clip;max-width:100%}
 input,select,textarea{font-size:16px!important}
 .chip-row{overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chip-row::-webkit-scrollbar{display:none}
 .fade-l{mask-image:linear-gradient(to right,transparent,#000 40px)}.fade-r{mask-image:linear-gradient(to left,transparent,#000 40px)}.fade-l.fade-r{mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.checker{background-color:#fff;background-image:conic-gradient(#d8d8d8 25%,transparent 0 50%,#d8d8d8 0 75%,transparent 0);background-size:16px 16px}
