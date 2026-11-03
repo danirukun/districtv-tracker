@@ -1,7 +1,7 @@
 import type React from 'react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type Data from './data/districtv.json'
-import { TwitchLogo, YoutubeLogo, XLogo, ArrowSquareOut, Coffee, ShieldCheck, IdentificationCard, Hash, Broadcast, Airplane, Play, MagnifyingGlass, XCircle, CircleNotch, CaretLeft, CaretRight } from '@phosphor-icons/react'
+import { TwitchLogo, YoutubeLogo, XLogo, ArrowSquareOut, Coffee, ShieldCheck, IdentificationCard, Hash, Broadcast, Airplane, Play, MagnifyingGlass, XCircle, CircleNotch, CaretLeft, CaretRight, Clock } from '@phosphor-icons/react'
 const W = 'bold' as const
 const PlatIcon = ({ p, size = 14 }: { p: string; size?: number }) => p === 'Twitch' ? <TwitchLogo size={size} weight="fill" /> : p === 'YouTube' ? <YoutubeLogo size={size} weight="fill" /> : <Broadcast size={size} weight={W} />
 export type D = typeof Data
@@ -110,9 +110,10 @@ export default function App({ data }: { data: D | null }) {
       <div className="corner tl">Fan tracker</div><div className="corner tr">VTuber GTA RP</div><div className="corner bl">District V Season 2</div><div className="corner br">11.03.26</div>
       <div className="max-w-7xl mx-auto px-4 pt-10 pb-8 md:py-10 grid md:grid-cols-[1fr_auto] gap-5 items-center">
         <h1><img src="/logo-art.jpg" alt="District V" className="logo-crop w-full max-w-[620px] [mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_75%)]" /><span className="sr-only">District V Season 2</span></h1>
-        <dl className="grid grid-cols-3 bg-white outline-card text-xs md:text-sm">
+        <div className="grid gap-2"><dl className="grid grid-cols-3 bg-white outline-card text-xs md:text-sm">
           {([['Status', <Status />], ['Dates', 'Nov 3 – 15'], ['Cast', data ? `${ps.length}` : '–']] as [string, ReactNode][]).map(([k, v]) => <div key={k} className="px-3 md:px-4 py-2 border-r-2 border-tower last:border-0"><dt className="label text-ink/50">{k}</dt><dd className="font-display font-bold italic text-tower whitespace-nowrap">{v}</dd></div>)}
         </dl>
+        <a href="/widget" className="inline-flex items-center gap-1.5 text-xs font-display font-medium text-ink/70 hover:text-tower"><Clock weight="bold" />Stream clock for OBS</a></div>
       </div>
     </header>
 
