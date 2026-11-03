@@ -283,5 +283,23 @@
     "characterOverride": "Yuu Ami",
     "characterEvidence": "https://x.com/ayaseyuuu/status/2117320619855667635",
     "roleEvidence": "https://x.com/ayaseyuuu/status/2117320619855667635"
+  },
+  {
+    "vtuber": "Pumkitty",
+    "character": null,
+    "x": "https://x.com/PumkittyVT",
+    "group": "Indie",
+    "stream": null,
+    "role": null,
+    "idTweet": "https://x.com/PumkittyVT/status/2117489990871531890"
+  },
+  {
+    "vtuber": "Kiza",
+    "character": "Kizackery Kyun",
+    "x": "https://x.com/kizakyun",
+    "group": "V-Scape",
+    "stream": null,
+    "role": null,
+    "idTweet": "https://x.com/kizakyun/status/2117362665735545047"
   }
 ]
