@@ -319,5 +319,14 @@
     "stream": "https://www.twitch.tv/boricatvt",
     "role": null,
     "idTweet": "https://x.com/boricatvt/status/2117557404904919381"
+  },
+  {
+    "vtuber": "Yumiduka Dango (弓塚だんご)",
+    "character": "Naomi Brooks",
+    "characterOverride": "Naomi Brooks",
+    "x": "https://x.com/YumidukaDango",
+    "group": "Indie",
+    "stream": null,
+    "idTweet": "https://x.com/YumidukaDango/status/2117638236810158234"
   }
 ]

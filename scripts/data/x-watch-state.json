@@ -1,8 +1,8 @@
 {
-  "lastRun": "2026-11-03T13:10:00Z",
+  "lastRun": "2026-11-03T17:05:00Z",
   "window": {
-    "from": "2026-11-03T09:05:00Z",
-    "to": "2026-11-03T13:10:00Z"
+    "from": "2026-11-03T13:05:00Z",
+    "to": "2026-11-03T17:05:00Z"
   },
   "queries": [
     "#DistrictV2 (ID OR passport OR joining OR character)",
@@ -42,7 +42,8 @@
       "2117187962584859032": "marika_krn character -> Rika Satou",
       "2117245921536987558": "hoshitoshii character -> Masuki Ang Ine",
       "2117326159025192986": "MimaMeidou character -> Brucie Wayne, role Police Detective",
-      "2117320619855667635": "ayaseyuuu character Yuu Ayase -> Yuu Ami, role Police (rookie LSPD cadet)"
+      "2117320619855667635": "ayaseyuuu character Yuu Ayase -> Yuu Ami, role Police (rookie LSPD cadet)",
+      "2117638236810158234": "YumidukaDango character set to Naomi Brooks"
     },
     "examples": {
       "2117055454945869990": "himuimo example post",

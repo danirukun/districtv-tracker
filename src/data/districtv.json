@@ -14,7 +14,7 @@
       "sheet": "https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/export?format=csv",
       "sheet2": "https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/export?format=csv&gid=0"
     },
-    "scrapedAt": "2026-11-03T13:07:16.264Z"
+    "scrapedAt": "2026-11-03T17:01:13.533Z"
   },
   "participants": [
     {
@@ -681,6 +681,10 @@
       ],
       "conflicts": [],
       "avatar": "/avatars/azeru.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -1848,7 +1852,7 @@
     },
     {
       "vtuber": "Elira Pendora",
-      "character": "Elira Pendora",
+      "character": "Via Vale",
       "stream": {
         "label": "Elira Pendora 【NIJISANJI EN】",
         "url": null,
@@ -8603,7 +8607,7 @@
     },
     {
       "vtuber": "Yumiduka Dango (弓塚だんご)",
-      "character": "Yumiduka Dango",
+      "character": "Naomi Brooks",
       "stream": {
         "label": "Yumiduka Dango 弓塚だんご",
         "url": null,
@@ -8617,9 +8621,12 @@
       "reference": null,
       "sources": [
         "sheet",
-        "sheet2"
+        "sheet2",
+        "X"
       ],
-      "conflicts": [],
+      "conflicts": [
+        "character: sheet \"Yumiduka Dango\" replaced by X post \"Naomi Brooks\""
+      ],
       "avatar": "/avatars/yumiduka-dango.webp",
       "platforms": [
         "YouTube",
@@ -8641,6 +8648,7 @@
         ]
       },
       "idTweet": "https://x.com/YumidukaDango/status/2116758743300141172",
+      "characterSource": "X",
       "avatarSource": {
         "type": "x",
         "url": "https://pbs.twimg.com/profile_images/2099915666761625600/NdwLrCu4_400x400.jpg"

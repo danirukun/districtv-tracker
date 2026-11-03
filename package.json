@@ -15,7 +15,8 @@
   "test:layout": "node scripts/layout-audit.mjs && node scripts/align-audit.mjs && node scripts/mrz-audit.mjs",
   "check:emoji": "node scripts/check-no-emoji.mjs",
   "check:avatars": "node scripts/check-avatars.mjs",
-  "avatars": "node scripts/fetch-avatars.mjs"
+  "avatars": "node scripts/fetch-avatars.mjs",
+  "test:widget": "node scripts/widget-qa.mjs"
  },
  "dependencies": {
   "@phosphor-icons/react": "^2.1.10",
