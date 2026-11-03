@@ -73,7 +73,7 @@
         "sheet2"
       ],
       "conflicts": [],
-      "avatar": null,
+      "avatar": "/avatars/akira-kitsui.webp",
       "platforms": [
         "YouTube",
         "Twitch"
@@ -90,7 +90,10 @@
         "general": []
       },
       "idTweet": "https://x.com/KitsuiAkira/status/2116835372269478041",
-      "avatarSource": null
+      "avatarSource": {
+        "type": "x",
+        "url": "https://pbs.twimg.com/profile_images/2090135915402612737/4WwMRhDP_400x400.png"
+      }
     },
     {
       "vtuber": "Akira Tsukiyono (月夜乃あきら)",
@@ -5387,8 +5390,7 @@
       },
       "idTweet": "https://x.com/octavio_holo/status/2116355484760551481",
       "avatarSource": {
-        "type": "x",
-        "url": "https://pbs.twimg.com/profile_images/2090568251176787968/TvqDrT1Z_400x400.png"
+        "type": "cached"
       }
     },
     {
@@ -7542,8 +7544,11 @@
           "#ShuYamino"
         ]
       },
-      "avatar": null,
-      "avatarSource": null
+      "avatar": "/avatars/shu-yamino.webp",
+      "avatarSource": {
+        "type": "x",
+        "url": "https://pbs.twimg.com/profile_images/1775974351470211072/vhaxLHTt_400x400.jpg"
+      }
     },
     {
       "vtuber": "Shun Nightsong",
