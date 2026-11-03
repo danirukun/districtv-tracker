@@ -1,18 +1,18 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Clock, Copy, Check, ArrowSquareOut, DotsSixVertical } from '@phosphor-icons/react'
 
-const START = Date.UTC(2026, 10, 3, 23), END = Date.UTC(2026, 10, 15, 23, 59, 59)
-export type Opts = { tz: string; scale: number; theme: 'dark' | 'light'; brand: boolean; h12: boolean; date: boolean; day: boolean }
-const DEF: Opts = { tz: 'UTC', scale: 1, theme: 'dark', brand: true, h12: false, date: false, day: true }
+const START = Date.UTC(2026, 10, 3, 23), END = Date.UTC(2026, 10, 15, 8) // 12 server sessions, 23:00-08:00 UTC; Day 12 is the last
+export type Opts = { tz: string; scale: number; theme: 'dark' | 'light'; brand: boolean; h12: boolean; date: boolean; day: boolean; opacity: number }
+const DEF: Opts = { tz: 'UTC', scale: 1, theme: 'dark', brand: true, h12: false, date: false, day: true, opacity: 1 }
 const validTz = (z: string) => { try { new Intl.DateTimeFormat('en', { timeZone: z }); return true } catch { return false } }
 export function parse(q: URLSearchParams): Opts {
-  const tz = q.get('tz') ?? 'UTC', s = Number(q.get('scale') ?? 1)
-  return { tz: validTz(tz) ? tz : 'UTC', scale: s >= 0.5 && s <= 4 ? s : 1, theme: q.get('theme') === 'light' ? 'light' : 'dark', brand: q.get('brand') !== '0', h12: q.get('h12') === '1', date: q.get('date') === '1', day: q.get('day') !== '0' }
+  const tz = q.get('tz') ?? 'UTC', s = Number(q.get('scale') ?? 1), op = q.get('opacity'), opN = op === null || op.trim() === '' ? NaN : Number(op)
+  return { tz: validTz(tz) ? tz : 'UTC', scale: s >= 0.5 && s <= 4 ? s : 1, theme: q.get('theme') === 'light' ? 'light' : 'dark', brand: q.get('brand') !== '0', h12: q.get('h12') === '1', date: q.get('date') === '1', day: q.get('day') !== '0', opacity: Number.isFinite(opN) ? Math.round(Math.min(1, Math.max(0, opN)) * 100) / 100 : 1 }
 }
 export function query(o: Opts) {
   const q = new URLSearchParams()
   if (o.tz !== 'UTC') q.set('tz', o.tz); if (o.scale !== 1) q.set('scale', String(o.scale)); if (o.theme !== 'dark') q.set('theme', 'light')
-  if (!o.brand) q.set('brand', '0'); if (o.h12) q.set('h12', '1'); if (o.date) q.set('date', '1'); if (!o.day) q.set('day', '0')
+  if (!o.brand) q.set('brand', '0'); if (o.h12) q.set('h12', '1'); if (o.date) q.set('date', '1'); if (!o.day) q.set('day', '0'); if (o.opacity !== 1) q.set('opacity', String(o.opacity))
   return q
 }
 const K = 2
@@ -40,9 +40,13 @@ export function ClockFace({ o }: { o: Opts }) {
   const day = now >= START && now <= END ? `Day ${Math.floor((now - START) / 864e5) + 1}` : now < START ? 'Pre-event' : null
   const dark = o.theme === 'dark'
   const sub = [o.day && day, o.date && dateStr].filter(Boolean).join('  /  ')
-  return <div data-testid="clock"
+  // Panel opacity scales only the backgrounds and shadow; text stays fully opaque. At 1 the classes alone render, unchanged.
+  const a = o.opacity, fade = a !== 1
+  const panel = fade ? { backgroundColor: dark ? `rgba(21,23,43,${0.9 * a})` : `rgba(239,239,239,${0.94 * a})`, boxShadow: `0 2px 10px rgba(0,0,0,${(dark ? 0.53 : 0.27) * a})` } : undefined
+  const brandBg = fade ? { backgroundColor: `rgba(26,33,96,${a})` } : undefined
+  return <div data-testid="clock" style={panel}
     className={`inline-flex items-stretch rounded-md overflow-hidden ${dark ? 'bg-[#15172bE6] text-white shadow-[0_2px_10px_#0008]' : 'bg-[#EFEFEFF0] text-ink shadow-[0_2px_10px_#0004]'} ring-1 ${dark ? 'ring-white/10' : 'ring-ink/15'}`}>
-    {o.brand && <div data-testid="brand" className={`flex items-center px-3 ${dark ? 'bg-[#1A2160]' : 'bg-ink text-white'}`}><span className="font-display italic font-bold text-[17px] tracking-wide text-cyan [text-shadow:0_0_8px_#5FD0F780]">DV<span className="text-white">2</span></span></div>}
+    {o.brand && <div data-testid="brand" style={brandBg} className={`flex items-center px-3 ${dark ? 'bg-[#1A2160]' : 'bg-ink text-white'}`}><span className="font-display italic font-bold text-[17px] tracking-wide text-cyan [text-shadow:0_0_8px_#5FD0F780]">DV<span className="text-white">2</span></span></div>}
     <div className="flex flex-col justify-center items-start px-3 py-1.5">
       <div className="flex items-baseline gap-2 leading-none">
         <span className="font-display font-bold text-[30px] tracking-wide whitespace-nowrap"><D s={parts.hour} />:<D s={parts.minute} /><span className={dark ? 'text-cyan' : 'text-sky'}>:<D s={parts.second} /></span></span>
@@ -65,7 +69,7 @@ const fromPath = () => { const q = new URLSearchParams(); const seg = location.p
 
 export function WidgetClock() {
   const o = useMemo(() => parse(fromPath()), [])
-  useEffect(() => { document.documentElement.style.background = 'transparent'; document.body.style.background = 'transparent'; document.title = 'DistrictV Clock'; track('Clock Loaded', { obs: (window as any).obsstudio ? 'yes' : 'no', tz: o.tz, scale: String(o.scale) }) }, [])
+  useEffect(() => { document.documentElement.style.background = 'transparent'; document.body.style.background = 'transparent'; document.title = 'DistrictV Clock'; track('Clock Loaded', { obs: (window as any).obsstudio ? 'yes' : 'no', tz: o.tz, scale: String(o.scale), opacity: String(o.opacity) }) }, [])
   useLayoutEffect(() => { for (const el of [document.documentElement, document.body]) { el.style.margin = '0'; el.style.overflow = 'hidden' } }, [])
   return <Scaled o={o} />
 }
@@ -102,6 +106,7 @@ export function WidgetConfig() {
         <button className={chip(o.brand)} onClick={() => set('brand', !o.brand)}>Logo</button>
         <button className={chip(o.day)} onClick={() => set('day', !o.day)}>Event day</button>
         <button className={chip(o.date)} onClick={() => set('date', !o.date)}>Date</button></div></div>
+      <div className={row}><span className="label text-ink/60">Background</span><div className="flex gap-1.5 flex-wrap" data-testid="opacity">{[1, 0.75, 0.5, 0.25, 0].map(v => <button key={v} className={chip(o.opacity === v)} onClick={() => set('opacity', v)}>{v * 100}%</button>)}</div></div>
     </div>
     <div className="mt-6 bg-white outline-card p-4 grid gap-3">
       <div className="flex items-start gap-2"><code data-testid="widget-url" className="flex-1 min-w-0 break-all text-xs bg-ink/5 px-2 py-1.5">{url}</code>

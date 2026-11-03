@@ -73,6 +73,44 @@ for (const vw of [1280, 390]) for (const scale of [0.75, 1, 1.5, 2]) { checks++
   if (r.p[0] < 0 || r.p[1] > r.iw || r.sw > r.iw) fails.push(`preview ${vw} ${scale}x overflows page ${JSON.stringify(r)}`)
   if (r.c[1] > r.p[1] + 0.5 || r.c[2] > r.p[2] + 0.5 || r.s > r.p[2] + 0.5) fails.push(`preview ${vw} ${scale}x clipped ${JSON.stringify(r)}`)
   if (scale === 2) await page.screenshot({ path: `shots/live/widget-qa-config-${vw}.png`, fullPage: true }) }
+
+// --- opacity + event-day checks (fixed clock so screenshots are deterministic)
+const ref = process.env.REF_BASE // optional: pre-change deployment for the pixel-identical default check
+const fixedAt = async (pg, t) => { await pg.clock.setFixedTime(new Date(t)) }
+{ const c2 = await browser.newContext({ deviceScaleFactor: 1 }); const p2 = await c2.newPage()
+  p2.on('pageerror', e => errs.push(String(e)))
+  const T = Date.UTC(2026, 10, 3, 12, 34, 56)
+  const snap = async (url, w = 572, h = 128) => { await fixedAt(p2, T); await p2.setViewportSize({ width: w, height: h }); await p2.goto(url, { waitUntil: 'networkidle' }); await p2.evaluate(() => document.fonts.ready); await p2.waitForTimeout(200); return p2.screenshot({ omitBackground: true }) }
+  for (const theme of ['dark', 'light']) {
+    const tq = theme === 'light' ? 'theme=light' : ''
+    const def = await snap(`${base}/widget/clock?${tq}`)
+    for (const v of ['1', '1.0', 'abc', '', '-', 'NaN']) { checks++; const b = await snap(`${base}/widget/clock?${[tq, 'opacity=' + v].filter(Boolean).join('&')}`); if (!b.equals(def)) fails.push(`opacity=${v} ${theme} not pixel-identical to default`) }
+    if (ref) { checks++; const r0 = await snap(`${ref}/widget/clock?${tq}`); if (!r0.equals(def)) fails.push(`default ${theme} differs from reference ${ref}`) }
+    const alpha = async () => p2.evaluate(() => { const c = document.querySelector('[data-testid=clock]'), cs = getComputedStyle(c), m = cs.backgroundColor.match(/rgba?\(([^)]+)\)/)[1].split(',').map(Number); return { a: m.length > 3 ? m[3] : 1, color: getComputedStyle(c.querySelector('[data-testid=tz]').parentElement.firstChild).color } })
+    const base0 = theme === 'dark' ? 0.9 : 0.94
+    for (const [v, want] of [[0.75, 0.75], [0.5, 0.5], [0.25, 0.25], [0, 0], [5, 1], [-2, 0], [0.333, 0.33]]) for (const via of ['query', 'fragment']) { checks++
+      const url = via === 'query' ? `${base}/widget/clock?${[tq, 'opacity=' + v].filter(Boolean).join('&')}` : `${base}/widget/clock${tq ? '?' + tq : ''}#opacity=${v}`
+      const shot = await snap(url); const r = await alpha()
+      if (Math.abs(r.a - base0 * want) > 0.01) fails.push(`opacity ${v} via ${via} ${theme}: bg alpha ${r.a} want ${base0 * want}`)
+      if (/rgba/.test(r.color)) fails.push(`opacity ${v} ${theme}: text not opaque ${r.color}`)
+      if (v === 0.5 && via === 'query') (await import('node:fs')).writeFileSync(`shots/live/widget-qa-opacity50-${theme}.png`, shot) }
+    // legacy path links stay unaffected and query opacity layers over them
+    checks++; const lp = await snap(`${base}/widget/clock/scale-1${theme === 'light' ? ',theme-light' : ''}`); if (!lp.equals(def)) fails.push(`legacy path ${theme} changed`)
+  }
+  // config page: chip sets URL param, default omitted, drag link carries it in query and fragment
+  checks++; await p2.setViewportSize({ width: 1280, height: 900 }); await p2.goto(`${base}/widget`, { waitUntil: 'networkidle' })
+  if (/opacity/.test(await p2.textContent('[data-testid=widget-url]'))) fails.push('default opacity leaked into URL')
+  await p2.click('[data-testid=opacity] button:has-text("50%")'); const u5 = await p2.textContent('[data-testid=widget-url]'), d5 = await p2.getAttribute('[data-testid=obs-drag]', 'href')
+  if (!u5.endsWith('/widget/clock?opacity=0.5')) fails.push(`config url ${u5}`); if (!/\?opacity=0\.5&layer-name/.test(d5) || !d5.endsWith('#opacity=0.5')) fails.push(`drag href ${d5}`)
+  await p2.screenshot({ path: 'shots/live/widget-qa-config-opacity.png', fullPage: true })
+  const xs = await p2.evaluate(() => [...document.querySelectorAll('.grid.gap-3.text-sm > div')].map(d => [d.children[0].getBoundingClientRect().left, d.children[1].getBoundingClientRect().left]))
+  if (new Set(xs.map(x => x[0])).size !== 1 || new Set(xs.map(x => x[1])).size !== 1) fails.push(`config rows misaligned ${JSON.stringify(xs)}`)
+  // event day label
+  for (const [t, want] of [[Date.UTC(2026, 10, 3, 22, 59, 59), 'PRE-EVENT'], [Date.UTC(2026, 10, 3, 23, 0, 1), 'DAY 1'], [Date.UTC(2026, 10, 4, 22, 59, 59), 'DAY 1'], [Date.UTC(2026, 10, 4, 23, 0, 1), 'DAY 2'], [Date.UTC(2026, 10, 14, 23, 0, 1), 'DAY 12'], [Date.UTC(2026, 10, 15, 7, 59, 59), 'DAY 12'], [Date.UTC(2026, 10, 15, 8, 0, 1), null], [Date.UTC(2026, 10, 15, 22, 0), null]]) { checks++
+    await fixedAt(p2, t); await p2.setViewportSize({ width: 572, height: 156 }); await p2.goto(`${base}/widget/clock`, { waitUntil: 'networkidle' })
+    const sub = await p2.evaluate(() => document.querySelector('[data-testid=sub]')?.textContent?.toUpperCase() ?? null)
+    if (sub !== want) fails.push(`day label at ${new Date(t).toISOString()}: ${sub} want ${want}`) }
+  await c2.close() }
 await browser.close(); srv?.kill()
 if (errs.length) fails.push(...[...new Set(errs)].map(e => `console: ${e}`))
 console.log(`widget QA ${base}: ${combos.length} combos (obs-drop, legacy path, plus query-stripped and mixed on a subset) + ${garbage.length} garbage + 8 preview = ${checks} checks, ${fails.length} failures`)
