@@ -301,5 +301,23 @@
     "stream": null,
     "role": null,
     "idTweet": "https://x.com/kizakyun/status/2117362665735545047"
+  },
+  {
+    "vtuber": "Inazuma SuperSpeed",
+    "character": "Flytz",
+    "x": "https://x.com/InaSuperSpeed",
+    "group": "Indie",
+    "stream": "https://www.twitch.tv/inazumasuperspeed",
+    "role": null,
+    "idTweet": "https://x.com/InaSuperSpeed/status/2117561540765429866"
+  },
+  {
+    "vtuber": "BORIcat",
+    "character": "Mina Tai",
+    "x": "https://x.com/boricatvt",
+    "group": "Indie",
+    "stream": "https://www.twitch.tv/boricatvt",
+    "role": null,
+    "idTweet": "https://x.com/boricatvt/status/2117557404904919381"
   }
 ]

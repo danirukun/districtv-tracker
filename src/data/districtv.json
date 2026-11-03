@@ -14,7 +14,7 @@
       "sheet": "https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/export?format=csv",
       "sheet2": "https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/export?format=csv&gid=0"
     },
-    "scrapedAt": "2026-11-03T09:03:43.482Z"
+    "scrapedAt": "2026-11-03T13:07:16.264Z"
   },
   "participants": [
     {
@@ -1080,6 +1080,32 @@
       "avatarSource": {
         "type": "x",
         "url": "https://pbs.twimg.com/profile_images/2076392118612844544/Bmd5e2X3_400x400.jpg"
+      }
+    },
+    {
+      "vtuber": "BORIcat",
+      "character": "Mina Tai",
+      "stream": {
+        "label": "twitch.tv/boricatvt",
+        "url": "https://www.twitch.tv/boricatvt",
+        "platform": "Twitch",
+        "linkSource": "X bio"
+      },
+      "x": "https://x.com/boricatvt",
+      "group": "Indie",
+      "groupSource": "X",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "X"
+      ],
+      "conflicts": [],
+      "idTweet": "https://x.com/boricatvt/status/2117557404904919381",
+      "avatar": "/avatars/boricat.webp",
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/ebcce85b-5781-4966-bcdb-094774100c6b-profile_image-300x300.png"
       }
     },
     {
@@ -3006,6 +3032,32 @@
       "avatarSource": {
         "type": "twitch",
         "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/dc18e74a-2288-4fad-a67a-9fce5b950c9b-profile_image-300x300.png"
+      }
+    },
+    {
+      "vtuber": "Inazuma SuperSpeed",
+      "character": "Flytz",
+      "stream": {
+        "label": "twitch.tv/inazumasuperspeed",
+        "url": "https://www.twitch.tv/inazumasuperspeed",
+        "platform": "Twitch",
+        "linkSource": "X bio"
+      },
+      "x": "https://x.com/InaSuperSpeed",
+      "group": "Indie",
+      "groupSource": "X",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "X"
+      ],
+      "conflicts": [],
+      "idTweet": "https://x.com/InaSuperSpeed/status/2117561540765429866",
+      "avatar": "/avatars/inazuma-superspeed.webp",
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/2a503bd6-3b7c-4f39-8758-bd1ba4b51fce-profile_image-300x300.png"
       }
     },
     {
