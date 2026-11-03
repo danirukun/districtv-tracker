@@ -16,7 +16,8 @@
   "check:emoji": "node scripts/check-no-emoji.mjs",
   "check:avatars": "node scripts/check-avatars.mjs",
   "avatars": "node scripts/fetch-avatars.mjs",
-  "test:widget": "node scripts/widget-qa.mjs"
+  "test:widget": "node scripts/widget-qa.mjs",
+  "test:pagination": "node scripts/pagination-qa.mjs"
  },
  "dependencies": {
   "@phosphor-icons/react": "^2.1.10",

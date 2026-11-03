@@ -14,12 +14,12 @@
       "sheet": "https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/export?format=csv",
       "sheet2": "https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/export?format=csv&gid=0"
     },
-    "scrapedAt": "2026-11-03T21:07:01.727Z"
+    "scrapedAt": "2026-11-03T23:30:15.535Z"
   },
   "participants": [
     {
       "vtuber": "Aito Hatsuki",
-      "character": "Ririn",
+      "character": "Ririn Sayne",
       "stream": {
         "label": "HatsukiVT - Twitch",
         "url": "https://www.twitch.tv/HatsukiVT",
@@ -349,7 +349,7 @@
     },
     {
       "vtuber": "Apollo",
-      "character": "Apollo Bugman",
+      "character": "Jean-Louis Boudreaux",
       "stream": {
         "label": "https://www.twitch.tv/ApolloBugman",
         "url": "https://www.twitch.tv/ApolloBugman",
@@ -645,6 +645,10 @@
       ],
       "conflicts": [],
       "avatar": "/avatars/azeria.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -791,6 +795,10 @@
       ],
       "conflicts": [],
       "avatar": "/avatars/baleela.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -944,6 +952,10 @@
       ],
       "conflicts": [],
       "avatar": "/avatars/bibe.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
       "tags": {
         "art": [
           "#maganduck"
@@ -1046,7 +1058,7 @@
     },
     {
       "vtuber": "Bluebell",
-      "character": "Bluebell",
+      "character": "Cynthia Novosel",
       "stream": {
         "label": "Bluebell Ch.",
         "url": null,
@@ -1093,21 +1105,22 @@
       "vtuber": "BORIcat",
       "character": "Mina Tai",
       "stream": {
-        "label": "twitch.tv/boricatvt",
-        "url": "https://www.twitch.tv/boricatvt",
+        "label": "BoriCatVT - Twitch",
+        "url": "https://www.twitch.tv/BoriCatVT",
         "platform": "Twitch",
-        "linkSource": "X bio"
+        "linkSource": "derived from Twitch channel name"
       },
       "x": "https://x.com/boricatvt",
       "group": "Indie",
-      "groupSource": "X",
       "role": null,
       "callSign": null,
       "reference": null,
       "sources": [
+        "sheet2",
         "X"
       ],
       "conflicts": [],
+      "groupSource": "sheet 2",
       "idTweet": "https://x.com/boricatvt/status/2117557404904919381",
       "avatar": "/avatars/boricat.webp",
       "avatarSource": {
@@ -1325,9 +1338,13 @@
         "sheet2"
       ],
       "conflicts": [
-        "character: kept \"Jaycee\", sheet 2 ID card says \"Celys\""
+        "character: kept \"Jaycee\", sheet 2 ID card says \"Jaycee Hope\""
       ],
       "avatar": "/avatars/celys.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -1407,7 +1424,7 @@
     },
     {
       "vtuber": "cind",
-      "character": "Cind",
+      "character": "Aura Scope",
       "stream": {
         "label": "cind - Twitch",
         "url": "https://www.twitch.tv/cind",
@@ -1979,7 +1996,7 @@
       }
     },
     {
-      "vtuber": "Elyza EVE",
+      "vtuber": "ElyzaEVE",
       "character": "Hela",
       "stream": {
         "label": "youtube.com/@Elyza_EVE",
@@ -1987,18 +2004,33 @@
         "platform": "YouTube",
         "linkSource": "X bio"
       },
-      "x": "https://x.com/Elyza_EVE",
+      "x": "https://x.com/elyza_eve",
       "group": "Indie",
-      "groupSource": "X",
       "role": null,
       "callSign": null,
       "reference": null,
       "sources": [
+        "sheet2",
         "X"
       ],
       "conflicts": [],
-      "idTweet": "https://x.com/Elyza_EVE/status/2117722331191841198",
-      "avatar": "/avatars/elyza-eve.webp",
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#Elyzart"
+        ],
+        "clip": [
+          "#Elyzaisliva"
+        ],
+        "live": [
+          "#Elyzaisliva"
+        ],
+        "general": [
+          "#ElyzaEVE"
+        ]
+      },
+      "idTweet": "https://x.com/elyza_eve/status/2117722331191841198",
+      "avatar": "/avatars/elyzaeve.webp",
       "avatarSource": {
         "type": "youtube",
         "url": "https://yt3.googleusercontent.com/5bB9Sb4EvF34mgFWGyUQS88iVbSafrxFJubEM3UoBgj58FDLyNlZwF6qc0JhXwl7ntC_0rcItw=s900-c-k-c0x00ffffff-no-rj"
@@ -2367,9 +2399,7 @@
         "sheet",
         "sheet2"
       ],
-      "conflicts": [
-        "character: kept \"Penny Cillin\", sheet 2 ID card says \"Fifigoesree\""
-      ],
+      "conflicts": [],
       "avatar": "/avatars/fifi.webp",
       "groupSource": "sheet 2",
       "tags": {
@@ -2695,6 +2725,10 @@
       ],
       "conflicts": [],
       "avatar": "/avatars/hiktsu.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -2879,7 +2913,9 @@
         "clip": [
           "#ClipshiOshi"
         ],
-        "live": [],
+        "live": [
+          "#ToshiON"
+        ],
         "general": []
       },
       "idTweet": "https://x.com/hoshitoshii/status/2116525118642119023",
@@ -3081,21 +3117,22 @@
       "vtuber": "Inazuma SuperSpeed",
       "character": "Flytz",
       "stream": {
-        "label": "twitch.tv/inazumasuperspeed",
+        "label": "inazumasuperspeed - Twitch",
         "url": "https://www.twitch.tv/inazumasuperspeed",
         "platform": "Twitch",
-        "linkSource": "X bio"
+        "linkSource": "derived from Twitch channel name"
       },
-      "x": "https://x.com/InaSuperSpeed",
+      "x": "https://x.com/inasuperspeed",
       "group": "Indie",
-      "groupSource": "X",
       "role": null,
       "callSign": null,
       "reference": null,
       "sources": [
+        "sheet2",
         "X"
       ],
       "conflicts": [],
+      "groupSource": "sheet 2",
       "idTweet": "https://x.com/InaSuperSpeed/status/2117561540765429866",
       "avatar": "/avatars/inazuma-superspeed.webp",
       "avatarSource": {
@@ -3852,6 +3889,10 @@
       ],
       "conflicts": [],
       "avatar": "/avatars/lambriel.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -4126,7 +4167,7 @@
         "X"
       ],
       "conflicts": [
-        "character: sheet \"Lindo Abyss\" replaced by X post \"Sir Pick A. Lock\""
+        "character: sheet \"Pick A. Lock\" replaced by X post \"Sir Pick A. Lock\""
       ],
       "avatar": "/avatars/lindo-abyss.webp",
       "groupSource": "sheet 2",
@@ -4548,9 +4589,7 @@
         "sheet2",
         "X"
       ],
-      "conflicts": [
-        "character: kept \"Rika Satou\", sheet 2 ID card says \"Marika Kurenai\""
-      ],
+      "conflicts": [],
       "avatar": "/avatars/marika-kurenai.webp",
       "platforms": [
         "YouTube",
@@ -4895,7 +4934,7 @@
       }
     },
     {
-      "vtuber": "Muku Mamai",
+      "vtuber": "mugu",
       "character": "Hom Laise",
       "stream": {
         "label": "youtube.com/@MukuMamai",
@@ -4903,16 +4942,35 @@
         "platform": "YouTube",
         "linkSource": "X bio"
       },
-      "x": "https://x.com/MukuMamai",
+      "x": "https://x.com/mukumamai",
       "group": "Indie",
-      "groupSource": "X",
       "role": null,
       "callSign": null,
       "reference": null,
       "sources": [
+        "sheet2",
         "X"
       ],
       "conflicts": [],
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#Orttist"
+        ],
+        "clip": [
+          "#Otteresting"
+        ],
+        "live": [
+          "#Mukawake"
+        ],
+        "general": [
+          "#MukuMamai"
+        ]
+      },
       "idTweet": "https://x.com/MukuMamai/status/2117673833973022934",
       "altStream": {
         "label": "twitch.tv/mukumamai",
@@ -4920,7 +4978,7 @@
         "platform": "Twitch",
         "linkSource": "X bio"
       },
-      "avatar": "/avatars/muku-mamai.webp",
+      "avatar": "/avatars/mugu.webp",
       "avatarSource": {
         "type": "youtube",
         "url": "https://yt3.googleusercontent.com/awIiFDIs3WHxi3UZXlF9CK3J8eMM-4JNG8v1bN-5_VRSN1BjZuQN7hDtM9_Z9b5oJze_ItP5=s900-c-k-c0x00ffffff-no-rj"
@@ -5665,7 +5723,7 @@
     },
     {
       "vtuber": "Pan パン",
-      "character": null,
+      "character": "First Name Last Name",
       "stream": {
         "label": "Pan VTuber パン",
         "url": null,
@@ -5810,9 +5868,7 @@
         "sheet",
         "sheet2"
       ],
-      "conflicts": [
-        "character: kept \"Payton Dweemer\", sheet 2 ID card says \"Phreid\""
-      ],
+      "conflicts": [],
       "avatar": "/avatars/phreid.webp",
       "platforms": [
         "YouTube",
@@ -6159,9 +6215,15 @@
         "art": [
           "#RaizoArt"
         ],
-        "clip": [],
-        "live": [],
-        "general": []
+        "clip": [
+          "#ClipRolls"
+        ],
+        "live": [
+          "#RaizoVibes"
+        ],
+        "general": [
+          "#RaizoVibes"
+        ]
       },
       "idTweet": "https://x.com/Raizoshu/status/2116361997331898746",
       "avatarSource": {
@@ -6189,6 +6251,10 @@
       ],
       "conflicts": [],
       "avatar": "/avatars/ray-kasuta.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -6329,24 +6395,33 @@
     },
     {
       "vtuber": "rennie",
-      "character": null,
+      "character": "Rennisaurus",
       "stream": {
-        "label": "twitch.tv/renniesaurus",
+        "label": "renniesaurus - Twitch",
         "url": "https://www.twitch.tv/renniesaurus",
         "platform": "Twitch",
-        "linkSource": "X bio"
+        "linkSource": "derived from Twitch channel name"
       },
       "x": "https://x.com/renniesaurus",
       "group": "Indie",
-      "groupSource": "X",
       "role": null,
       "callSign": null,
       "reference": null,
       "sources": [
+        "sheet2",
         "X"
       ],
       "conflicts": [],
-      "idTweet": "https://x.com/renniesaurus/status/2117682626639356000",
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#wennieart"
+        ],
+        "clip": [],
+        "live": [],
+        "general": []
+      },
+      "idTweet": "https://x.com/renniesaurus/status/2117624835904074187",
       "avatar": "/avatars/rennie.webp",
       "avatarSource": {
         "type": "twitch",
@@ -6372,7 +6447,7 @@
         "sheet2"
       ],
       "conflicts": [
-        "character: kept \"Johnny Tallahassee\", sheet 2 ID card says \"Hans Ze Bouncer & Johnny Tallahassee\""
+        "character: kept \"Johnny Tallahassee\", sheet 2 ID card says \"Hans Ze Bouncer / Johnny Tallahassee\""
       ],
       "avatar": "/avatars/reya-skyheart.webp",
       "platforms": [
@@ -6863,6 +6938,10 @@
       ],
       "conflicts": [],
       "avatar": "/avatars/ruri-lazuli-solvayne.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -6945,23 +7024,44 @@
       "vtuber": "Ryu Hari",
       "character": null,
       "stream": {
-        "label": null,
-        "url": null,
-        "platform": "Unknown",
-        "linkSource": "not listed"
+        "label": "youtube.com/@RyuHari",
+        "url": "https://www.youtube.com/@RyuHari",
+        "platform": "YouTube",
+        "linkSource": "X bio"
       },
-      "x": null,
+      "x": "https://x.com/hariryu2434",
       "group": "NIJISANJI",
       "role": null,
       "callSign": null,
       "reference": null,
       "sources": [
-        "sheet2"
+        "sheet2",
+        "X"
       ],
       "conflicts": [],
       "groupSource": "sheet 2",
-      "avatar": null,
-      "avatarSource": null
+      "tags": {
+        "art": [
+          "#hari_art"
+        ],
+        "clip": [],
+        "live": [
+          "#hari_live"
+        ],
+        "general": []
+      },
+      "idTweet": "https://x.com/HariRyu2434/status/2117617729473831129",
+      "altStream": {
+        "label": "twitch.tv/hariryu2434",
+        "url": "https://www.twitch.tv/hariryu2434",
+        "platform": "Twitch",
+        "linkSource": "X bio"
+      },
+      "avatar": "/avatars/ryu-hari.webp",
+      "avatarSource": {
+        "type": "youtube",
+        "url": "https://yt3.googleusercontent.com/w7hiVP_EdkxGzASvTTQjopC3Z_0rMpAm7zI9A4G_5Ipl7YXTVmkVfvktRbW3nufF0kU0YkUN=s900-c-k-c0x00ffffff-no-rj"
+      }
     },
     {
       "vtuber": "Sabi",
@@ -7373,6 +7473,10 @@
       ],
       "conflicts": [],
       "avatar": "/avatars/scifri.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -7661,6 +7765,7 @@
           "#ShuYamino"
         ]
       },
+      "idTweet": "https://x.com/shu_yamino/status/2117677428340650315",
       "avatarSource": {
         "type": "x",
         "url": "https://pbs.twimg.com/profile_images/1775974351470211072/vhaxLHTt_400x400.jpg"
@@ -7886,6 +7991,10 @@
       ],
       "conflicts": [],
       "avatar": "/avatars/syenite.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -7905,7 +8014,7 @@
     },
     {
       "vtuber": "𝒔𝒚𝒎𝒃𝒙𝒍",
-      "character": "Symbxl",
+      "character": "Krystal Beth",
       "stream": {
         "label": "symbxl",
         "url": null,
@@ -8039,9 +8148,7 @@
         "sheet2",
         "X"
       ],
-      "conflicts": [
-        "character: sheet \"Taiga Toragami\" replaced by X post \"Talia Torres\""
-      ],
+      "conflicts": [],
       "avatar": "/avatars/taiga-toragami.webp",
       "platforms": [
         "YouTube",
@@ -8061,7 +8168,6 @@
         ]
       },
       "idTweet": "https://x.com/TaigaToragami/status/2116355371178889606",
-      "characterSource": "X",
       "avatarSource": {
         "type": "x",
         "url": "https://pbs.twimg.com/profile_images/2114125374414008320/Aa0SNmRf_400x400.jpg"
@@ -8180,22 +8286,30 @@
       "vtuber": "Touma Tengu",
       "character": "Chad Tanning",
       "stream": {
-        "label": "twitch.tv/touma_tengu",
-        "url": "https://www.twitch.tv/touma_tengu",
+        "label": "Touma_Tengu - Twitch",
+        "url": "https://www.twitch.tv/Touma_Tengu",
         "platform": "Twitch",
-        "linkSource": "X bio"
+        "linkSource": "derived from Twitch channel name"
       },
-      "x": "https://x.com/ToumaTengu",
+      "x": "https://x.com/toumatengu",
       "group": "Indie",
-      "groupSource": "X",
       "role": null,
       "callSign": null,
       "reference": null,
       "sources": [
+        "sheet2",
         "X"
       ],
       "conflicts": [],
-      "idTweet": "https://x.com/ToumaTengu/status/2117718432607248757",
+      "tags": {
+        "art": [
+          "#Tenguriart"
+        ],
+        "clip": [],
+        "live": [],
+        "general": []
+      },
+      "idTweet": "https://x.com/ToumaTengu/status/2117663372691046475",
       "avatar": "/avatars/touma-tengu.webp",
       "avatarSource": {
         "type": "twitch",
@@ -8272,9 +8386,9 @@
       "character": "Vi ????",
       "stream": {
         "label": "youtube.com/@ukivioleta",
-        "url": "https://youtube.com/@ukivioleta",
+        "url": "https://www.youtube.com/@ukivioleta",
         "platform": "YouTube",
-        "linkSource": "sheet 2"
+        "linkSource": "X bio"
       },
       "x": "https://x.com/uki_violeta",
       "group": "NIJISANJI",
@@ -8531,6 +8645,39 @@
       }
     },
     {
+      "vtuber": "WaffoBaffo",
+      "character": "Ol' Jhonny",
+      "stream": {
+        "label": "waffobaffo - Twitch",
+        "url": "https://www.twitch.tv/waffobaffo",
+        "platform": "Twitch",
+        "linkSource": "derived from Twitch channel name"
+      },
+      "x": "https://x.com/waffobaffo",
+      "group": null,
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet2"
+      ],
+      "conflicts": [],
+      "tags": {
+        "art": [
+          "#Waffology"
+        ],
+        "clip": [],
+        "live": [],
+        "general": []
+      },
+      "idTweet": "https://x.com/WaffoBaffo/status/2117571260951806315",
+      "avatar": "/avatars/waffobaffo.webp",
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/082bfbd3-b944-4309-b2aa-eaebb1b03d68-profile_image-300x300.png"
+      }
+    },
+    {
       "vtuber": "XANDER",
       "character": "Detective Ho Lee S.",
       "stream": {
@@ -8628,6 +8775,10 @@
       ],
       "conflicts": [],
       "avatar": "/avatars/xochipilli.webp",
+      "platforms": [
+        "YouTube",
+        "Twitch"
+      ],
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -8782,9 +8933,7 @@
         "sheet2",
         "X"
       ],
-      "conflicts": [
-        "character: sheet \"Yumiduka Dango\" replaced by X post \"Naomi Brooks\""
-      ],
+      "conflicts": [],
       "avatar": "/avatars/yumiduka-dango.webp",
       "platforms": [
         "YouTube",
@@ -8806,7 +8955,6 @@
         ]
       },
       "idTweet": "https://x.com/YumidukaDango/status/2116758743300141172",
-      "characterSource": "X",
       "avatarSource": {
         "type": "x",
         "url": "https://pbs.twimg.com/profile_images/2099915666761625600/NdwLrCu4_400x400.jpg"
@@ -9113,21 +9261,30 @@
       "vtuber": "Zayn Aratos",
       "character": "John Newsman",
       "stream": {
-        "label": "twitch.tv/zaynaratos",
-        "url": "https://www.twitch.tv/zaynaratos",
+        "label": "ZaynAratos - Twitch",
+        "url": "https://www.twitch.tv/ZaynAratos",
         "platform": "Twitch",
-        "linkSource": "X bio"
+        "linkSource": "derived from Twitch channel name"
       },
-      "x": "https://x.com/ZaynAratos",
+      "x": "https://x.com/zaynaratos",
       "group": "Indie",
-      "groupSource": "X",
       "role": null,
       "callSign": null,
       "reference": null,
       "sources": [
+        "sheet2",
         "X"
       ],
       "conflicts": [],
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#ArARTos"
+        ],
+        "clip": [],
+        "live": [],
+        "general": []
+      },
       "idTweet": "https://x.com/ZaynAratos/status/2117677305963384900",
       "avatar": "/avatars/zayn-aratos.webp",
       "avatarSource": {
@@ -9156,10 +9313,6 @@
       ],
       "conflicts": [],
       "avatar": "/avatars/zombabee.webp",
-      "platforms": [
-        "YouTube",
-        "Twitch"
-      ],
       "groupSource": "sheet 2",
       "tags": {
         "art": [

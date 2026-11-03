@@ -405,5 +405,14 @@
   "group": "Indie",
   "stream": null,
   "idTweet": "https://x.com/LindoAbyss/status/2117718206798250369"
+ },
+ {
+  "vtuber": "Ryu Hari",
+  "character": null,
+  "x": "https://x.com/HariRyu2434",
+  "group": "NIJISANJI",
+  "stream": "https://www.youtube.com/@RyuHari",
+  "alt": "https://www.twitch.tv/hariryu2434",
+  "idTweet": "https://x.com/HariRyu2434/status/2117617729473831129"
  }
 ]

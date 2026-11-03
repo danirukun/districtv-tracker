@@ -37,7 +37,7 @@ function F({ k, v, accent }: { k: string; v: string | null; accent?: boolean }) 
 function Card({ p, i }: { p: P; i: number }) {
   const w = watchUrl(p)
   const tag = p.tags?.live[0] ?? p.tags?.general[0]
-  return <article className="passport relative text-white min-w-0 overflow-hidden">
+  return <article data-vtuber={p.vtuber} className="passport relative text-white min-w-0 overflow-hidden">
     <div className="flex items-start justify-between px-3 pt-2.5">
       <span className="pp-logo">DISTRICT<span className="text-white">V</span></span>
       <span className="pp-label text-right leading-tight">No. {String(i + 1).padStart(3, '0')}<br />Welcome to Los Santos</span>
@@ -89,6 +89,27 @@ function ChipScroller({ children, label }: { children: ReactNode; label: string 
   </div>
 }
 
+const PER = 48
+const readPage = () => { const n = parseInt(new URLSearchParams(location.search).get('page') ?? '1', 10); return Number.isFinite(n) && n > 0 ? n : 1 }
+const pageUrl = (n: number) => { const u = new URL(location.href); if (n > 1) u.searchParams.set('page', String(n)); else u.searchParams.delete('page'); return u.pathname + u.search + u.hash }
+const pageList = (cur: number, n: number): (number | null)[] => {
+  const s = new Set([1, n, cur - 1, cur, cur + 1].filter(x => x >= 1 && x <= n)); if (cur <= 3) [2, 3, 4].forEach(x => x <= n && s.add(x)); if (cur >= n - 2) [n - 3, n - 2, n - 1].forEach(x => x >= 1 && s.add(x))
+  const a = [...s].sort((x, y) => x - y); return a.flatMap((x, i) => i && x - a[i - 1] > 1 ? [null, x] : [x])
+}
+function Pager({ cur, pages, total, go }: { cur: number; pages: number; total: number; go: (n: number) => void }) {
+  const btn = 'h-9 min-w-9 px-2 grid place-items-center text-sm font-display font-bold focus-visible:ring-2 ring-cyan outline-none'
+  const from = (cur - 1) * PER + 1, to = Math.min(total, cur * PER)
+  return <nav aria-label="Cast pages" data-testid="pager" className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+    <p className="text-xs font-display text-ink/60 tabular-nums" data-testid="range" aria-live="polite"><b className="text-tower">{from}–{to}</b> of {total}</p>
+    <div className="flex items-center gap-1">
+      <button type="button" aria-label="Previous page" disabled={cur <= 1} onClick={() => go(cur - 1)} className={`${btn} bg-white text-tower outline-chip hover:bg-cyan hover:text-ink disabled:opacity-35 disabled:pointer-events-none`}><CaretLeft size={14} weight={W} /></button>
+      {pageList(cur, pages).map((x, i) => x === null ? <span key={'g' + i} aria-hidden className="w-5 text-center text-ink/40">…</span> :
+        <button type="button" key={x} data-page={x} aria-label={`Page ${x}`} aria-current={x === cur ? 'page' : undefined} onClick={() => go(x)} className={`${btn} tabular-nums ${x === cur ? 'bg-cyan text-ink outline-chip' : 'bg-ink/5 hover:bg-ink/10 text-tower'}`}>{x}</button>)}
+      <button type="button" aria-label="Next page" disabled={cur >= pages} onClick={() => go(cur + 1)} className={`${btn} bg-white text-tower outline-chip hover:bg-cyan hover:text-ink disabled:opacity-35 disabled:pointer-events-none`}><CaretRight size={14} weight={W} /></button>
+    </div>
+  </nav>
+}
+
 export default function App({ data }: { data: D | null }) {
   const ps = (data?.participants ?? []) as P[]
   const [q, setQ] = useState(''), [g, setG] = useState('All'), [pf, setPf] = useState('All'), [roleOnly, setRoleOnly] = useState(false), [occ, setOcc] = useState('All')
@@ -102,6 +123,16 @@ export default function App({ data }: { data: D | null }) {
       (!Q || norm([p.vtuber, p.character, p.role, p.group, handle(p), p.stream.label, ...(p.tags ? Object.values(p.tags).flat() : [])].join(' ')).includes(Q))
   }
   const shown = ps.filter(p => match(p))
+  const [page, setPage] = useState(readPage)
+  const listRef = useRef<HTMLDivElement>(null)
+  const pages = Math.max(1, Math.ceil(shown.length / PER)), cur = Math.min(page, pages)
+  const visible = shown.slice((cur - 1) * PER, cur * PER)
+  useEffect(() => { const f = () => setPage(readPage()); addEventListener('popstate', f); return () => removeEventListener('popstate', f) }, [])
+  const first = useRef(true)
+  useEffect(() => { if (first.current) { first.current = false; return } setPage(1); history.replaceState(history.state, '', pageUrl(1)) }, [q, g, pf, roleOnly, occ])
+  useEffect(() => { if (!data) return; const raw = new URLSearchParams(location.search).get('page'); if (page !== cur || raw !== (cur > 1 ? String(cur) : null)) { setPage(cur); history.replaceState(history.state, '', pageUrl(cur)) } }, [data, page, cur])
+  const go = (n: number) => { const t = Math.min(Math.max(1, n), pages); if (t === cur) return; history.pushState(history.state, '', pageUrl(t)); setPage(t)
+    const el = listRef.current?.parentElement; if (el) scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - 8), behavior: 'smooth' }) }
   const count = (o: Parameters<typeof match>[1]) => ps.filter(p => match(p, o)).length
   const chip = (on: boolean) => `px-2.5 py-1 text-xs font-display font-medium whitespace-nowrap ${on ? 'bg-cyan text-ink outline-chip' : 'bg-ink/5 hover:bg-ink/10'}`
 
@@ -138,7 +169,8 @@ export default function App({ data }: { data: D | null }) {
             {['All', ...groups.map(x => x[0])].map(x => { const n = count({ g: x }); return <button key={x} data-chip="agency" data-value={x} data-count={n} onClick={() => setG(x)} className={chip(g === x) + (n ? '' : ' opacity-40')}>{x} <span className="opacity-60">{n}</span></button> })}
           </ChipScroller>
         </div>
-        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">{shown.map(p => <Card key={p.vtuber} p={p} i={ps.indexOf(p)} />)}</div>
+        <div ref={listRef} data-testid="list" className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 scroll-mt-6">{visible.map(p => <Card key={p.vtuber} p={p} i={ps.indexOf(p)} />)}</div>
+        {data && pages > 1 && <Pager cur={cur} pages={pages} total={shown.length} go={go} />}
         {!data && <div role="status" aria-label="Loading" className="mt-10 grid place-items-center text-tower"><CircleNotch size={28} weight={W} className="animate-spin" /></div>}
         {data && !shown.length && <div className="mt-8 text-center text-sm text-ink/55">No one matches <b>{[pf !== 'All' && pf, g !== 'All' && g, roleOnly && 'known role', occ !== 'All' && occ, q && `"${q}"`].filter(Boolean).join(' + ')}</b>. <button onClick={() => { setPf('All'); setG('All'); setRoleOnly(false); setOcc('All'); setQ('') }} className="ml-1 px-2 py-1 bg-cyan text-ink font-semibold outline-chip inline-flex items-center gap-1"><XCircle size={14} weight={W} />Clear filters</button></div>}
       </section>

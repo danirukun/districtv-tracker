@@ -13,7 +13,7 @@ const chip = (kind, v) => page.locator(`[data-chip="${kind}"][data-value="${v}"]
 const plats = await page.locator('[data-chip="platform"]').evaluateAll(es => es.map(e => e.dataset.value))
 const ags = await page.locator('[data-chip="agency"]').evaluateAll(es => es.map(e => e.dataset.value))
 const rows = []; let fail = 0
-const check = async (label, exp) => { const s = await shown(), c = await cards(); const ok = s === exp && c === exp; if (!ok) fail++; rows.push({ label, expected: exp, shown: s, cards: c, ok }) }
+const check = async (label, exp) => { const s = await shown(), c = await cards(); const ok = s === exp && c === Math.min(exp, 48); if (!ok) fail++; rows.push({ label, expected: exp, shown: s, cards: c, ok }) }
 for (const pf of plats) { await chip('platform', pf).click(); for (const g of ags) { await chip('agency', g).click(); await check(`${pf} × ${g}`, want(pf, g, false)) } }
 await chip('platform', 'All').click(); await chip('agency', 'All').click()
 await page.locator('[data-chip="role"]').click(); await check('Has known role', want('All', 'All', true))
