@@ -45,9 +45,11 @@ export function ClockFace({ o }: { o: Opts }) {
   </div>
 }
 
+const track = (n: string, props: Record<string, string>) => { try { (window as any).plausible?.(n, { props }) } catch {} }
+
 export function WidgetClock() {
   const o = useMemo(() => parse(new URLSearchParams(location.search)), [])
-  useEffect(() => { document.documentElement.style.background = 'transparent'; document.body.style.background = 'transparent'; document.title = 'DistrictV Clock' }, [])
+  useEffect(() => { document.documentElement.style.background = 'transparent'; document.body.style.background = 'transparent'; document.title = 'DistrictV Clock'; track('Clock Loaded', { obs: (window as any).obsstudio ? 'yes' : 'no', tz: o.tz, scale: String(o.scale) }) }, [])
   return <div className="p-2"><ClockFace o={o} /></div>
 }
 
@@ -78,9 +80,9 @@ export function WidgetConfig() {
     </div>
     <div className="mt-6 bg-white outline-card p-4 grid gap-3">
       <div className="flex items-start gap-2"><code data-testid="widget-url" className="flex-1 min-w-0 break-all text-xs bg-ink/5 px-2 py-1.5">{url}</code>
-        <button data-testid="copy" onClick={() => navigator.clipboard.writeText(url).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500) })} className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 bg-ink text-white text-xs font-display font-bold">{copied ? <Check weight="bold" /> : <Copy weight="bold" />}{copied ? 'Copied' : 'Copy URL'}</button></div>
+        <button data-testid="copy" onClick={() => navigator.clipboard.writeText(url).then(() => { track('Clock URL Copied', { tz: o.tz, scale: String(o.scale) }); setCopied(true); setTimeout(() => setCopied(false), 1500) })} className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 bg-ink text-white text-xs font-display font-bold">{copied ? <Check weight="bold" /> : <Copy weight="bold" />}{copied ? 'Copied' : 'Copy URL'}</button></div>
       <div className="flex items-center gap-3 flex-wrap">
-        <a data-testid="obs-drag" href={drag} draggable onClick={e => e.preventDefault()} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-cyan text-ink outline-chip text-xs font-display font-bold cursor-grab"><DotsSixVertical weight="bold" />DistrictV Clock</a>
+        <a data-testid="obs-drag" href={drag} draggable onDragStart={() => track('Clock Dragged to OBS', { tz: o.tz, scale: String(o.scale) })} onClick={e => e.preventDefault()} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-cyan text-ink outline-chip text-xs font-display font-bold cursor-grab"><DotsSixVertical weight="bold" />DistrictV Clock</a>
         <span className="text-xs text-ink/70">Drag this into your OBS scene to add it as a browser source.</span></div>
       <ol className="text-xs text-ink/75 list-decimal pl-4 grid gap-1">
         <li>Or in OBS: Sources, then +, then Browser. Paste the URL.</li>
