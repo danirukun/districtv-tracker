@@ -12,7 +12,7 @@ const oldPath = o => { const q = new URLSearchParams(legacy(o)); const s = [...q
 const obsDrop = href => { const u = new URL(href); for (const k of ['layer-width', 'layer-height', 'layer-name', 'layer-css']) u.searchParams.delete(k); return u.toString() }
 const combos = []
 for (const scale of [0.75, 1, 1.5, 2]) for (const theme of ['dark', 'light']) for (const brand of [true, false]) for (const date of [false, true]) for (const day of [true, false]) for (const h12 of [false, true]) combos.push({ tz: 'UTC', scale, theme, brand, date, day, h12 })
-for (const tz of ['America/Los_Angeles', 'America/Chicago', 'Asia/Tokyo', 'Europe/London']) for (const c of [{ scale: 1, theme: 'dark', brand: true, date: false, day: true, h12: false }, { scale: 2, theme: 'light', brand: true, date: true, day: true, h12: true }, { scale: 0.75, theme: 'dark', brand: false, date: true, day: false, h12: false }]) combos.push({ tz, ...c })
+for (const tz of ['America/Los_Angeles', 'America/Vancouver', 'America/Chicago', 'Asia/Tokyo', 'Europe/London']) for (const c of [{ scale: 1, theme: 'dark', brand: true, date: false, day: true, h12: false }, { scale: 2, theme: 'light', brand: true, date: true, day: true, h12: true }, { scale: 0.75, theme: 'dark', brand: false, date: true, day: false, h12: false }]) combos.push({ tz, ...c })
 // garbage values should fall back to defaults (UTC, 1x)
 const garbage = [{ q: 'tz=Mars/Base', exp: { tz: 'UTC', scale: 1 } }, { q: 'scale=99', exp: { tz: 'UTC', scale: 1 } }, { q: 'scale=abc', exp: { tz: 'UTC', scale: 1 } }, { q: 'scale=0.1&tz=', exp: { tz: 'UTC', scale: 1 } }]
 const browser = await chromium.launch()
@@ -44,6 +44,7 @@ async function clock(url, w, h, o, label, shot) {
   if (o.date && !/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/i.test(r.subText)) f(`date missing "${r.subText}"`)
   if (r.brand !== o.brand) f('brand mismatch'); if (r.ampm !== o.h12) f('h12 mismatch')
   if ((o.tz === 'UTC') !== (r.tz === 'UTC')) f(`tz label ${r.tz}`)
+  if (o.tz === 'America/Vancouver') { if (r.tz !== 'UTC-7') f(`BC label ${r.tz}`); const hh = await page.evaluate(() => document.querySelector('[data-testid=clock]').textContent); const want = (new Date().getUTCHours() + 17) % 24, w12 = want % 12 || 12; if (+(hh.replace(/^DV2/, '').match(/(\d{1,2}):\d\d/)?.[1] ?? -1) !== (o.h12 ? w12 : want)) f(`BC hour ${hh} want ${o.h12 ? w12 : want}`) }
   const dark = /21, 23, 43/.test(r.bg); if (dark !== (o.theme !== 'light')) f(`theme bg ${r.bg}`)
   if (!/rgba\(0, 0, 0, 0\)|transparent/.test(r.htmlBg + r.bodyBg) || !/rgba\(0, 0, 0, 0\)/.test(r.bodyBg)) f(`bg not transparent ${r.htmlBg} ${r.bodyBg}`)
   if (shot) await page.screenshot({ path: `shots/live/widget-qa-${shot}.png`, omitBackground: true })

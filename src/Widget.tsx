@@ -26,14 +26,17 @@ function useNow() {
   useEffect(() => { let t = 0; const tick = () => { setNow(Date.now()); t = window.setTimeout(tick, 1000 - (Date.now() % 1000)) }; t = window.setTimeout(tick, 1000 - (Date.now() % 1000)); return () => clearTimeout(t) }, [])
   return now
 }
-const tzLabel = (tz: string, now: number) => tz === 'UTC' ? 'UTC' : (new Intl.DateTimeFormat('en-GB', { timeZone: tz, timeZoneName: 'short' }).formatToParts(now).find(p => p.type === 'timeZoneName')?.value ?? tz)
+// BC moved to permanent UTC-7 in Nov 2026; tzdata in browsers/OBS CEF may still apply PST, so pin it to a fixed UTC-7 zone.
+const ALIAS: Record<string, { zone: string; abbr: string; name: string }> = { 'America/Vancouver': { zone: 'Etc/GMT+7', abbr: 'UTC-7', name: 'Vancouver (BC)' } }
+export const realTz = (tz: string) => ALIAS[tz]?.zone ?? tz
+const tzLabel = (tz: string, now: number) => tz === 'UTC' ? 'UTC' : ALIAS[tz] ? ALIAS[tz].abbr : (new Intl.DateTimeFormat('en-GB', { timeZone: tz, timeZoneName: 'short' }).formatToParts(now).find(p => p.type === 'timeZoneName')?.value ?? tz)
 
 // Fixed-width digit cells keep the clock's width constant every second, so the OBS layer size is exact.
 const D = ({ s }: { s: string }) => <>{[...s].map((c, i) => <span key={i} className="inline-block w-[.6em] text-center">{c}</span>)}</>
 export function ClockFace({ o }: { o: Opts }) {
   const now = useNow()
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: o.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: o.h12 }).formatToParts(now).map(p => [p.type, p.value]))
-  const dateStr = new Intl.DateTimeFormat('en-GB', { timeZone: o.tz, weekday: 'short', day: '2-digit', month: 'short' }).format(now)
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: realTz(o.tz), hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: o.h12 }).formatToParts(now).map(p => [p.type, p.value]))
+  const dateStr = new Intl.DateTimeFormat('en-GB', { timeZone: realTz(o.tz), weekday: 'short', day: '2-digit', month: 'short' }).format(now)
   const day = now >= START && now <= END ? `Day ${Math.floor((now - START) / 864e5) + 1}` : now < START ? 'Pre-event' : null
   const dark = o.theme === 'dark'
   const sub = [o.day && day, o.date && dateStr].filter(Boolean).join('  /  ')
@@ -69,7 +72,7 @@ export function WidgetClock() {
 // CSS zoom (not transform) so the layout box grows with the visual size and nothing gets clipped.
 const Scaled = ({ o }: { o: Opts }) => <div style={{ zoom: o.scale * K, padding: PAD, width: 'max-content' }}><ClockFace o={o} /></div>
 
-const ZONES = ['UTC', 'Europe/London', 'America/Los_Angeles', 'America/Chicago', 'America/New_York', 'Asia/Tokyo', 'Asia/Manila', 'Australia/Sydney', 'Europe/Berlin']
+const ZONES = ['UTC', 'Europe/London', 'America/Los_Angeles', 'America/Vancouver', 'America/Chicago', 'America/New_York', 'Asia/Tokyo', 'Asia/Manila', 'Australia/Sydney', 'Europe/Berlin']
 export function WidgetConfig() {
   const [o, setO] = useState<Opts>(() => ({ ...DEF, ...parse(new URLSearchParams(location.search)) }))
   const [copied, setCopied] = useState(false), [vw, setVw] = useState(() => window.innerWidth)
@@ -91,7 +94,7 @@ export function WidgetConfig() {
     <div className="mt-6 checker outline-card p-6 flex items-center justify-center min-h-[140px]"><div data-testid="preview" style={{ width: w, height: h, zoom: Math.min(1, (Math.min(vw, 768) - 88) / w), overflow: 'hidden' }}><Scaled o={o} /></div></div>
     <div aria-hidden style={{ position: 'absolute', left: -9999, top: 0, visibility: 'hidden' }}><div ref={meas} style={{ width: 'max-content' }}><ClockFace o={o} /></div></div>
     <div className="mt-6 grid gap-3 text-sm">
-      <div className={row}><span className="label text-ink/60">Time zone</span><select value={o.tz} onChange={e => set('tz', e.target.value)} className="bg-white outline-chip px-2 py-1 font-display">{ZONES.map(z => <option key={z}>{z}</option>)}</select></div>
+      <div className={row}><span className="label text-ink/60">Time zone</span><select value={o.tz} onChange={e => set('tz', e.target.value)} className="bg-white outline-chip px-2 py-1 font-display">{ZONES.map(z => <option key={z} value={z}>{ALIAS[z]?.name ?? z}</option>)}</select></div>
       <div className={row}><span className="label text-ink/60">Size</span><div className="flex gap-1.5">{[0.75, 1, 1.5, 2].map(s => <button key={s} className={chip(o.scale === s)} onClick={() => set('scale', s)}>{s}x</button>)}</div></div>
       <div className={row}><span className="label text-ink/60">Theme</span><div className="flex gap-1.5">{(['dark', 'light'] as const).map(t => <button key={t} className={chip(o.theme === t)} onClick={() => set('theme', t)}>{t === 'dark' ? 'Dark' : 'Light'}</button>)}</div></div>
       <div className={row}><span className="label text-ink/60">Format</span><div className="flex gap-1.5"><button className={chip(!o.h12)} onClick={() => set('h12', false)}>24h</button><button className={chip(o.h12)} onClick={() => set('h12', true)}>12h</button></div></div>
