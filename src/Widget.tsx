@@ -67,7 +67,7 @@ export function WidgetClock() {
 // CSS zoom (not transform) so the layout box grows with the visual size and nothing gets clipped.
 const Scaled = ({ o }: { o: Opts }) => <div style={{ zoom: o.scale * K, padding: PAD, width: 'max-content' }}><ClockFace o={o} /></div>
 
-const ZONES = ['UTC', 'Europe/London', 'America/Los_Angeles', 'America/New_York', 'Asia/Tokyo', 'Asia/Manila', 'Australia/Sydney', 'Europe/Berlin']
+const ZONES = ['UTC', 'Europe/London', 'America/Los_Angeles', 'America/Chicago', 'America/New_York', 'Asia/Tokyo', 'Asia/Manila', 'Australia/Sydney', 'Europe/Berlin']
 export function WidgetConfig() {
   const [o, setO] = useState<Opts>(() => ({ ...DEF, ...parse(new URLSearchParams(location.search)) }))
   const [copied, setCopied] = useState(false), [vw, setVw] = useState(() => window.innerWidth)

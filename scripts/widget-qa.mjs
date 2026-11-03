@@ -9,7 +9,7 @@ mkdirSync('shots/live', { recursive: true })
 const legacy = o => { const q = new URLSearchParams(); if (o.tz && o.tz !== 'UTC') q.set('tz', o.tz); if (o.scale !== undefined && o.scale !== 1) q.set('scale', String(o.scale)); if (o.theme === 'light') q.set('theme', 'light'); if (!o.brand) q.set('brand', '0'); if (o.h12) q.set('h12', '1'); if (o.date) q.set('date', '1'); if (!o.day) q.set('day', '0'); return q.toString() }
 const combos = []
 for (const scale of [0.75, 1, 1.5, 2]) for (const theme of ['dark', 'light']) for (const brand of [true, false]) for (const date of [false, true]) for (const day of [true, false]) for (const h12 of [false, true]) combos.push({ tz: 'UTC', scale, theme, brand, date, day, h12 })
-for (const tz of ['America/Los_Angeles', 'Asia/Tokyo', 'Europe/London']) for (const c of [{ scale: 1, theme: 'dark', brand: true, date: false, day: true, h12: false }, { scale: 2, theme: 'light', brand: true, date: true, day: true, h12: true }, { scale: 0.75, theme: 'dark', brand: false, date: true, day: false, h12: false }]) combos.push({ tz, ...c })
+for (const tz of ['America/Los_Angeles', 'America/Chicago', 'Asia/Tokyo', 'Europe/London']) for (const c of [{ scale: 1, theme: 'dark', brand: true, date: false, day: true, h12: false }, { scale: 2, theme: 'light', brand: true, date: true, day: true, h12: true }, { scale: 0.75, theme: 'dark', brand: false, date: true, day: false, h12: false }]) combos.push({ tz, ...c })
 // garbage values should fall back to defaults (UTC, 1x)
 const garbage = [{ q: 'tz=Mars/Base', exp: { tz: 'UTC', scale: 1 } }, { q: 'scale=99', exp: { tz: 'UTC', scale: 1 } }, { q: 'scale=abc', exp: { tz: 'UTC', scale: 1 } }, { q: 'scale=0.1&tz=', exp: { tz: 'UTC', scale: 1 } }]
 const browser = await chromium.launch()
