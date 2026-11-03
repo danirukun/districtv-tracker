@@ -13,7 +13,7 @@ export function query(o: Opts) {
   const q = new URLSearchParams()
   if (o.tz !== 'UTC') q.set('tz', o.tz); if (o.scale !== 1) q.set('scale', String(o.scale)); if (o.theme !== 'dark') q.set('theme', 'light')
   if (!o.brand) q.set('brand', '0'); if (o.h12) q.set('h12', '1'); if (o.date) q.set('date', '1'); if (!o.day) q.set('day', '0')
-  return [...q].map(([k, v]) => `${k}-${encodeURIComponent(v.replace(/\//g, '~'))}`).join(',') ? '/' + [...q].map(([k, v]) => `${k}-${encodeURIComponent(v.replace(/\//g, '~'))}`).join(',') : ''
+  return q
 }
 const K = 2
 const PAD = 4
@@ -53,9 +53,11 @@ export function ClockFace({ o }: { o: Opts }) {
 
 const track = (n: string, props: Record<string, string>) => { try { (window as any).plausible?.(n, { props }) } catch {} }
 
-// Options live in the path (/widget/clock/tz-Europe~London,scale-1.5) because OBS drops the query string on drag-and-drop.
-const fromPath = () => { const q = new URLSearchParams(location.search); const seg = location.pathname.replace(/^\/widget\/clock\/?/, '').replace(/\/$/, '')
+// Settings sources, lowest to highest priority: legacy path (/widget/clock/tz-Europe~London,scale-1.5),
+// fragment (#tz=..., a backup on the OBS drag link), then the query string.
+const fromPath = () => { const q = new URLSearchParams(); const seg = location.pathname.replace(/^\/widget\/clock\/?/, '').replace(/\/$/, '')
   for (const part of seg ? seg.split(',') : []) { const i = part.indexOf('-'); if (i > 0) q.set(part.slice(0, i), decodeURIComponent(part.slice(i + 1)).replace(/~/g, '/')) }
+  for (const src of [location.hash.slice(1), location.search]) for (const [k, v] of new URLSearchParams(src)) if (!k.startsWith('layer-')) q.set(k, v)
   return q }
 
 export function WidgetClock() {
@@ -76,8 +78,10 @@ export function WidgetConfig() {
   const meas = useRef<HTMLDivElement>(null), [face, setFace] = useState<{ w: number; h: number } | null>(null)
   useLayoutEffect(() => { const el = meas.current; if (!el) return; const m = () => { const r = el.getBoundingClientRect(); setFace({ w: r.width, h: r.height }) }; m(); const ro = new ResizeObserver(m); ro.observe(el); document.fonts?.ready.then(m); return () => ro.disconnect() }, [])
   const { w, h } = size(o, face ?? undefined)
-  const url = `${location.origin}/widget/clock${query(o)}`
-  const q = query(o), drag = `${url}?layer-name=DistrictV%20Clock&layer-width=${w}&layer-height=${h}`
+  const qs = query(o).toString(), url = `${location.origin}/widget/clock${qs ? '?' + qs : ''}`
+  // OBS removes only layer-* items from a dropped URL (OBSBasic::AddDropURL); the fragment copy is a fallback if a client drops the query.
+  const lq = new URLSearchParams(query(o)); lq.set('layer-name', 'DistrictV Clock'); lq.set('layer-width', String(w)); lq.set('layer-height', String(h))
+  const drag = `${location.origin}/widget/clock?${String(lq).replace(/\+/g, '%20')}${qs ? '#' + qs : ''}`
   const set = <K extends keyof Opts>(k: K, v: Opts[K]) => setO(p => ({ ...p, [k]: v }))
   const row = 'grid grid-cols-[120px_1fr] items-center gap-3'
   const chip = (on: boolean) => `px-2.5 py-1 text-xs font-display font-medium ${on ? 'bg-cyan text-ink outline-chip' : 'bg-ink/5 hover:bg-ink/10'}`
