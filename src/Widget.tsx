@@ -13,7 +13,7 @@ export function query(o: Opts) {
   const q = new URLSearchParams()
   if (o.tz !== 'UTC') q.set('tz', o.tz); if (o.scale !== 1) q.set('scale', String(o.scale)); if (o.theme !== 'dark') q.set('theme', 'light')
   if (!o.brand) q.set('brand', '0'); if (o.h12) q.set('h12', '1'); if (o.date) q.set('date', '1'); if (!o.day) q.set('day', '0')
-  const s = q.toString(); return s ? '?' + s : ''
+  return [...q].map(([k, v]) => `${k}-${encodeURIComponent(v.replace(/\//g, '~'))}`).join(',') ? '/' + [...q].map(([k, v]) => `${k}-${encodeURIComponent(v.replace(/\//g, '~'))}`).join(',') : ''
 }
 const K = 2
 export const size = (o: Opts) => ({ w: Math.ceil(((o.brand ? 300 : 230) * o.scale + 8) * K), h: Math.ceil(((o.day || o.date ? 70 : 52) * o.scale + 8) * K) })
@@ -48,8 +48,13 @@ export function ClockFace({ o }: { o: Opts }) {
 
 const track = (n: string, props: Record<string, string>) => { try { (window as any).plausible?.(n, { props }) } catch {} }
 
+// Options live in the path (/widget/clock/tz-Europe~London,scale-1.5) because OBS drops the query string on drag-and-drop.
+const fromPath = () => { const q = new URLSearchParams(location.search); const seg = location.pathname.replace(/^\/widget\/clock\/?/, '').replace(/\/$/, '')
+  for (const part of seg ? seg.split(',') : []) { const i = part.indexOf('-'); if (i > 0) q.set(part.slice(0, i), decodeURIComponent(part.slice(i + 1)).replace(/~/g, '/')) }
+  return q }
+
 export function WidgetClock() {
-  const o = useMemo(() => parse(new URLSearchParams(location.search)), [])
+  const o = useMemo(() => parse(fromPath()), [])
   useEffect(() => { document.documentElement.style.background = 'transparent'; document.body.style.background = 'transparent'; document.title = 'DistrictV Clock'; track('Clock Loaded', { obs: (window as any).obsstudio ? 'yes' : 'no', tz: o.tz, scale: String(o.scale) }) }, [])
   return <div style={{ padding: 4 * K }}><ClockFace o={o} /></div>
 }
@@ -61,7 +66,7 @@ export function WidgetConfig() {
   useEffect(() => { document.title = 'Stream clock | DistrictV Season 2 tracker' }, [])
   const { w, h } = size(o)
   const url = `${location.origin}/widget/clock${query(o)}`
-  const q = query(o), drag = `${url}${q ? '&' : '?'}layer-name=DistrictV%20Clock&layer-width=${w}&layer-height=${h}`
+  const q = query(o), drag = `${url}?layer-name=DistrictV%20Clock&layer-width=${w}&layer-height=${h}`
   const set = <K extends keyof Opts>(k: K, v: Opts[K]) => setO(p => ({ ...p, [k]: v }))
   const row = 'grid grid-cols-[120px_1fr] items-center gap-3'
   const chip = (on: boolean) => `px-2.5 py-1 text-xs font-display font-medium ${on ? 'bg-cyan text-ink outline-chip' : 'bg-ink/5 hover:bg-ink/10'}`

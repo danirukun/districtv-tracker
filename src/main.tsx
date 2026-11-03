@@ -5,4 +5,4 @@ function Root() {
   return <App data={data} />
 }
 const path = location.pathname.replace(/\/$/, '')
-createRoot(document.getElementById('root')!).render(path === '/widget/clock' ? <WidgetClock /> : path === '/widget' ? <WidgetConfig /> : <Root />)
+createRoot(document.getElementById('root')!).render(path.startsWith('/widget/clock') ? <WidgetClock /> : path === '/widget' ? <WidgetConfig /> : <Root />)

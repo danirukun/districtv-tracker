@@ -4,6 +4,6 @@
     <script async src="https://plausible.io/js/pa-7PioqzV1EA4o9tmFIiXx4.js"></script>
     <script>
       window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-      plausible.init(location.pathname === '/widget/clock' ? { autoCapturePageviews: false } : undefined)
+      plausible.init(location.pathname.startsWith('/widget/clock') ? { autoCapturePageviews: false } : undefined)
     </script>
   </head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
