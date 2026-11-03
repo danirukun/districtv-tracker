@@ -1,8 +1,8 @@
 {
-  "lastRun": "2026-11-03T17:05:00Z",
+  "lastRun": "2026-11-03T21:10:00Z",
   "window": {
-    "from": "2026-11-03T13:05:00Z",
-    "to": "2026-11-03T17:05:00Z"
+    "from": "2026-11-03T17:05:00Z",
+    "to": "2026-11-03T21:10:00Z"
   },
   "queries": [
     "#DistrictV2 (ID OR passport OR joining OR character)",
@@ -34,7 +34,12 @@
       "2117489990871531890": "PumkittyVT (Pumkitty, passport, character not named)",
       "2117362665735545047": "kizakyun (Kiza, Kizackery Kyun)",
       "2117561540765429866": "InaSuperSpeed (Inazuma SuperSpeed, Flytz)",
-      "2117557404904919381": "boricatvt (BORIcat, Mina Tai)"
+      "2117557404904919381": "boricatvt (BORIcat, Mina Tai)",
+      "2117722331191841198": "Elyza_EVE (Elyza EVE, Hela)",
+      "2117718432607248757": "ToumaTengu (Touma Tengu, Chad Tanning; 2117713242969489753 confirms joined)",
+      "2117677305963384900": "ZaynAratos (Zayn Aratos, John Newsman)",
+      "2117673833973022934": "MukuMamai (Muku Mamai, Hom Laise)",
+      "2117682626639356000": "renniesaurus (rennie, character not named)"
     },
     "corrected": {
       "2117177703233433928": "himuimo character -> Strawberry Kurosaki",
@@ -43,7 +48,10 @@
       "2117245921536987558": "hoshitoshii character -> Masuki Ang Ine",
       "2117326159025192986": "MimaMeidou character -> Brucie Wayne, role Police Detective",
       "2117320619855667635": "ayaseyuuu character Yuu Ayase -> Yuu Ami, role Police (rookie LSPD cadet)",
-      "2117638236810158234": "YumidukaDango character set to Naomi Brooks"
+      "2117638236810158234": "YumidukaDango character set to Naomi Brooks",
+      "2117724749623120275": "TaigaToragami character -> Talia Torres",
+      "2117715887340081636": "ScarlettSaiya character -> Skye Thorne",
+      "2117718206798250369": "LindoAbyss character -> Sir Pick A. Lock"
     },
     "examples": {
       "2117055454945869990": "himuimo example post",
@@ -112,7 +120,49 @@
       "2117585304521732361": "Yupina_Ch schedule - already listed",
       "2117601278306173287": "SanaUchiha1 DistrictV2 song - event info, already listed",
       "2117576859600994697": "NyraNightclaw Lila Nightshot 'reporting for duty' - already listed, keep without Police role",
-      "2117563052795318412": "CfirstFtoTORI #Vantalism art/quote - fan content"
+      "2117563052795318412": "CfirstFtoTORI #Vantalism art/quote - fan content",
+      "2117723976671621216": "stinkyowlcat Hiyu Ni - already listed",
+      "2117723575117304278": "rqmaddiee Berry - already listed",
+      "2117721845604720694": "KarbonVT hype - already listed",
+      "2117721799819509775": "TZombabee waiting room - already listed",
+      "2117717408685457478": "HolmesShiroyami - already listed",
+      "2117717244079690124": "PaxyPop - already listed",
+      "2117713382916898821": "ShaoAnVT - already listed",
+      "2117713171595280584": "himuimo stream - already listed",
+      "2117710112148312435": "Rynako_ - already listed",
+      "2117709315641344453": "AnonMoka - already listed",
+      "2117707490133528881": "Hiktsu_ - already listed",
+      "2117707086096175210": "reisaforte - already listed",
+      "2117704867028602938": "SharKingKong1 - already listed",
+      "2117702424635101241": "JawsVT_ - already listed",
+      "2117702386278117812": "Liffeh - already listed",
+      "2117701159150641326": "Ashkariel_FSP - already listed",
+      "2117700743167922601": "mintmaiVT - already listed",
+      "2117699660026433649": "MarieForager - already listed",
+      "2117697821658980501": "RuridoriKafka - already listed",
+      "2117696651192082438": "BB_MuaMua - already listed",
+      "2117693436291948927": "BanenaBee - already listed",
+      "2117693301146947841": "LambrielVT - already listed",
+      "2117691595080573033": "GachiRuri - already listed",
+      "2117690040834994611": "HyoumaKohaku - already listed",
+      "2117685614334312774": "bahleelah - already listed",
+      "2117685015530111232": "Celys_VT - already listed",
+      "2117684568455012476": "tokiriel - already listed",
+      "2117683453986770998": "ElveiraVT - already listed",
+      "2117678195390509350": "SakinoAiri - already listed",
+      "2117677211641934283": "arikyaVT - already listed",
+      "2117673491076153379": "hoshitoshii - already listed",
+      "2117672402893099148": "SugiAoki - already listed",
+      "2117672291333239225": "panthebread - already listed",
+      "2117671451247685670": "AQUAV3RS - already listed",
+      "2117671040621088844": "OpheliaZitaVT - already listed",
+      "2117668155958993228": "DaiyaDiamandis - already listed",
+      "2117665861117100498": "bebeduckVT - already listed",
+      "2117723790906098089": "luca_deeznews - news account",
+      "2117703091793666056": "daipanchan clock timezone request, not entry correction",
+      "2117707990317015324": "ymmu33y - fan art",
+      "2117681351273123947": "Nkr_VD - fan art",
+      "2117706148304523529": "chirisazu - fan bingo"
     },
     "uncertain": {
       "OpheliaZitaVT": "Name TBA (sheet: Tba)",
@@ -124,7 +174,8 @@
       "celexcity": "2117602920350855281: '[ 27447299 ]' ID-number style post with #DistrictV, no name/character",
       "Sakuya_Taiyo": "2117600813636071797: hype post only; display name hints Kerr Eversea, no explicit joining/ID",
       "WaffoBaffo": "2117571260951806315: 'You'll probably see ol' Jhonny running around' - tentative",
-      "vcenchantress": "2117566439779635424: 'new criminaaal!' quoting 2117541712469827663 - unclear if self"
+      "vcenchantress": "2117566439779635424: 'new criminaaal!' quoting 2117541712469827663 - unclear if self",
+      "2117718551721058468": "ReyaSkyheart 'Hans ze Bouncer and Johnny arrive' - second character Hans? kept Johnny Tallahassee"
     }
   }
 }

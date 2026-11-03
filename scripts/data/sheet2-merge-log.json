@@ -3,10 +3,10 @@
   "character": 70,
   "tags": 213,
   "idTweet": 230,
-  "group": 170,
+  "group": 169,
   "multiPlatform": 45,
   "streamUrl": 10,
-  "x": 10,
+  "x": 9,
   "staff": 7
  },
  "added": [
@@ -19,7 +19,7 @@
   "Jei",
   "Tochi",
   "Velz",
-  "Shu Yamino"
+  "Ryu Hari"
  ],
  "conflicts": [
   "Lan Philia: character \"Juniper Su\" vs \"Kyuru Rin\"",
@@ -64,6 +64,7 @@
   "XANDER: character \"Detective Ho Lee S.\" vs \"Ho Lee S.\"",
   "Nyra Nightclaw: character \"Officer Lila Nightshot\" vs \"Lila Nightshot\"",
   "Yuu Ch. 絢世ユウ: character \"Cadet Yuu Ami\" vs \"Yuu Ami\"",
+  "Sclimbo: group \"SVA\" vs \"SocksAgency\"",
   "LykoLianna: character \"Cadet Evie Dence\" vs \"Evie Dence\"",
   "Leia Memoria: group \"Variance Project\" vs \"VARPRO\"",
   "Xiulan Long: platform YouTube vs Twitch (https://www.twitch.tv/XiulanLong), kept existing"

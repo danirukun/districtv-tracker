@@ -337,5 +337,73 @@
   "stream": "https://www.youtube.com/@Cela_vR",
   "alt": "https://www.twitch.tv/cela_vr",
   "idTweet": "https://x.com/Cela_vR/status/2116805615922319706"
+ },
+ {
+  "vtuber": "Elyza EVE",
+  "character": "Hela",
+  "x": "https://x.com/Elyza_EVE",
+  "group": "Indie",
+  "stream": "https://www.youtube.com/@Elyza_EVE",
+  "idTweet": "https://x.com/Elyza_EVE/status/2117722331191841198"
+ },
+ {
+  "vtuber": "Touma Tengu",
+  "character": "Chad Tanning",
+  "x": "https://x.com/ToumaTengu",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/touma_tengu",
+  "idTweet": "https://x.com/ToumaTengu/status/2117718432607248757"
+ },
+ {
+  "vtuber": "Zayn Aratos",
+  "character": "John Newsman",
+  "x": "https://x.com/ZaynAratos",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/zaynaratos",
+  "idTweet": "https://x.com/ZaynAratos/status/2117677305963384900"
+ },
+ {
+  "vtuber": "Muku Mamai",
+  "character": "Hom Laise",
+  "x": "https://x.com/MukuMamai",
+  "group": "Indie",
+  "stream": "https://www.youtube.com/@MukuMamai",
+  "alt": "https://www.twitch.tv/mukumamai",
+  "idTweet": "https://x.com/MukuMamai/status/2117673833973022934"
+ },
+ {
+  "vtuber": "rennie",
+  "character": null,
+  "x": "https://x.com/renniesaurus",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/renniesaurus",
+  "idTweet": "https://x.com/renniesaurus/status/2117682626639356000"
+ },
+ {
+  "vtuber": "Taiga Toragami",
+  "character": "Talia Torres",
+  "characterOverride": "Talia Torres",
+  "x": "https://x.com/TaigaToragami",
+  "group": "Indie",
+  "stream": null,
+  "idTweet": "https://x.com/TaigaToragami/status/2117724749623120275"
+ },
+ {
+  "vtuber": "Scarlett Saiya",
+  "character": "Skye Thorne",
+  "characterOverride": "Skye Thorne",
+  "x": "https://x.com/ScarlettSaiya",
+  "group": "Indie",
+  "stream": null,
+  "idTweet": "https://x.com/ScarlettSaiya/status/2117715887340081636"
+ },
+ {
+  "vtuber": "Lindo Abyss",
+  "character": "Sir Pick A. Lock",
+  "characterOverride": "Sir Pick A. Lock",
+  "x": "https://x.com/LindoAbyss",
+  "group": "Indie",
+  "stream": null,
+  "idTweet": "https://x.com/LindoAbyss/status/2117718206798250369"
  }
 ]
