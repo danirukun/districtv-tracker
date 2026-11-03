@@ -107,13 +107,15 @@ export default function App({ data }: { data: D | null }) {
 
   return <div className="min-h-screen">
     <header className="paper relative text-ink">
-      <div className="corner tl">Fan tracker</div><div className="corner tr">VTuber GTA RP</div><div className="corner bl">District V Season 2</div><div className="corner br">11.03.26</div>
-      <div className="max-w-7xl mx-auto px-4 pt-10 pb-8 md:py-10 grid md:grid-cols-[1fr_auto] gap-5 items-center">
+      <nav className="border-b-2 border-tower/15"><div className="max-w-7xl mx-auto px-4 h-10 flex items-center justify-between gap-4 label text-ink/70">
+        <a href="/" className="text-tower hover:text-ink truncate">District V Season 2<span className="hidden sm:inline text-ink/50"> / Fan tracker / VTuber GTA RP</span></a>
+        <a href="/widget" className="inline-flex items-center gap-1.5 shrink-0 text-tower hover:text-ink"><Clock weight="bold" size={14} />Stream clock</a>
+      </div></nav>
+      <div className="max-w-7xl mx-auto px-4 py-8 md:py-10 grid md:grid-cols-[1fr_auto] gap-5 items-center">
         <h1><img src="/logo-art.jpg" alt="District V" className="logo-crop w-full max-w-[620px] [mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_75%)]" /><span className="sr-only">District V Season 2</span></h1>
-        <div className="grid gap-2"><dl className="grid grid-cols-3 bg-white outline-card text-xs md:text-sm">
+        <dl className="grid grid-cols-3 bg-white outline-card text-xs md:text-sm">
           {([['Status', <Status />], ['Dates', 'Nov 3 – 15'], ['Cast', data ? `${ps.length}` : '–']] as [string, ReactNode][]).map(([k, v]) => <div key={k} className="px-3 md:px-4 py-2 border-r-2 border-tower last:border-0"><dt className="label text-ink/50">{k}</dt><dd className="font-display font-bold italic text-tower whitespace-nowrap">{v}</dd></div>)}
         </dl>
-        <a href="/widget" className="inline-flex items-center gap-1.5 text-xs font-display font-medium text-ink/70 hover:text-tower"><Clock weight="bold" />Stream clock for OBS</a></div>
       </div>
     </header>
 
