@@ -14,7 +14,7 @@
       "sheet": "https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/export?format=csv",
       "sheet2": "https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/export?format=csv&gid=0"
     },
-    "scrapedAt": "2026-11-03T17:01:13.533Z"
+    "scrapedAt": "2026-11-03T17:17:10.382Z"
   },
   "participants": [
     {
@@ -1242,7 +1242,8 @@
       "reference": null,
       "sources": [
         "sheet",
-        "sheet2"
+        "sheet2",
+        "X"
       ],
       "conflicts": [],
       "avatar": "/avatars/cela-vann-ridian.webp",
@@ -1256,6 +1257,12 @@
         "general": []
       },
       "idTweet": "https://x.com/Cela_vR/status/2116805615922319706",
+      "altStream": {
+        "label": "twitch.tv/cela_vr",
+        "url": "https://www.twitch.tv/cela_vr",
+        "platform": "Twitch",
+        "linkSource": "X bio"
+      },
       "avatarSource": {
         "type": "youtube",
         "url": "https://yt3.googleusercontent.com/OqAmHdTqnh1L2FYDpZLVQujM7iFJURLNQ-TaEDRWb28O-q6VDmTB0bofolHOuVa1_IZWB8TA=s900-c-k-c0x00ffffff-no-rj"

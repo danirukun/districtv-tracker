@@ -1,332 +1,341 @@
 [
-  {
-    "vtuber": "hyuni",
-    "character": "Hiyu Ni",
-    "x": "https://x.com/hyunicat",
-    "group": "melo*chu",
-    "stream": null,
-    "idTweet": "https://x.com/hyunicat/status/2116981724215488844"
-  },
-  {
-    "vtuber": "Zombabee",
-    "character": "Alita Bitmore",
-    "x": "https://x.com/TZombabee",
-    "group": "Indie",
-    "stream": "https://www.twitch.tv/thezombabee",
-    "alt": "https://www.youtube.com/@Thezombabee",
-    "idTweet": "https://x.com/TZombabee/status/2116955646998290802"
-  },
-  {
-    "vtuber": "RubenSargasm",
-    "character": "Robin Banks",
-    "x": "https://x.com/RubenSargasm",
-    "group": "Indie",
-    "stream": "https://www.twitch.tv/rubensargasm",
-    "idTweet": "https://x.com/RubenSargasm/status/2116967251052265758"
-  },
-  {
-    "vtuber": "BVG",
-    "character": "Eden Clair",
-    "x": "https://x.com/honeybvg",
-    "group": "Indie",
-    "stream": null,
-    "platforms": [
-      "Twitch",
-      "YouTube"
-    ],
-    "idTweet": "https://x.com/honeybvg/status/2116985891717869634"
-  },
-  {
-    "vtuber": "Keyzmi",
-    "character": null,
-    "x": "https://x.com/keyzmi",
-    "group": "Indie",
-    "stream": "https://www.twitch.tv/keyzmi",
-    "alt": "https://www.youtube.com/@keyzmi",
-    "idTweet": "https://x.com/keyzmi/status/2116900760046981459"
-  },
-  {
-    "vtuber": "Sakuraha Rua",
-    "character": "Ru Chen",
-    "x": "https://x.com/sakuraha_rua",
-    "group": "ASTRALINE",
-    "stream": "https://www.twitch.tv/sakuraharua",
-    "alt": "https://www.youtube.com/@sakuraharua",
-    "idTweet": "https://x.com/sakuraha_rua/status/2116895862144242084"
-  },
-  {
-    "vtuber": "Daiya Diamandis",
-    "character": "Mr. Yeast",
-    "x": "https://x.com/DaiyaDiamandis",
-    "group": "Indie",
-    "stream": "https://www.twitch.tv/daiyadiamandis",
-    "idTweet": "https://x.com/DaiyaDiamandis/status/2116893020037537826"
-  },
-  {
-    "vtuber": "Derpy",
-    "character": "Phil O'Knees",
-    "x": "https://x.com/OnlyDerps",
-    "group": "Indie",
-    "stream": "https://www.twitch.tv/OnlyDerps",
-    "role": "Police",
-    "idTweet": null,
-    "roleEvidence": "https://x.com/OnlyDerps/status/2117004604088984040"
-  },
-  {
-    "vtuber": "RiRi",
-    "character": "Lana Westwood",
-    "x": "https://x.com/RIHSURI",
-    "group": "Indie",
-    "stream": "https://www.twitch.tv/rihsuri",
-    "alt": "https://www.youtube.com/channel/UCWZZOQzC6dL8vFI3nWTDkJg",
-    "idTweet": "https://x.com/RIHSURI/status/2117180485915103635"
-  },
-  {
-    "vtuber": "Sabi",
-    "character": "Cash Monet",
-    "x": "https://x.com/Sabiniani_",
-    "group": "Indie",
-    "stream": "https://www.twitch.tv/Sabiniani",
-    "idTweet": "https://x.com/Sabiniani_/status/2117171643265294498"
-  },
-  {
-    "vtuber": "Uki Violeta",
-    "character": null,
-    "x": "https://x.com/uki_violeta",
-    "group": "NIJISANJI",
-    "stream": "https://www.youtube.com/@ukivioleta",
-    "idTweet": "https://x.com/uki_violeta/status/2117168310643220868"
-  },
-  {
-    "vtuber": "Amikoto Ash",
-    "character": "Anthony Ashford",
-    "x": "https://x.com/AmikotoAsh",
-    "group": "ASTRALINE",
-    "role": "Lawyer",
-    "stream": "https://www.twitch.tv/amikotoash",
-    "idTweet": "https://x.com/AmikotoAsh/status/2117159452160004464"
-  },
-  {
-    "vtuber": "HIMUIMO",
-    "character": null,
-    "x": "https://x.com/himuimo",
-    "group": "Indie",
-    "stream": null,
-    "idTweet": null,
-    "characterOverride": "Strawberry Kurosaki",
-    "characterEvidence": "https://x.com/himuimo/status/2117177703233433928"
-  },
-  {
-    "vtuber": "zachibee",
-    "character": null,
-    "x": "https://x.com/zachibee",
-    "group": "STARBYTE",
-    "stream": "https://www.twitch.tv/zachibee",
-    "idTweet": "https://x.com/zachibee/status/2117238705400197520"
-  },
-  {
-    "vtuber": "Kumaira",
-    "character": "Ira Volcara",
-    "x": "https://x.com/Kumaira01",
-    "group": "Indie",
-    "stream": "https://www.twitch.tv/kumairavt",
-    "alt": "https://www.youtube.com/@Kumaira_vt",
-    "idTweet": "https://x.com/Kumaira01/status/2117216567805251609"
-  },
-  {
-    "vtuber": "Vezalius Bandage",
-    "character": "Jepard Zalibi",
-    "x": "https://x.com/VezaliusBandage",
-    "group": "NIJISANJI",
-    "stream": "https://www.youtube.com/@VezaliusBandage",
-    "idTweet": "https://x.com/VezaliusBandage/status/2117231693291749621"
-  },
-  {
-    "vtuber": "Marika Kurenai",
-    "character": null,
-    "x": "https://x.com/marika_krn",
-    "group": "Indie",
-    "stream": null,
-    "idTweet": null,
-    "characterOverride": "Rika Satou",
-    "characterEvidence": "https://x.com/marika_krn/status/2117187962584859032"
-  },
-  {
-    "vtuber": "PaxyPop",
-    "character": "Arthur Ritus",
-    "x": "https://x.com/PaxyPop",
-    "group": "Indie",
-    "stream": "https://www.youtube.com/@PaxyPop",
-    "idTweet": "https://x.com/PaxyPop/status/2117300717559951748"
-  },
-  {
-    "vtuber": "Hitori",
-    "character": "Hiro Hardinal",
-    "x": "https://x.com/HitoriAchylz",
-    "group": "Indie",
-    "stream": null,
-    "idTweet": "https://x.com/HitoriAchylz/status/2117296286554886368"
-  },
-  {
-    "vtuber": "Fuwatoki Hamuko",
-    "character": "Toki Chi",
-    "x": "https://x.com/Fuwatoki_H",
-    "group": "Indie",
-    "stream": "https://www.youtube.com/@fuwatokihamuko",
-    "idTweet": "https://x.com/Fuwatoki_H/status/2117296267277877717"
-  },
-  {
-    "vtuber": "Min (DreaminSpirit)",
-    "character": null,
-    "x": "https://x.com/DreaminSpiritVT",
-    "group": "Indie",
-    "stream": null,
-    "idTweet": "https://x.com/DreaminSpiritVT/status/2117283676413411523"
-  },
-  {
-    "vtuber": "Rina Astera",
-    "character": "Scamela",
-    "x": "https://x.com/RinaAstera",
-    "group": "Indie",
-    "stream": "https://www.youtube.com/@RinaAstera",
-    "idTweet": "https://x.com/RinaAstera/status/2117277056614445059"
-  },
-  {
-    "vtuber": "Leia Memoria",
-    "character": "Cammy Raman",
-    "x": "https://x.com/LeiaMemoria",
-    "group": "VARPRO",
-    "stream": "https://www.youtube.com/@leiamemoria",
-    "idTweet": "https://x.com/LeiaMemoria/status/2117271299043041726"
-  },
-  {
-    "vtuber": "Jaws",
-    "character": "Manny Roles",
-    "x": "https://x.com/JawsVT_",
-    "group": "Indie",
-    "stream": null,
-    "idTweet": "https://x.com/JawsVT_/status/2117270106631798885"
-  },
-  {
-    "vtuber": "Otoharu Riyo",
-    "character": "Stitch Needlepoint",
-    "x": "https://x.com/OtoharuRiyo",
-    "group": "Indie",
-    "stream": "https://www.youtube.com/@otoharuriyo",
-    "idTweet": "https://x.com/OtoharuRiyo/status/2117255412089270284"
-  },
-  {
-    "vtuber": "Hoshiumi Toshi",
-    "character": null,
-    "x": "https://x.com/hoshitoshii",
-    "group": "Indie",
-    "stream": null,
-    "idTweet": null,
-    "characterOverride": "Masuki Ang Ine",
-    "characterEvidence": "https://x.com/hoshitoshii/status/2117245921536987558"
-  },
-  {
-    "vtuber": "Sinister Doodle",
-    "character": null,
-    "x": "https://x.com/sinister_doodle",
-    "group": "Indie",
-    "stream": "https://www.twitch.tv/sinisterdoodle",
-    "alt": "https://www.youtube.com/@sinisterdoodle",
-    "idTweet": "https://x.com/sinister_doodle/status/2117343089941430547"
-  },
-  {
-    "vtuber": "Xiulan Long",
-    "character": "Xilia Long-Sterling",
-    "x": "https://x.com/XiulanLong",
-    "group": "Indie",
-    "stream": "https://www.twitch.tv/xiulanlong",
-    "alt": "https://www.youtube.com/@XiulanLong",
-    "idTweet": "https://x.com/XiulanLong/status/2117308110855610539"
-  },
-  {
-    "vtuber": "Laphi",
-    "character": "Laphipi",
-    "x": "https://x.com/Laphipii",
-    "group": "Indie",
-    "stream": "https://www.twitch.tv/Laphipi",
-    "idTweet": "https://x.com/Laphipii/status/2117307381579395269"
-  },
-  {
-    "vtuber": "saki mojika",
-    "character": "Peri Leegall",
-    "x": "https://x.com/sakimojika",
-    "group": "Indie",
-    "stream": "https://www.youtube.com/@sakimojika",
-    "role": "Lawyer",
-    "idTweet": "https://x.com/sakimojika/status/2117300794567643586"
-  },
-  {
-    "vtuber": "Mima Meidou",
-    "character": null,
-    "x": "https://x.com/MimaMeidou",
-    "group": "Indie",
-    "stream": "https://www.youtube.com/@mimameidou",
-    "role": "Police Detective",
-    "idTweet": null,
-    "characterOverride": "Brucie Wayne",
-    "characterEvidence": "https://x.com/MimaMeidou/status/2117326159025192986",
-    "roleEvidence": "https://x.com/MimaMeidou/status/2117326159025192986"
-  },
-  {
-    "vtuber": "Yuu Ch. 絢世ユウ",
-    "character": null,
-    "x": "https://x.com/ayaseyuuu",
-    "group": "Phase Connect",
-    "stream": null,
-    "role": "Police",
-    "idTweet": null,
-    "characterOverride": "Yuu Ami",
-    "characterEvidence": "https://x.com/ayaseyuuu/status/2117320619855667635",
-    "roleEvidence": "https://x.com/ayaseyuuu/status/2117320619855667635"
-  },
-  {
-    "vtuber": "Pumkitty",
-    "character": null,
-    "x": "https://x.com/PumkittyVT",
-    "group": "Indie",
-    "stream": null,
-    "role": null,
-    "idTweet": "https://x.com/PumkittyVT/status/2117489990871531890"
-  },
-  {
-    "vtuber": "Kiza",
-    "character": "Kizackery Kyun",
-    "x": "https://x.com/kizakyun",
-    "group": "V-Scape",
-    "stream": null,
-    "role": null,
-    "idTweet": "https://x.com/kizakyun/status/2117362665735545047"
-  },
-  {
-    "vtuber": "Inazuma SuperSpeed",
-    "character": "Flytz",
-    "x": "https://x.com/InaSuperSpeed",
-    "group": "Indie",
-    "stream": "https://www.twitch.tv/inazumasuperspeed",
-    "role": null,
-    "idTweet": "https://x.com/InaSuperSpeed/status/2117561540765429866"
-  },
-  {
-    "vtuber": "BORIcat",
-    "character": "Mina Tai",
-    "x": "https://x.com/boricatvt",
-    "group": "Indie",
-    "stream": "https://www.twitch.tv/boricatvt",
-    "role": null,
-    "idTweet": "https://x.com/boricatvt/status/2117557404904919381"
-  },
-  {
-    "vtuber": "Yumiduka Dango (弓塚だんご)",
-    "character": "Naomi Brooks",
-    "characterOverride": "Naomi Brooks",
-    "x": "https://x.com/YumidukaDango",
-    "group": "Indie",
-    "stream": null,
-    "idTweet": "https://x.com/YumidukaDango/status/2117638236810158234"
-  }
+ {
+  "vtuber": "hyuni",
+  "character": "Hiyu Ni",
+  "x": "https://x.com/hyunicat",
+  "group": "melo*chu",
+  "stream": null,
+  "idTweet": "https://x.com/hyunicat/status/2116981724215488844"
+ },
+ {
+  "vtuber": "Zombabee",
+  "character": "Alita Bitmore",
+  "x": "https://x.com/TZombabee",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/thezombabee",
+  "alt": "https://www.youtube.com/@Thezombabee",
+  "idTweet": "https://x.com/TZombabee/status/2116955646998290802"
+ },
+ {
+  "vtuber": "RubenSargasm",
+  "character": "Robin Banks",
+  "x": "https://x.com/RubenSargasm",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/rubensargasm",
+  "idTweet": "https://x.com/RubenSargasm/status/2116967251052265758"
+ },
+ {
+  "vtuber": "BVG",
+  "character": "Eden Clair",
+  "x": "https://x.com/honeybvg",
+  "group": "Indie",
+  "stream": null,
+  "platforms": [
+   "Twitch",
+   "YouTube"
+  ],
+  "idTweet": "https://x.com/honeybvg/status/2116985891717869634"
+ },
+ {
+  "vtuber": "Keyzmi",
+  "character": null,
+  "x": "https://x.com/keyzmi",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/keyzmi",
+  "alt": "https://www.youtube.com/@keyzmi",
+  "idTweet": "https://x.com/keyzmi/status/2116900760046981459"
+ },
+ {
+  "vtuber": "Sakuraha Rua",
+  "character": "Ru Chen",
+  "x": "https://x.com/sakuraha_rua",
+  "group": "ASTRALINE",
+  "stream": "https://www.twitch.tv/sakuraharua",
+  "alt": "https://www.youtube.com/@sakuraharua",
+  "idTweet": "https://x.com/sakuraha_rua/status/2116895862144242084"
+ },
+ {
+  "vtuber": "Daiya Diamandis",
+  "character": "Mr. Yeast",
+  "x": "https://x.com/DaiyaDiamandis",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/daiyadiamandis",
+  "idTweet": "https://x.com/DaiyaDiamandis/status/2116893020037537826"
+ },
+ {
+  "vtuber": "Derpy",
+  "character": "Phil O'Knees",
+  "x": "https://x.com/OnlyDerps",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/OnlyDerps",
+  "role": "Police",
+  "idTweet": null,
+  "roleEvidence": "https://x.com/OnlyDerps/status/2117004604088984040"
+ },
+ {
+  "vtuber": "RiRi",
+  "character": "Lana Westwood",
+  "x": "https://x.com/RIHSURI",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/rihsuri",
+  "alt": "https://www.youtube.com/channel/UCWZZOQzC6dL8vFI3nWTDkJg",
+  "idTweet": "https://x.com/RIHSURI/status/2117180485915103635"
+ },
+ {
+  "vtuber": "Sabi",
+  "character": "Cash Monet",
+  "x": "https://x.com/Sabiniani_",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/Sabiniani",
+  "idTweet": "https://x.com/Sabiniani_/status/2117171643265294498"
+ },
+ {
+  "vtuber": "Uki Violeta",
+  "character": null,
+  "x": "https://x.com/uki_violeta",
+  "group": "NIJISANJI",
+  "stream": "https://www.youtube.com/@ukivioleta",
+  "idTweet": "https://x.com/uki_violeta/status/2117168310643220868"
+ },
+ {
+  "vtuber": "Amikoto Ash",
+  "character": "Anthony Ashford",
+  "x": "https://x.com/AmikotoAsh",
+  "group": "ASTRALINE",
+  "role": "Lawyer",
+  "stream": "https://www.twitch.tv/amikotoash",
+  "idTweet": "https://x.com/AmikotoAsh/status/2117159452160004464"
+ },
+ {
+  "vtuber": "HIMUIMO",
+  "character": null,
+  "x": "https://x.com/himuimo",
+  "group": "Indie",
+  "stream": null,
+  "idTweet": null,
+  "characterOverride": "Strawberry Kurosaki",
+  "characterEvidence": "https://x.com/himuimo/status/2117177703233433928"
+ },
+ {
+  "vtuber": "zachibee",
+  "character": null,
+  "x": "https://x.com/zachibee",
+  "group": "STARBYTE",
+  "stream": "https://www.twitch.tv/zachibee",
+  "idTweet": "https://x.com/zachibee/status/2117238705400197520"
+ },
+ {
+  "vtuber": "Kumaira",
+  "character": "Ira Volcara",
+  "x": "https://x.com/Kumaira01",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/kumairavt",
+  "alt": "https://www.youtube.com/@Kumaira_vt",
+  "idTweet": "https://x.com/Kumaira01/status/2117216567805251609"
+ },
+ {
+  "vtuber": "Vezalius Bandage",
+  "character": "Jepard Zalibi",
+  "x": "https://x.com/VezaliusBandage",
+  "group": "NIJISANJI",
+  "stream": "https://www.youtube.com/@VezaliusBandage",
+  "idTweet": "https://x.com/VezaliusBandage/status/2117231693291749621"
+ },
+ {
+  "vtuber": "Marika Kurenai",
+  "character": null,
+  "x": "https://x.com/marika_krn",
+  "group": "Indie",
+  "stream": null,
+  "idTweet": null,
+  "characterOverride": "Rika Satou",
+  "characterEvidence": "https://x.com/marika_krn/status/2117187962584859032"
+ },
+ {
+  "vtuber": "PaxyPop",
+  "character": "Arthur Ritus",
+  "x": "https://x.com/PaxyPop",
+  "group": "Indie",
+  "stream": "https://www.youtube.com/@PaxyPop",
+  "idTweet": "https://x.com/PaxyPop/status/2117300717559951748"
+ },
+ {
+  "vtuber": "Hitori",
+  "character": "Hiro Hardinal",
+  "x": "https://x.com/HitoriAchylz",
+  "group": "Indie",
+  "stream": null,
+  "idTweet": "https://x.com/HitoriAchylz/status/2117296286554886368"
+ },
+ {
+  "vtuber": "Fuwatoki Hamuko",
+  "character": "Toki Chi",
+  "x": "https://x.com/Fuwatoki_H",
+  "group": "Indie",
+  "stream": "https://www.youtube.com/@fuwatokihamuko",
+  "idTweet": "https://x.com/Fuwatoki_H/status/2117296267277877717"
+ },
+ {
+  "vtuber": "Min (DreaminSpirit)",
+  "character": null,
+  "x": "https://x.com/DreaminSpiritVT",
+  "group": "Indie",
+  "stream": null,
+  "idTweet": "https://x.com/DreaminSpiritVT/status/2117283676413411523"
+ },
+ {
+  "vtuber": "Rina Astera",
+  "character": "Scamela",
+  "x": "https://x.com/RinaAstera",
+  "group": "Indie",
+  "stream": "https://www.youtube.com/@RinaAstera",
+  "idTweet": "https://x.com/RinaAstera/status/2117277056614445059"
+ },
+ {
+  "vtuber": "Leia Memoria",
+  "character": "Cammy Raman",
+  "x": "https://x.com/LeiaMemoria",
+  "group": "VARPRO",
+  "stream": "https://www.youtube.com/@leiamemoria",
+  "idTweet": "https://x.com/LeiaMemoria/status/2117271299043041726"
+ },
+ {
+  "vtuber": "Jaws",
+  "character": "Manny Roles",
+  "x": "https://x.com/JawsVT_",
+  "group": "Indie",
+  "stream": null,
+  "idTweet": "https://x.com/JawsVT_/status/2117270106631798885"
+ },
+ {
+  "vtuber": "Otoharu Riyo",
+  "character": "Stitch Needlepoint",
+  "x": "https://x.com/OtoharuRiyo",
+  "group": "Indie",
+  "stream": "https://www.youtube.com/@otoharuriyo",
+  "idTweet": "https://x.com/OtoharuRiyo/status/2117255412089270284"
+ },
+ {
+  "vtuber": "Hoshiumi Toshi",
+  "character": null,
+  "x": "https://x.com/hoshitoshii",
+  "group": "Indie",
+  "stream": null,
+  "idTweet": null,
+  "characterOverride": "Masuki Ang Ine",
+  "characterEvidence": "https://x.com/hoshitoshii/status/2117245921536987558"
+ },
+ {
+  "vtuber": "Sinister Doodle",
+  "character": null,
+  "x": "https://x.com/sinister_doodle",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/sinisterdoodle",
+  "alt": "https://www.youtube.com/@sinisterdoodle",
+  "idTweet": "https://x.com/sinister_doodle/status/2117343089941430547"
+ },
+ {
+  "vtuber": "Xiulan Long",
+  "character": "Xilia Long-Sterling",
+  "x": "https://x.com/XiulanLong",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/xiulanlong",
+  "alt": "https://www.youtube.com/@XiulanLong",
+  "idTweet": "https://x.com/XiulanLong/status/2117308110855610539"
+ },
+ {
+  "vtuber": "Laphi",
+  "character": "Laphipi",
+  "x": "https://x.com/Laphipii",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/Laphipi",
+  "idTweet": "https://x.com/Laphipii/status/2117307381579395269"
+ },
+ {
+  "vtuber": "saki mojika",
+  "character": "Peri Leegall",
+  "x": "https://x.com/sakimojika",
+  "group": "Indie",
+  "stream": "https://www.youtube.com/@sakimojika",
+  "role": "Lawyer",
+  "idTweet": "https://x.com/sakimojika/status/2117300794567643586"
+ },
+ {
+  "vtuber": "Mima Meidou",
+  "character": null,
+  "x": "https://x.com/MimaMeidou",
+  "group": "Indie",
+  "stream": "https://www.youtube.com/@mimameidou",
+  "role": "Police Detective",
+  "idTweet": null,
+  "characterOverride": "Brucie Wayne",
+  "characterEvidence": "https://x.com/MimaMeidou/status/2117326159025192986",
+  "roleEvidence": "https://x.com/MimaMeidou/status/2117326159025192986"
+ },
+ {
+  "vtuber": "Yuu Ch. 絢世ユウ",
+  "character": null,
+  "x": "https://x.com/ayaseyuuu",
+  "group": "Phase Connect",
+  "stream": null,
+  "role": "Police",
+  "idTweet": null,
+  "characterOverride": "Yuu Ami",
+  "characterEvidence": "https://x.com/ayaseyuuu/status/2117320619855667635",
+  "roleEvidence": "https://x.com/ayaseyuuu/status/2117320619855667635"
+ },
+ {
+  "vtuber": "Pumkitty",
+  "character": null,
+  "x": "https://x.com/PumkittyVT",
+  "group": "Indie",
+  "stream": null,
+  "role": null,
+  "idTweet": "https://x.com/PumkittyVT/status/2117489990871531890"
+ },
+ {
+  "vtuber": "Kiza",
+  "character": "Kizackery Kyun",
+  "x": "https://x.com/kizakyun",
+  "group": "V-Scape",
+  "stream": null,
+  "role": null,
+  "idTweet": "https://x.com/kizakyun/status/2117362665735545047"
+ },
+ {
+  "vtuber": "Inazuma SuperSpeed",
+  "character": "Flytz",
+  "x": "https://x.com/InaSuperSpeed",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/inazumasuperspeed",
+  "role": null,
+  "idTweet": "https://x.com/InaSuperSpeed/status/2117561540765429866"
+ },
+ {
+  "vtuber": "BORIcat",
+  "character": "Mina Tai",
+  "x": "https://x.com/boricatvt",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/boricatvt",
+  "role": null,
+  "idTweet": "https://x.com/boricatvt/status/2117557404904919381"
+ },
+ {
+  "vtuber": "Yumiduka Dango (弓塚だんご)",
+  "character": "Naomi Brooks",
+  "characterOverride": "Naomi Brooks",
+  "x": "https://x.com/YumidukaDango",
+  "group": "Indie",
+  "stream": null,
+  "idTweet": "https://x.com/YumidukaDango/status/2117638236810158234"
+ },
+ {
+  "vtuber": "Cela vann Ridian",
+  "character": "Cecilia 'Cece' Galloway",
+  "x": "https://x.com/Cela_vR",
+  "group": "Releum",
+  "stream": "https://www.youtube.com/@Cela_vR",
+  "alt": "https://www.twitch.tv/cela_vr",
+  "idTweet": "https://x.com/Cela_vR/status/2116805615922319706"
+ }
 ]
