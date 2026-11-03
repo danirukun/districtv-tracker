@@ -1446,7 +1446,7 @@
         "sheet2"
       ],
       "conflicts": [],
-      "avatar": null,
+      "avatar": "/avatars/claude-clawmark.webp",
       "tags": {
         "art": [
           "#PICLAWSSO"
@@ -1461,7 +1461,10 @@
           "#ClaudeClawmark"
         ]
       },
-      "avatarSource": null
+      "avatarSource": {
+        "type": "x",
+        "url": "https://pbs.twimg.com/profile_images/1907294622738722816/X6WxBm4l_400x400.jpg"
+      }
     },
     {
       "vtuber": "Crimzon Ruze",
