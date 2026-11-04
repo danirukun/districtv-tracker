@@ -96,5 +96,16 @@ for (const w of [1440, 390]) {
     })
   }
 }
+// Polling must not reuse a browser-cached snapshot: a later poll with nobody live clears the badges.
+{
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }), page = await ctx.newPage(); let n = 0
+  await page.clock.install()
+  await page.route('**/api/live', r => { n++; r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(n === 1 ? L : { ...L, people: {} }) }) })
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' }); await page.locator('[data-testid="list"] article').first().waitFor({ timeout: 15000 }).catch(() => {})
+  const before = await badges(page); await page.clock.runFor(61_000); await page.waitForTimeout(500)
+  ok('poll: refetches each minute and clears ended streams', before > 0 && n >= 2 && await badges(page) === 0, `before=${before} polls=${n} after=${await badges(page)}`)
+  await ctx.close()
+}
+if (!BASE.includes('localhost')) { const r = await fetch(BASE + '/api/live?qa=' + Date.now()); ok('live API: browsers told not to cache', /no-store/.test(r.headers.get('cache-control') ?? ''), r.headers.get('cache-control') ?? '') }
 await b.close()
 console.log(rows.join('\n')); console.log(`\n${rows.length - fail}/${rows.length} passed`); process.exit(fail ? 1 : 0)

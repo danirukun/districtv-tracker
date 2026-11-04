@@ -36,12 +36,15 @@ async function pollLive(env) {
 }
 async function liveApi(r, env, ctx) {
   const c = caches.default, k = new Request(new URL('/api/live', r.url).href)
-  let h = await c.match(k); if (h) return h
+  let h = await c.match(k); if (h) return new Response(h.body, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
   let s = null; try { s = await env.AV.get(LIVE_KEY, 'json') } catch { }
   const fresh = s && Date.now() - Date.parse(s.updatedAt) < STALE_MS
   // Backstop for the cron: if the snapshot is older than 6 min, refresh it in the background (one at a time via a KV lock).
   if ((!s || Date.now() - Date.parse(s.checkedAt ?? s.updatedAt) > 6 * 60 * 1000) && !(await env.AV.get('live:lock'))) ctx.waitUntil(env.AV.put('live:lock', '1', { expirationTtl: 60 }).then(() => pollLive(env)).catch(x => env.AV.put('live:err', JSON.stringify({ at: new Date().toISOString(), error: String(x?.stack ?? x) }))))
   const body = { updatedAt: s?.updatedAt ?? null, stale: !fresh, attribution: 'Live data from Holodex (https://holodex.net)', people: fresh ? s.people : {} }
-  h = new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300, s-maxage=300' } })
-  ctx.waitUntil(c.put(k, h.clone())); return h
+  // Edge copy lives 60s in caches.default; browsers must never cache it (the zone's Browser Cache TTL
+  // rewrote max-age=300 to 86400, so clients kept showing day-old live status).
+  const json = JSON.stringify(body)
+  ctx.waitUntil(c.put(k, new Response(json, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, s-maxage=60' } })))
+  return new Response(json, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
 }
