@@ -136,4 +136,19 @@ await run('300 lanes', { viewport: { width: 1440, height: 900 } }, async page =>
   await page.getByTestId('scroller').evaluate(el => { el.scrollTop = 40 * 250 }); await page.waitForTimeout(150)
   ok('300 lanes: scrolled rows render', await page.locator('[data-lane="p260"]').count() === 1)
 }, big)
+// Twitch bars: Twitch logo on the bar, tooltip links VOD (ended) or channel (live), purple Twitch button.
+const twFx = { ...FX, streams: [...FX.streams,
+  { id: 'tw:1', pid: 'twa', vtuber: 'Twitch Ended', character: 'Rook', group: 'Indie', avatar: null, platform: 'Twitch', title: 'DV2 night', url: 'https://www.twitch.tv/videos/111', start: '2026-11-04T02:00:00Z', end: '2026-11-04T06:00:00Z', duration: 14400, peak: 50, status: 'ended', is_districtv: true, matched_by: 'tags' },
+  { id: 'tw:2', pid: 'twb', vtuber: 'Twitch Live', character: 'Bishop', group: 'Indie', avatar: null, platform: 'Twitch', title: 'DistrictV2 live', url: 'https://www.twitch.tv/twlive', start: '2026-11-04T10:00:00Z', end: null, duration: null, peak: 12, status: 'live', is_districtv: true, matched_by: 'title' }] }
+for (const [w, dev] of [[1440, { viewport: { width: 1440, height: 900 } }], [390, { ...devices['iPhone 13'], viewport: { width: 390, height: 844 } }]]) await run(`twitch ${w}`, dev, async page => {
+  await page.load('?day=1&q=Twitch'); const bar = page.locator('[data-bar="tw:1"]'), lv = page.locator('[data-bar="tw:2"]')
+  ok(`twitch ${w}: bars render`, await bar.count() === 1 && await lv.count() === 1)
+  ok(`twitch ${w}: ended bar links VOD`, await bar.getAttribute('href') === 'https://www.twitch.tv/videos/111')
+  ok(`twitch ${w}: live bar links channel`, await lv.getAttribute('href') === 'https://www.twitch.tv/twlive' && await lv.getAttribute('data-status') === 'live')
+  await bar.scrollIntoViewIfNeeded(); if (w === 1440) await bar.hover(); else await bar.tap(); await page.waitForTimeout(150)
+  const tl = page.getByTestId('tip-link')
+  ok(`twitch ${w}: tooltip says Open VOD with VOD link`, (await tl.innerText()).includes('Open VOD') && await tl.getAttribute('href') === 'https://www.twitch.tv/videos/111', await tl.innerText().catch(() => ''))
+  ok(`twitch ${w}: no overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+  await shot(page, `timeline-twitch-${w}`)
+}, twFx)
 await b.close(); console.log(rows.join('\n')); console.log(fail ? `\n${fail} failed` : '\nall passed'); process.exit(fail ? 1 : 0)

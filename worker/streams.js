@@ -20,7 +20,8 @@ const isDistrictV = dvText
 // needed to decide is not in hand yet (e.g. description not fetched). Twitch: plug in stream tags/category here.
 const MATCHERS = {
   YouTube: m => dvText(m.title) ? 'title' : m.description == null ? null : dvText(m.description) ? 'description' : 'none',
-  // Twitch: m => dvText(m.title) ? 'title' : m.tags == null ? null : m.tags.some(dvText) ? 'tags' : 'none',
+  // Twitch: Helix stream tags (e.g. DistrictV, DistrictV2) arrive with every /streams poll, so it always decides.
+  Twitch: m => dvText(m.title) ? 'title' : (m.tags ?? []).some(dvText) ? 'tags' : 'none',
 }
 const matchDV = (platform, m) => (MATCHERS[platform] ?? (x => dvText(x.title) ? 'title' : 'none'))(m)
 const dvFlag = by => by == null ? null : by === 'none' ? 0 : 1
@@ -31,13 +32,15 @@ async function recordStreams(env, seen, providerOk) {
     VALUES (?1,?2,?3,?4,?5,?6,NULL,NULL,?7,'live','poll',?8,?9,?10)
     ON CONFLICT(video_id) DO UPDATE SET title=excluded.title,start_at=COALESCE(streams.start_at,excluded.start_at),end_at=NULL,duration_s=NULL,
       peak_viewers=MAX(COALESCE(streams.peak_viewers,0),COALESCE(excluded.peak_viewers,0)),status='live',updated_at=excluded.updated_at,
-      dv_matched_by=CASE WHEN excluded.dv_matched_by='title' THEN 'title' WHEN streams.dv_matched_by='title' THEN NULL ELSE streams.dv_matched_by END,
-      is_districtv=CASE WHEN excluded.dv_matched_by='title' THEN 1 WHEN streams.dv_matched_by='title' THEN NULL ELSE streams.is_districtv END`)
+      dv_matched_by=CASE WHEN excluded.platform='Twitch' THEN (CASE WHEN streams.dv_matched_by IN ('title','tags') AND excluded.dv_matched_by='none' THEN streams.dv_matched_by ELSE excluded.dv_matched_by END) WHEN excluded.dv_matched_by='title' THEN 'title' WHEN streams.dv_matched_by='title' THEN NULL ELSE streams.dv_matched_by END,
+      is_districtv=CASE WHEN excluded.platform='Twitch' THEN (CASE WHEN streams.dv_matched_by IN ('title','tags') THEN 1 ELSE excluded.is_districtv END) WHEN excluded.dv_matched_by='title' THEN 1 WHEN streams.dv_matched_by='title' THEN NULL ELSE streams.is_districtv END`)
     .bind(v.id, v.pid, v.platform, v.title ?? null, v.url, v.start ?? now, v.viewers ?? null, now, dvFlag(by), by)) }
-  if (providerOk) {
-    const ids = seen.filter(v => v.platform === 'YouTube').map(v => v.id)
+  // End streams that dropped off a provider's live list, only for providers that answered this poll.
+  const okMap = typeof providerOk === 'object' && providerOk ? providerOk : { YouTube: !!providerOk }
+  for (const pf of ['YouTube', 'Twitch']) if (okMap[pf]) {
+    const ids = seen.filter(v => v.platform === pf).map(v => v.id)
     st.push(env.DB.prepare(`UPDATE streams SET status='ended',end_at=?1,duration_s=CAST((julianday(?1)-julianday(start_at))*86400 AS INTEGER),updated_at=?1
-      WHERE status='live' AND platform='YouTube' AND video_id NOT IN (SELECT value FROM json_each(?2))`).bind(now, JSON.stringify(ids)))
+      WHERE status='live' AND platform=?3 AND video_id NOT IN (SELECT value FROM json_each(?2))`).bind(now, JSON.stringify(ids), pf))
   }
   if (st.length) await env.DB.batch(st)
   // Description check for streams the title didn't settle (YouTube via Holodex /videos/{id}).
@@ -47,6 +50,20 @@ async function recordStreams(env, seen, providerOk) {
     try { const x = await fetch('https://holodex.net/api/v2/videos/' + r.video_id, { headers: HDX(env) }); if (!x.ok) continue
       const v = await x.json(), by = matchDV('YouTube', { title: v.title ?? r.title, description: v.description ?? '' })
       up.push(env.DB.prepare('UPDATE streams SET dv_matched_by=?2, is_districtv=?3 WHERE video_id=?1').bind(r.video_id, by, dvFlag(by))) } catch { }
+  }
+  if (up.length) await env.DB.batch(up)
+  if (okMap.Twitch) try { await twitchVods(env) } catch { }
+}
+// Ended Twitch streams: swap the channel link for the VOD (Helix /videos type=archive carries stream_id). Up to 5 per poll,
+// only streams that ended in the last 6 hours (VODs appear right after; older ones without a VOD keep the channel link).
+async function twitchVods(env) {
+  const { results } = await env.DB.prepare(`SELECT s.video_id, s.participant_id, c.channel_id login FROM streams s JOIN channels c ON c.participant_id=s.participant_id AND c.platform='Twitch'
+    WHERE s.platform='Twitch' AND s.status='ended' AND s.url NOT LIKE '%/videos/%' AND s.end_at > ?1 ORDER BY s.end_at DESC LIMIT 5`).bind(new Date(Date.now() - 6 * 3600e3).toISOString()).all()
+  const up = []
+  for (const r of results) {
+    const u = (await helix(env, 'https://api.twitch.tv/helix/users?login=' + encodeURIComponent(r.login))).data?.[0]; if (!u) continue
+    const v = ((await helix(env, `https://api.twitch.tv/helix/videos?user_id=${u.id}&type=archive&first=5`)).data ?? []).find(x => 'tw:' + x.stream_id === r.video_id)
+    if (v) up.push(env.DB.prepare('UPDATE streams SET url=?2 WHERE video_id=?1').bind(r.video_id, v.url))
   }
   if (up.length) await env.DB.batch(up)
 }

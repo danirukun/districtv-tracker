@@ -6,7 +6,7 @@ const W = 'bold' as const
 const PlatIcon = ({ p, size = 14 }: { p: string; size?: number }) => p === 'Twitch' ? <TwitchLogo size={size} weight="fill" /> : p === 'YouTube' ? <YoutubeLogo size={size} weight="fill" /> : <Broadcast size={size} weight={W} />
 export type D = typeof Data
 type P = D['participants'][number]
-export type LiveInfo = { platform: string; status: 'live' | 'upcoming'; title?: string; url: string; viewers?: number | null; start?: string | null }
+export type LiveInfo = { platform: string; status: 'live' | 'upcoming'; title?: string; url: string; viewers?: number | null; start?: string | null; also?: { platform: string; url: string; viewers?: number | null }[] }
 export type Live = Record<string, LiveInfo>
 const readLive = () => new URLSearchParams(location.search).get('live') === '1'
 const fmtViewers = (n: number) => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n)
@@ -54,7 +54,8 @@ function Card({ p, i, live }: { p: P; i: number; live?: LiveInfo }) {
       </dl>
     </div>
     <div className="flex flex-wrap gap-1.5 px-3 pt-2.5 text-xs whitespace-nowrap">
-      {live && <a href={live.url} target="_blank" rel="noreferrer" data-testid="live-badge" title={live.title} className="live-badge px-2 py-1 font-semibold inline-flex items-center gap-1 bg-[#FF0033] text-white"><Broadcast size={12} weight="fill" />Live{live.viewers ? <span className="tabular-nums opacity-80">{fmtViewers(live.viewers)}</span> : null}<ArrowSquareOut size={12} weight={W} /></a>}
+      {live && <a href={live.url} target="_blank" rel="noreferrer" data-testid="live-badge" title={live.title} className="live-badge px-2 py-1 font-semibold inline-flex items-center gap-1 bg-[#FF0033] text-white">{live.platform === 'Twitch' ? <TwitchLogo size={12} weight="fill" /> : <Broadcast size={12} weight="fill" />}Live{live.platform === 'Twitch' ? <span className="sr-only"> on Twitch</span> : null}{live.viewers ? <span className="tabular-nums opacity-80">{fmtViewers(live.viewers)}</span> : null}<ArrowSquareOut size={12} weight={W} /></a>}
+      {live?.also?.filter(x => /^https:\/\//.test(x.url)).map(x => <a key={x.url} href={x.url} target="_blank" rel="noreferrer" data-testid="live-also" aria-label={`Also live on ${x.platform}`} className="px-2 py-1 inline-flex items-center bg-[#FF0033] text-white"><PlatIcon p={x.platform} size={12} /></a>)}
       {w ? <a href={w} target="_blank" rel="noreferrer" className={`${plat[p.stream.platform]} px-2 py-1 font-semibold inline-flex items-center gap-1`} title={p.stream.linkSource}><PlatIcon p={p.stream.platform} /> Watch on {p.stream.platform} <ArrowSquareOut size={12} weight={W} /></a>
         : null}
       {p.altStream && <a href={p.altStream.url} target="_blank" rel="noreferrer" className={`${plat[p.altStream.platform]} px-2 py-1 font-semibold inline-flex items-center gap-1`} aria-label={`Also on ${p.altStream.platform}`}><PlatIcon p={p.altStream.platform} /></a>}

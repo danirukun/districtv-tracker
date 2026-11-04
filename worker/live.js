@@ -2,7 +2,9 @@
 // { [vtuber]: { platform, status: 'live'|'upcoming', title, url, viewers, start } }.
 // YouTube via Holodex (https://holodex.net). Holodex API terms require attribution ("Live data from Holodex"
 // with a link to holodex.net) wherever this data is shown; the site footer carries it. Do not remove.
-// Twitch: add a `Twitch` provider (Helix /streams?user_login=...) and channel rows with platform 'Twitch'.
+// Twitch via Helix /streams?user_login=... (100 per call), app access token from client credentials cached in KV until
+// shortly before expiry. Without TWITCH_CLIENT_ID / TWITCH_CLIENT_SECRET the provider is skipped (no error, nothing ended).
+// A person live on both platforms keeps one entry (the one with more viewers); the other is listed under `also`.
 const LIVE_KEY = 'live:v1', STALE_MS = 15 * 60 * 1000
 const PROVIDERS = {
   async YouTube(rows, env, seen = []) {
@@ -22,19 +24,55 @@ const PROVIDERS = {
     }
     return out
   },
+  async Twitch(rows, env, seen = []) {
+    if (!env.TWITCH_CLIENT_ID || !env.TWITCH_CLIENT_SECRET) return SKIP
+    const by = Object.fromEntries(rows.map(r => [r.channel_id.toLowerCase(), r])), logins = Object.keys(by), out = {}
+    for (let i = 0; i < logins.length; i += 100) {
+      const q = 'https://api.twitch.tv/helix/streams?first=100&' + logins.slice(i, i + 100).map(l => 'user_login=' + encodeURIComponent(l)).join('&')
+      for (const v of (await helix(env, q)).data ?? []) {
+        const row = by[String(v.user_login).toLowerCase()]; if (!row || v.type !== 'live') continue
+        const url = 'https://www.twitch.tv/' + v.user_login
+        seen.push({ id: 'tw:' + v.id, pid: row.participant_id, platform: 'Twitch', title: v.title, url, start: v.started_at ?? null, viewers: v.viewer_count ?? null, tags: v.tags ?? [], userId: v.user_id })
+        out[row.vtuber] = { platform: 'Twitch', status: 'live', title: v.title, url, viewers: v.viewer_count ?? null, start: v.started_at ?? null }
+      }
+    }
+    return out
+  },
 }
+const SKIP = Symbol('skip')
+async function twitchToken(env, fresh) {
+  if (!fresh) { const c = await env.AV.get('twitch:token', 'json'); if (c?.t && c.exp > Date.now() + 60_000) return c.t }
+  const r = await fetch(`https://id.twitch.tv/oauth2/token?client_id=${encodeURIComponent(env.TWITCH_CLIENT_ID)}&client_secret=${encodeURIComponent(env.TWITCH_CLIENT_SECRET)}&grant_type=client_credentials`, { method: 'POST' })
+  if (!r.ok) throw new Error('twitch token ' + r.status)
+  const j = await r.json(), exp = Date.now() + (j.expires_in ?? 3600) * 1000
+  await env.AV.put('twitch:token', JSON.stringify({ t: j.access_token, exp }), { expirationTtl: Math.max(60, (j.expires_in ?? 3600) - 300) })
+  return j.access_token
+}
+async function helix(env, url) {
+  for (let n = 0; n < 2; n++) {
+    const r = await fetch(url, { headers: { 'Client-Id': env.TWITCH_CLIENT_ID, authorization: 'Bearer ' + await twitchToken(env, n > 0) } })
+    if (r.status === 401 && n === 0) continue
+    if (!r.ok) throw new Error('helix ' + r.status + ' ' + (await r.text()).slice(0, 160).replace(/\s+/g, ' '))
+    return r.json()
+  }
+}
+const merge = (people, add) => { for (const [who, e] of Object.entries(add)) { const cur = people[who]
+  if (!cur) { people[who] = e; continue }
+  const curWins = (cur.status === 'live') !== (e.status === 'live') ? cur.status === 'live' : (cur.viewers ?? 0) >= (e.viewers ?? 0)
+  const [win, lose] = curWins ? [cur, e] : [e, cur]; const { also = [], ...l } = lose
+  people[who] = { ...win, also: [...(win.also ?? []), ...(l.status === 'live' ? [{ platform: l.platform, url: l.url, viewers: l.viewers ?? null }] : []), ...also] } } }
 async function pollLive(env) {
   const { results } = await env.DB.prepare('SELECT c.platform, c.channel_id, c.participant_id, p.vtuber FROM channels c JOIN participants p ON p.id = c.participant_id').all()
-  const people = {}, errors = {}, seen = []
+  const people = {}, errors = {}, seen = [], ok = {}, skipped = []
   for (const [platform, fn] of Object.entries(PROVIDERS)) {
-    try { Object.assign(people, await fn(results.filter(r => r.platform === platform), env, seen)) } catch (e) { errors[platform] = String(e.message ?? e) }
+    try { const r = await fn(results.filter(r => r.platform === platform), env, seen); if (r === SKIP) skipped.push(platform); else { merge(people, r); ok[platform] = true } } catch (e) { errors[platform] = String(e.message ?? e) }
   }
   // Stream history: never let it break the live snapshot.
-  try { await recordStreams(env, seen, !errors.YouTube) } catch (e) { await env.AV.put('streams:err', JSON.stringify({ at: new Date().toISOString(), error: String(e?.stack ?? e) })) }
+  try { await recordStreams(env, seen, ok) } catch (e) { await env.AV.put('streams:err', JSON.stringify({ at: new Date().toISOString(), error: String(e?.stack ?? e) })) }
   const prev = await env.AV.get(LIVE_KEY, 'json')
   // Keep the last good snapshot if every provider failed; /api/live drops it once it goes stale.
-  if (Object.keys(errors).length === Object.keys(PROVIDERS).length && prev) { prev.errors = errors; prev.checkedAt = new Date().toISOString(); await env.AV.put(LIVE_KEY, JSON.stringify(prev)); return prev }
-  const snap = { updatedAt: new Date().toISOString(), checkedAt: new Date().toISOString(), source: 'holodex', tracked: results.length, people, errors }
+  if (!Object.keys(ok).length && Object.keys(errors).length && prev) { prev.errors = errors; prev.checkedAt = new Date().toISOString(); await env.AV.put(LIVE_KEY, JSON.stringify(prev)); return prev }
+  const snap = { updatedAt: new Date().toISOString(), checkedAt: new Date().toISOString(), source: Object.keys(ok).join('+') || 'none', tracked: results.length, people, errors, skipped }
   await env.AV.put(LIVE_KEY, JSON.stringify(snap)); return snap
 }
 async function liveApi(r, env, ctx) {

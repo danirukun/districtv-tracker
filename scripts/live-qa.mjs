@@ -106,6 +106,22 @@ for (const w of [1440, 390]) {
   ok('poll: refetches each minute and clears ended streams', before > 0 && n >= 2 && await badges(page) === 0, `before=${before} polls=${n} after=${await badges(page)}`)
   await ctx.close()
 }
+// Twitch: badge links twitch.tv/login with the Twitch logo; a person live on both shows one badge plus an "also" link.
+{
+  const tw = ps.slice(0, 3), T = { updatedAt: now, stale: false, people: {
+    [tw[0].vtuber]: { platform: 'Twitch', status: 'live', title: 'DistrictV2 day 2', url: 'https://www.twitch.tv/mocklogin', viewers: 321, start: now },
+    [tw[1].vtuber]: { platform: 'YouTube', status: 'live', title: 'DV', url: 'https://www.youtube.com/watch?v=both', viewers: 900, start: now, also: [{ platform: 'Twitch', url: 'https://www.twitch.tv/both', viewers: 10 }] } } }
+  for (const w of [1440, 390]) await run(w, T, async page => {
+    await page.load(); const art = n => page.locator(`[data-testid="list"] article[data-vtuber="${tw[n].vtuber.replace(/"/g, '\\"')}"]`)
+    const a = art(0).locator('[data-testid="live-badge"]')
+    ok(`w${w}: twitch badge links twitch.tv/login`, await a.getAttribute('href') === 'https://www.twitch.tv/mocklogin', await a.getAttribute('href'))
+    ok(`w${w}: twitch badge has icon + viewers, no emoji`, await a.locator('svg').count() >= 1 && /Live/.test(await a.innerText()) && !/\p{Extended_Pictographic}/u.test(await a.innerText()))
+    ok(`w${w}: live on both: one badge + also link`, await art(1).locator('[data-testid="live-badge"]').count() === 1 && await art(1).locator('[data-testid="live-also"]').getAttribute('href') === 'https://www.twitch.tv/both')
+    ok(`w${w}: live chip counts twitch people`, await chipN(page) === 2, String(await chipN(page)))
+    ok(`w${w}: twitch case no overflow`, !(await overflow(page)))
+    if (SHOTS) await art(0).screenshot({ path: `${SHOTS}/twitch-badge-${w}.png` })
+  })
+}
 if (!BASE.includes('localhost')) { const r = await fetch(BASE + '/api/live?qa=' + Date.now()); ok('live API: browsers told not to cache', /no-store/.test(r.headers.get('cache-control') ?? ''), r.headers.get('cache-control') ?? '') }
 await b.close()
 console.log(rows.join('\n')); console.log(`\n${rows.length - fail}/${rows.length} passed`); process.exit(fail ? 1 : 0)

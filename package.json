@@ -20,6 +20,7 @@
   "test:pagination": "node scripts/pagination-qa.mjs",
   "test:live": "node scripts/live-qa.mjs",
   "channels": "node scripts/resolve-youtube.mjs",
+  "twitch": "node scripts/resolve-twitch.mjs",
   "test:streams": "node scripts/streams-test.mjs",
   "streams:backfill": "node scripts/streams-backfill.mjs",
   "test:timeline": "node scripts/streams-test.mjs && node scripts/timeline-qa.mjs"

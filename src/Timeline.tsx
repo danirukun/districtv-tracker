@@ -1,7 +1,7 @@
 // /timeline: swimlane Gantt of stream history (/api/streams). One lane per streamer, bars link to the VOD.
 // URL state: view=all (default: day), day=1..12, z=zoom multiple of "fit to width", dv=0 (default: DistrictV only), q, g.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Broadcast, Play, ArrowSquareOut, Clock, Users, MagnifyingGlassPlus, MagnifyingGlassMinus, ArrowsCounterClockwise, CheckSquare, Square, CalendarBlank, GlobeHemisphereWest, CircleNotch } from '@phosphor-icons/react'
+import { Broadcast, Play, ArrowSquareOut, Clock, Users, MagnifyingGlassPlus, MagnifyingGlassMinus, ArrowsCounterClockwise, CheckSquare, Square, CalendarBlank, GlobeHemisphereWest, CircleNotch, TwitchLogo } from '@phosphor-icons/react'
 import { ChipScroller, SearchBox, SiteNav, chip } from './App'
 
 type S = { id: string; pid: string; vtuber: string | null; character: string | null; group: string | null; avatar: string | null; platform: string; title: string | null; url: string; start: string; end: string | null; duration: number | null; peak: number | null; status: 'live' | 'ended'; is_districtv: boolean; matched_by: string | null }
@@ -52,7 +52,7 @@ function Tip({ s, x, y, close }: { s: Bar; x: number; y: number; close: () => vo
     <div className="flex items-center gap-1.5 tabular-nums"><Clock size={13} weight="bold" /><span data-testid="tip-time">{md(s.a)} {hm(s.a)} – {live ? 'now' : hm(s.b)} {tzLabel}</span></div>
     <div className="flex items-center gap-1.5 tabular-nums mt-0.5"><Broadcast size={13} weight="bold" /><b data-testid="tip-dur">{fmtDur(Math.round((s.b - s.a) / 1000))}</b>{live && <span className="text-[#FF6B85]">and counting</span>}</div>
     {s.peak ? <div className="flex items-center gap-1.5 tabular-nums mt-0.5"><Users size={13} weight="bold" /><span data-testid="tip-peak">Peak {s.peak.toLocaleString()} viewers</span></div> : null}
-    <a href={s.url} target="_blank" rel="noreferrer" data-testid="tip-link" className="mt-2 inline-flex items-center gap-1 bg-[#FF0033] px-2 py-1 font-semibold">{live ? <Broadcast size={12} weight="fill" /> : <Play size={12} weight="fill" />}{live ? 'Watch live' : 'Open VOD'}<ArrowSquareOut size={12} weight="bold" /></a>
+    <a href={s.url} target="_blank" rel="noreferrer" data-testid="tip-link" className={`mt-2 inline-flex items-center gap-1 ${s.platform === 'Twitch' ? 'bg-[#9146FF]' : 'bg-[#FF0033]'} px-2 py-1 font-semibold`}>{s.platform === 'Twitch' ? <TwitchLogo size={12} weight="fill" /> : live ? <Broadcast size={12} weight="fill" /> : <Play size={12} weight="fill" />}{live ? (s.platform === 'Twitch' ? 'Watch live on Twitch' : 'Watch live') : s.platform === 'Twitch' && !/\/videos\//.test(s.url) ? 'Open Twitch channel' : 'Open VOD'}<ArrowSquareOut size={12} weight="bold" /></a>
   </div>
 }
 
@@ -180,7 +180,7 @@ export default function Timeline() {
                     onMouseEnter={e => hover && showTip(s, e, e.currentTarget)} onFocus={e => { const r = e.currentTarget.getBoundingClientRect(); setTip({ s, x: r.left + r.width / 2, y: r.bottom }) }}
                     onClick={e => { if (!hover && tip?.s.id !== s.id) { e.preventDefault(); showTip(s, e, e.currentTarget) } }}
                     className={`absolute top-[7px] h-[26px] flex items-center gap-1 px-1.5 overflow-hidden whitespace-nowrap font-display font-bold text-[11px] tabular-nums shadow-[inset_0_0_0_1.5px_var(--color-ink)] ${live ? 'bg-[#FF0033] text-white' : 'bg-cyan text-ink hover:bg-ice'}`} style={{ left: x, width: w, paddingLeft: 6 + pad }}>
-                    {w > 22 && live && <Broadcast size={12} weight="fill" className="shrink-0" />}{w - pad > 74 && <span>{hm(s.a)} · {fmtDur(Math.round((s.b - s.a) / 1000))}</span>}{w - pad > 260 && s.title && <span className="font-body font-semibold opacity-70 truncate">{s.title}</span>}
+                    {w > 22 && (s.platform === 'Twitch' ? <TwitchLogo size={12} weight="fill" className="shrink-0" data-testid="bar-twitch" /> : live && <Broadcast size={12} weight="fill" className="shrink-0" />)}{w - pad > 74 && <span>{hm(s.a)} · {fmtDur(Math.round((s.b - s.a) / 1000))}</span>}{w - pad > 260 && s.title && <span className="font-body font-semibold opacity-70 truncate">{s.title}</span>}
                   </a> })}
               </div>
             </div> })}

@@ -77,4 +77,40 @@ VIDEOS = { UClan: [{ id: 'r1', status: 'past', title: 'Chill stream', descriptio
 ok('desc: reconcile matches description from Holodex list', row('r1').dv_matched_by === 'description' && row('r2').dv_matched_by === 'none', [row('r1').dv_matched_by, row('r2').dv_matched_by])
 const r6 = await (await streamsApi(new Request('https://x.test/api/streams?from=2026-11-04T11:30:00Z&to=2026-11-04T14:00:00Z&dv=1'), env, ctx)).json()
 ok('desc: api dv=1 includes description matches with matched_by', r6.streams.some(s => s.id === 'r1' && s.matched_by === 'description') && !r6.streams.some(s => s.id === 'r2'), r6.streams.map(s => [s.id, s.matched_by]))
+// ---- Twitch (Helix) ----
+db.exec("INSERT INTO participants VALUES ('tw','Twitchy','Rook','Indie',NULL); INSERT INTO channels VALUES ('tw','Twitch','TwitchyVT',''),('lan','Twitch','lanphilia','')")
+let TW = [], TOK = 0, ARCH = []; const ytFetch = globalThis.fetch
+const twFetch = async (u, o) => { u = String(u)
+  if (u.includes('id.twitch.tv/oauth2/token')) { TOK++; return new Response(JSON.stringify({ access_token: 'tok' + TOK, expires_in: 5000000 })) }
+  if (u.includes('api.twitch.tv/helix/streams')) { const want = [...new URL(u).searchParams.getAll('user_login')]; return new Response(JSON.stringify({ data: TW.filter(x => want.includes(x.user_login.toLowerCase())) })) }
+  if (u.includes('helix/users')) return new Response(JSON.stringify({ data: [{ id: 'U1', login: 'twitchyvt' }] }))
+  if (u.includes('helix/videos')) return new Response(JSON.stringify({ data: ARCH }))
+  return ytFetch(u, o) }
+const tws = (id, login, viewers, title = 'Just chatting', tags = []) => ({ id, user_id: 'U1', user_login: login, type: 'live', title, viewer_count: viewers, started_at: '2026-11-04T15:00:00Z', tags })
+globalThis.fetch = twFetch; LIVE = []; TW = [tws('901', 'TwitchyVT', 40)]
+const noKeys = { ...env }; await pollLive(noKeys)
+ok('twitch: no secrets -> provider skipped, no error', !row('tw:901') && JSON.parse(kv.get('live:v1')).skipped.includes('Twitch') && !JSON.parse(kv.get('live:v1')).errors.Twitch, JSON.parse(kv.get('live:v1')))
+const tenv = { ...env, TWITCH_CLIENT_ID: 'cid', TWITCH_CLIENT_SECRET: 'sec' }
+await pollLive(tenv); const snap = JSON.parse(kv.get('live:v1'))
+ok('twitch: live entry in snapshot links twitch.tv/login', snap.people.Twitchy?.platform === 'Twitch' && snap.people.Twitchy.url === 'https://www.twitch.tv/TwitchyVT' && snap.people.Twitchy.viewers === 40, snap.people.Twitchy)
+ok('twitch: stream recorded with started_at', row('tw:901')?.platform === 'Twitch' && row('tw:901').start_at === '2026-11-04T15:00:00Z' && row('tw:901').status === 'live', row('tw:901'))
+ok('twitch: no DV in title or tags -> none', row('tw:901').dv_matched_by === 'none' && row('tw:901').is_districtv === 0)
+await pollLive(tenv); ok('twitch: token cached in KV (one token request)', TOK === 1 && !!kv.get('twitch:token'), TOK)
+TW = [tws('901', 'TwitchyVT', 90, 'Just chatting', ['English', 'districtv2'])]; await pollLive(tenv)
+ok('twitch: tag match (case-insensitive) -> tags', row('tw:901').dv_matched_by === 'tags' && row('tw:901').is_districtv === 1, row('tw:901'))
+ok('twitch: peak viewers max', row('tw:901').peak_viewers === 90)
+TW = [tws('902', 'TwitchyVT', 5, '【#DistrictV2】day 2')]; await pollLive(tenv)
+ok('twitch: title match -> title', row('tw:902').dv_matched_by === 'title')
+ok('twitch: dropped stream ended', row('tw:901').status === 'ended' && !!row('tw:901').end_at)
+LIVE = [lv('both', 'UClan', 500)]; TW = [tws('903', 'lanphilia', 20), tws('902', 'TwitchyVT', 5, '【#DistrictV2】day 2')]; await pollLive(tenv); const s2 = JSON.parse(kv.get('live:v1')).people['Lan Philia']
+ok('twitch: live on both -> one entry (more viewers), other under also', s2.platform === 'YouTube' && s2.also?.[0]?.platform === 'Twitch' && s2.also[0].url === 'https://www.twitch.tv/lanphilia', s2)
+LIVE = [lv('both', 'UClan', 5)]; TW = [tws('903', 'lanphilia', 20), tws('902', 'TwitchyVT', 5, '【#DistrictV2】day 2')]; await pollLive(tenv); const s3 = JSON.parse(kv.get('live:v1')).people['Lan Philia']
+ok('twitch: dedupe picks Twitch when it has more viewers', s3.platform === 'Twitch' && s3.also?.[0]?.platform === 'YouTube', s3)
+const before2 = row('tw:902'); globalThis.fetch = async u => String(u).includes('twitch') ? new Response('down', { status: 503 }) : twFetch(u)
+LIVE = []; TW = []; await pollLive(tenv)
+ok('twitch: helix failure does not end Twitch streams', row('tw:902').status === 'live' && JSON.parse(kv.get('live:v1')).errors.Twitch, JSON.parse(kv.get('live:v1')).errors)
+globalThis.fetch = twFetch; ARCH = [{ id: 'V777', stream_id: '902', url: 'https://www.twitch.tv/videos/V777' }]; await pollLive(tenv)
+ok('twitch: ended stream gets VOD url', row('tw:902').status === 'ended' && row('tw:902').url === 'https://www.twitch.tv/videos/V777', row('tw:902'))
+const r7 = await (await streamsApi(new Request('https://x.test/api/streams?from=2026-11-04T14:00:00Z&to=2026-11-04T23:00:00Z&dv=1&t=tw'), env, ctx)).json()
+ok('twitch: api dv=1 includes tag + title matches', ['tw:901', 'tw:902'].every(i => r7.streams.some(s => s.id === i && s.platform === 'Twitch')), r7.streams.map(s => [s.id, s.matched_by]))
 console.log(fail ? `\n${fail} failed` : '\nall passed'); process.exit(fail ? 1 : 0)
