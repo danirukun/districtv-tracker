@@ -1,8 +1,8 @@
 {
-  "lastRun": "2026-11-04T17:05:00Z",
+  "lastRun": "2026-11-04T21:10:00Z",
   "window": {
-    "from": "2026-11-04T13:15:00Z",
-    "to": "2026-11-04T17:05:00Z"
+    "from": "2026-11-04T17:05:00Z",
+    "to": "2026-11-04T21:10:00Z"
   },
   "queries": [
     "#DistrictV2 (ID OR passport OR joining OR character)",
