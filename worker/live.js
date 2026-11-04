@@ -35,8 +35,9 @@ async function pollLive(env) {
   await env.AV.put(LIVE_KEY, JSON.stringify(snap)); return snap
 }
 async function liveApi(r, env, ctx) {
-  const c = caches.default, k = new Request(new URL('/api/live', r.url).href)
-  let h = await c.match(k); if (h) return new Response(h.body, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
+  const c = caches.default, k = new Request(new URL('/api/live?v=2', r.url).href)
+  let h = await c.match(k); if (h && Date.now() - Number(h.headers.get('x-cached-at')) > 60_000) h = null // zone cache rules ignore s-maxage, so age-check ourselves
+  if (h) return new Response(h.body, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
   let s = null; try { s = await env.AV.get(LIVE_KEY, 'json') } catch { }
   const fresh = s && Date.now() - Date.parse(s.updatedAt) < STALE_MS
   // Backstop for the cron: if the snapshot is older than 6 min, refresh it in the background (one at a time via a KV lock).
@@ -45,6 +46,6 @@ async function liveApi(r, env, ctx) {
   // Edge copy lives 60s in caches.default; browsers must never cache it (the zone's Browser Cache TTL
   // rewrote max-age=300 to 86400, so clients kept showing day-old live status).
   const json = JSON.stringify(body)
-  ctx.waitUntil(c.put(k, new Response(json, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, s-maxage=60' } })))
+  ctx.waitUntil(c.put(k, new Response(json, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, s-maxage=60', 'x-cached-at': String(Date.now()) } })))
   return new Response(json, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
 }
