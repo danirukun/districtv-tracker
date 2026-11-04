@@ -1,8 +1,8 @@
 {
-  "lastRun": "2026-11-04T13:15:00Z",
+  "lastRun": "2026-11-04T17:05:00Z",
   "window": {
-    "from": "2026-11-04T09:05:00Z",
-    "to": "2026-11-04T13:15:00Z"
+    "from": "2026-11-04T13:15:00Z",
+    "to": "2026-11-04T17:05:00Z"
   },
   "queries": [
     "#DistrictV2 (ID OR passport OR joining OR character)",
@@ -39,7 +39,8 @@
       "2117718432607248757": "ToumaTengu (Touma Tengu, Chad Tanning; 2117713242969489753 confirms joined)",
       "2117677305963384900": "ZaynAratos (Zayn Aratos, John Newsman)",
       "2117673833973022934": "MukuMamai (Muku Mamai, Hom Laise)",
-      "2117682626639356000": "renniesaurus (rennie, character not named)"
+      "2117682626639356000": "renniesaurus (rennie, character not named)",
+      "2117990442386293233": "Evalia_ARP (Evalia, Anita Fortune; passport, quotes official post)"
     },
     "corrected": {
       "2117177703233433928": "himuimo character -> Strawberry Kurosaki",

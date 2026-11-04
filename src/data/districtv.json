@@ -14,7 +14,7 @@
       "sheet": "https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/export?format=csv",
       "sheet2": "https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/export?format=csv&gid=0"
     },
-    "scrapedAt": "2026-11-04T11:45:33.439Z"
+    "scrapedAt": "2026-11-04T17:05:53.049Z"
   },
   "participants": [
     {
@@ -2656,6 +2656,43 @@
       "idTweet": "https://x.com/esperload/status/2116606634780688583",
       "avatarSource": {
         "type": "cached"
+      }
+    },
+    {
+      "vtuber": "Evalia",
+      "character": "Anita Fortune",
+      "stream": {
+        "label": "youtube.com/channel/UCPtSgQ5-yCPl9wbo5w7tmWQ",
+        "url": "https://www.youtube.com/channel/UCPtSgQ5-yCPl9wbo5w7tmWQ",
+        "platform": "YouTube",
+        "linkSource": "X bio"
+      },
+      "x": "https://x.com/evalia_arp",
+      "group": "Algorhythm Project",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet2",
+        "X"
+      ],
+      "conflicts": [],
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#EvaLust"
+        ],
+        "clip": [],
+        "live": [],
+        "general": [
+          "#EVALostSoul"
+        ]
+      },
+      "idTweet": "https://x.com/Evalia_ARP/status/2117990442386293233",
+      "avatar": "/avatars/evalia.webp",
+      "avatarSource": {
+        "type": "youtube",
+        "url": "https://yt3.googleusercontent.com/nrrV6sfCwwmfAQjy1Db0LfFaMc4mGUcg_8hFQGgWdaM2HfWgUOqtnsEQCJNo9oLL865EfZDi=s900-c-k-c0x00ffffff-no-rj"
       }
     },
     {
