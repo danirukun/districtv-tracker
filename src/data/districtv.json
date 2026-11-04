@@ -14,7 +14,7 @@
       "sheet": "https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/export?format=csv",
       "sheet2": "https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/export?format=csv&gid=0"
     },
-    "scrapedAt": "2026-11-04T10:29:31.341Z"
+    "scrapedAt": "2026-11-04T11:45:33.439Z"
   },
   "participants": [
     {
@@ -287,7 +287,7 @@
         "platform": "Twitch",
         "linkSource": "X bio"
       },
-      "x": "鴉尊アッシュ (amikotoash)",
+      "x": "https://x.com/AmikotoAsh",
       "group": "ASTRALINE",
       "role": "Lawyer",
       "callSign": null,
@@ -718,10 +718,10 @@
       "vtuber": "Aya",
       "character": "Ayasunrise",
       "stream": {
-        "label": "Ayasunrise - Twitch",
-        "url": "https://www.twitch.tv/Ayasunrise",
-        "platform": "Twitch",
-        "linkSource": "derived from Twitch channel name"
+        "label": "youtube.com/@ayasunriseVT/streams",
+        "url": "https://www.youtube.com/@ayasunriseVT/streams",
+        "platform": "YouTube",
+        "linkSource": "sheet 2"
       },
       "x": "https://x.com/ayasunrise_",
       "group": "Indie",
@@ -749,8 +749,8 @@
       "idTweet": "https://x.com/ayasunrise_/status/2116704483250225468",
       "avatar": "/avatars/aya.webp",
       "avatarSource": {
-        "type": "twitch",
-        "url": "https://static-cdn.jtvnw.net/user-default-pictures-uv/cdd517fe-def4-11e9-948e-784f43822e80-profile_image-300x300.png"
+        "type": "youtube",
+        "url": "https://yt3.googleusercontent.com/CxKyq8Gw37X1l7m8nbILYvFUpj5dQe3AwacFDpzYRDcxQRrgbYP-TGg_OelKTUhrAvlwO3Uwpg=s900-c-k-c0x00ffffff-no-rj"
       }
     },
     {
@@ -1385,7 +1385,7 @@
         "platform": "Twitch",
         "linkSource": "sheet 2"
       },
-      "x": "honeybvg - Twitch",
+      "x": "https://x.com/honeybvg",
       "group": "Indie",
       "role": null,
       "callSign": null,
@@ -1930,7 +1930,7 @@
         "platform": "Twitch",
         "linkSource": "X bio"
       },
-      "x": "DaiyaDiamandis - Twitch",
+      "x": "https://x.com/DaiyaDiamandis",
       "group": "Indie",
       "role": null,
       "callSign": null,
@@ -2095,7 +2095,7 @@
         "platform": "Twitch",
         "linkSource": "X bio"
       },
-      "x": "OnlyDerps - Twitch",
+      "x": "https://x.com/OnlyDerps",
       "group": "Indie",
       "role": "Police",
       "callSign": null,
@@ -2967,7 +2967,7 @@
         "platform": "YouTube",
         "linkSource": "X bio"
       },
-      "x": "Fuwatoki Hamuko - YouTube",
+      "x": "https://x.com/Fuwatoki_H",
       "group": "Indie",
       "role": null,
       "callSign": null,
@@ -3274,7 +3274,7 @@
         "platform": "Twitch",
         "linkSource": "derived from Twitch channel name"
       },
-      "x": "himuimo - Live on Twitch",
+      "x": "https://x.com/himuimo",
       "group": "Indie",
       "role": null,
       "callSign": null,
@@ -3312,7 +3312,7 @@
         "platform": "Twitch",
         "linkSource": "derived from Twitch channel name"
       },
-      "x": "HitoriAchylz - Twitch",
+      "x": "https://x.com/HitoriAchylz",
       "group": "Indie",
       "role": null,
       "callSign": null,
@@ -4398,7 +4398,7 @@
         "platform": "Twitch",
         "linkSource": "X bio"
       },
-      "x": "KumairaVT - Twitch",
+      "x": "https://x.com/Kumaira01",
       "group": "Indie",
       "role": null,
       "callSign": null,
@@ -4661,7 +4661,7 @@
         "platform": "YouTube",
         "linkSource": "X bio"
       },
-      "x": "Leia Memoria【Variance Project】 - YouTube",
+      "x": "https://x.com/LeiaMemoria",
       "group": "VARPRO",
       "role": null,
       "callSign": null,
@@ -4816,7 +4816,7 @@
         "platform": "Twitch",
         "linkSource": "derived from Twitch channel name"
       },
-      "x": "LindoAbyss - Twitch",
+      "x": "https://x.com/LindoAbyss",
       "group": "Indie",
       "role": null,
       "callSign": null,
@@ -4899,22 +4899,23 @@
       "vtuber": "Lona Wynn",
       "character": "Bua Ang Ine",
       "stream": {
-        "label": null,
-        "url": null,
-        "platform": "Unknown",
-        "linkSource": "unknown"
+        "label": "youtube.com/@lonawynn",
+        "url": "https://youtube.com/@lonawynn",
+        "platform": "YouTube",
+        "linkSource": "X bio"
       },
-      "x": "lonawyn - YouTube",
+      "x": "https://x.com/lonawynnnn",
       "group": "Indie",
       "role": null,
       "callSign": null,
       "reference": null,
       "sources": [
         "sheet",
-        "sheet2"
+        "sheet2",
+        "X"
       ],
       "conflicts": [],
-      "avatar": null,
+      "avatar": "/avatars/lona-wynn.webp",
       "groupSource": "sheet 2",
       "tags": {
         "art": [
@@ -4927,7 +4928,10 @@
         "general": []
       },
       "idTweet": "https://x.com/lonawynnnn/status/2117808119967551507",
-      "avatarSource": null
+      "avatarSource": {
+        "type": "youtube",
+        "url": "https://yt3.googleusercontent.com/BnPwmEYVWv8SMvcLL5nXo9Kebh-zfKNNDmUvudZ4be9RiPxVZ82UWdh9pzAPccdAPhptguTyxQ=s900-c-k-c0x00ffffff-no-rj"
+      }
     },
     {
       "vtuber": "lostbvnny",
@@ -5393,7 +5397,7 @@
         "platform": "Other",
         "linkSource": "unknown"
       },
-      "x": "marika_krn - Twitch",
+      "x": "https://x.com/marika_krn",
       "group": "Indie",
       "role": null,
       "callSign": null,
@@ -5424,7 +5428,8 @@
       },
       "idTweet": "https://x.com/marika_krn/status/2116358763162808621",
       "avatarSource": {
-        "type": "cached"
+        "type": "x",
+        "url": "https://pbs.twimg.com/profile_images/2085648031115014144/IjFJdjBr_400x400.jpg"
       }
     },
     {
@@ -6770,7 +6775,7 @@
         "platform": "YouTube",
         "linkSource": "X bio"
       },
-      "x": "PaxyPop! - YouTube",
+      "x": "https://x.com/PaxyPop",
       "group": "Indie",
       "role": null,
       "callSign": null,
@@ -6917,7 +6922,7 @@
         "platform": "Twitch",
         "linkSource": "sheet 2"
       },
-      "x": "Pumkitty - Twitch",
+      "x": "https://x.com/PumkittyVT",
       "group": "Indie",
       "role": null,
       "callSign": null,
@@ -7451,7 +7456,7 @@
         "platform": "Twitch",
         "linkSource": "X bio"
       },
-      "x": "renniesaurus - Twitch",
+      "x": "https://x.com/renniesaurus",
       "group": "Indie",
       "role": null,
       "callSign": null,
@@ -7727,7 +7732,7 @@
         "platform": "YouTube",
         "linkSource": "X bio"
       },
-      "x": "Rina Astera Ch. - YouTube",
+      "x": "https://x.com/RinaAstera",
       "group": "Indie",
       "role": null,
       "callSign": null,
@@ -7832,6 +7837,40 @@
       "avatarSource": {
         "type": "twitch",
         "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/9ac70f9c-4478-446a-93e7-05aba7595c02-profile_image-300x300.jpeg"
+      }
+    },
+    {
+      "vtuber": "Rokkon6",
+      "character": "Nanta Ang Ine",
+      "stream": {
+        "label": "Rokkon6 - Twitch",
+        "url": "https://www.twitch.tv/Rokkon6",
+        "platform": "Twitch",
+        "linkSource": "derived from Twitch channel name"
+      },
+      "x": "https://x.com/rokkon69",
+      "group": "Indie",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "sheet2"
+      ],
+      "conflicts": [],
+      "groupSource": "sheet 2",
+      "tags": {
+        "art": [
+          "#rokkondeezArt"
+        ],
+        "clip": [],
+        "live": [],
+        "general": []
+      },
+      "idTweet": "https://x.com/Rokkon69/status/2117901329674989798",
+      "avatar": "/avatars/rokkon6.webp",
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/2bc755ca-5307-4b60-9bf1-7fdbd3e892ff-profile_image-300x300.png"
       }
     },
     {
@@ -8025,7 +8064,7 @@
         "platform": "Twitch",
         "linkSource": "derived from Twitch channel name"
       },
-      "x": "RubenSargasm - Twitch",
+      "x": "https://x.com/RubenSargasm",
       "group": "Indie",
       "role": null,
       "callSign": null,
@@ -8155,7 +8194,7 @@
         "platform": "YouTube",
         "linkSource": "X bio"
       },
-      "x": "ハリ / Ryu Hari 【にじさんじ】 - YouTube",
+      "x": "https://x.com/HariRyu2434",
       "group": "NIJISANJI",
       "role": null,
       "callSign": null,
@@ -8199,7 +8238,7 @@
         "platform": "Twitch",
         "linkSource": "sheet 2"
       },
-      "x": "Sabiniani - Twitch",
+      "x": "https://x.com/Sabiniani_",
       "group": "Indie",
       "role": null,
       "callSign": null,
@@ -9084,7 +9123,7 @@
         "platform": "Twitch",
         "linkSource": "X bio"
       },
-      "x": "Sinister Doodle - YouTube",
+      "x": "https://x.com/sinister_doodle",
       "group": "Indie",
       "role": null,
       "callSign": null,
@@ -9380,7 +9419,7 @@
         "platform": "Unknown",
         "linkSource": "unknown"
       },
-      "x": "Taiga Toragami Ch. ChromaSHIFT - YouTube",
+      "x": "https://x.com/TaigaToragami",
       "group": "ChromaSHIFT",
       "role": null,
       "callSign": null,
@@ -9411,7 +9450,8 @@
       },
       "idTweet": "https://x.com/TaigaToragami/status/2116355371178889606",
       "avatarSource": {
-        "type": "cached"
+        "type": "x",
+        "url": "https://pbs.twimg.com/profile_images/2114125374414008320/Aa0SNmRf_400x400.jpg"
       }
     },
     {
@@ -9641,7 +9681,7 @@
         "platform": "YouTube",
         "linkSource": "X bio"
       },
-      "x": "Uki Violeta 【NIJISANJI EN】 - YouTube",
+      "x": "https://x.com/uki_violeta",
       "group": "NIJISANJI",
       "role": null,
       "callSign": null,
@@ -9847,7 +9887,7 @@
         "platform": "YouTube",
         "linkSource": "X bio"
       },
-      "x": "Vezalius Bandage 【NIJISANJI EN】 - YouTube",
+      "x": "https://x.com/VezaliusBandage",
       "group": "NIJISANJI",
       "role": null,
       "callSign": null,
@@ -9999,7 +10039,7 @@
         "platform": "Twitch",
         "linkSource": "derived from Twitch channel name"
       },
-      "x": "Xiulan Long Ch. - YouTube",
+      "x": "https://x.com/XiulanLong",
       "group": "Indie",
       "role": null,
       "callSign": null,
@@ -10202,7 +10242,7 @@
         "platform": "Unknown",
         "linkSource": "unknown"
       },
-      "x": "Yumiduka Dango 弓塚だんご - YouTube",
+      "x": "https://x.com/YumidukaDango",
       "group": "Indie",
       "role": null,
       "callSign": null,
@@ -10235,7 +10275,8 @@
       },
       "idTweet": "https://x.com/YumidukaDango/status/2116758743300141172",
       "avatarSource": {
-        "type": "cached"
+        "type": "x",
+        "url": "https://pbs.twimg.com/profile_images/2099915666761625600/NdwLrCu4_400x400.jpg"
       }
     },
     {
@@ -10352,7 +10393,7 @@
         "platform": "Other",
         "linkSource": "unknown"
       },
-      "x": "Yuu Ch. 絢世ユウ 【Phase Connect】 - YouTube",
+      "x": "https://x.com/ayaseyuuu",
       "group": "Phase Connect",
       "role": "Police",
       "callSign": null,
@@ -10368,7 +10409,8 @@
       "roleSource": "X",
       "characterSource": "X",
       "avatarSource": {
-        "type": "cached"
+        "type": "x",
+        "url": "https://pbs.twimg.com/profile_images/1991622041389420544/ekKr4uw5_400x400.jpg"
       }
     },
     {
@@ -10452,7 +10494,7 @@
         "platform": "Twitch",
         "linkSource": "X bio"
       },
-      "x": "zachibee - Twitch",
+      "x": "https://x.com/zachibee",
       "group": "STARBYTE",
       "role": null,
       "callSign": null,
@@ -10569,7 +10611,7 @@
         "platform": "Twitch",
         "linkSource": "X bio"
       },
-      "x": "Zomba Bee - YouTube",
+      "x": "https://x.com/TZombabee",
       "group": "Indie",
       "role": null,
       "callSign": null,
