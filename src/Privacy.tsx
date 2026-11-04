@@ -17,7 +17,7 @@ export default function Privacy() {
         There are no cookies, sign-ins or ad trackers, and nothing follows you across other sites.
       </Row>
       <Row title="Participant data">
-        Everything listed about participants is public information from their own profiles, the community wiki and sheets, and Holodex.
+        Everything listed about participants is public information from their own profiles, the community wiki and sheets, and stream data from Holodex &amp; Twitch.
       </Row>
       <Row title="Contact">
         Questions or a correction: message <a className={a} href="https://x.com/danirukun" target="_blank" rel="noopener noreferrer">@danirukun</a> on X.

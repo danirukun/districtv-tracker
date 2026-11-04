@@ -115,7 +115,7 @@ async function streamsApi(r, env, ctx) {
     WHERE s.start_at < ?2 AND COALESCE(s.end_at, ?3) > ?1 ORDER BY s.start_at`).bind(from, to, new Date().toISOString()).all()
   // Unchecked description: fall back to the title so the flag is always a boolean.
   const streams = results.map(({ is_districtv: f, dv_matched_by: by, ...x }) => ({ ...x, is_districtv: f == null ? dvText(x.title) : !!f, matched_by: by ?? (dvText(x.title) ? 'title' : null) })).filter(x => !dv || x.is_districtv)
-  const json = JSON.stringify({ from, to, dv, event: { start: EV_START, end: EV_END }, attribution: 'Stream data from Holodex (https://holodex.net)', streams })
+  const json = JSON.stringify({ from, to, dv, event: { start: EV_START, end: EV_END }, attribution: 'Stream data from Holodex (https://holodex.net) & Twitch (https://www.twitch.tv)', streams })
   ctx.waitUntil(c.put(k, new Response(json, { headers: { ...J1, 'cache-control': 'public, s-maxage=120', 'x-cached-at': String(Date.now()) } })))
   return new Response(json, { headers: { ...J1, 'cache-control': 'no-store' } })
 }

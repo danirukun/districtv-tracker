@@ -1,6 +1,6 @@
 // Live status, provider-agnostic. Each provider takes the channel rows for its platform and returns
 // { [vtuber]: { platform, status: 'live'|'upcoming', title, url, viewers, start } }.
-// YouTube via Holodex (https://holodex.net). Holodex API terms require attribution ("Live data from Holodex"
+// YouTube via Holodex (https://holodex.net). Holodex API terms require attribution ("Stream data from Holodex"
 // with a link to holodex.net) wherever this data is shown; the site footer carries it. Do not remove.
 // Twitch via Helix /streams?user_login=... (100 per call), app access token from client credentials cached in KV until
 // shortly before expiry. Without TWITCH_CLIENT_ID / TWITCH_CLIENT_SECRET the provider is skipped (no error, nothing ended).
@@ -83,7 +83,7 @@ async function liveApi(r, env, ctx) {
   const fresh = s && Date.now() - Date.parse(s.updatedAt) < STALE_MS
   // Backstop for the cron: if the snapshot is older than 6 min, refresh it in the background (one at a time via a KV lock).
   if ((!s || Date.now() - Date.parse(s.checkedAt ?? s.updatedAt) > 6 * 60 * 1000) && !(await env.AV.get('live:lock'))) ctx.waitUntil(env.AV.put('live:lock', '1', { expirationTtl: 60 }).then(() => pollLive(env)).catch(x => env.AV.put('live:err', JSON.stringify({ at: new Date().toISOString(), error: String(x?.stack ?? x) }))))
-  const body = { updatedAt: s?.updatedAt ?? null, stale: !fresh, attribution: 'Live data from Holodex (https://holodex.net)', people: fresh ? s.people : {} }
+  const body = { updatedAt: s?.updatedAt ?? null, stale: !fresh, attribution: 'Stream data from Holodex (https://holodex.net) & Twitch (https://www.twitch.tv)', people: fresh ? s.people : {} }
   // Edge copy lives 60s in caches.default; browsers must never cache it (the zone's Browser Cache TTL
   // rewrote max-age=300 to 86400, so clients kept showing day-old live status).
   const json = JSON.stringify(body)

@@ -8,7 +8,6 @@ export type D = typeof Data
 type P = D['participants'][number]
 export type LiveInfo = { platform: string; status: 'live' | 'upcoming'; title?: string; url: string; viewers?: number | null; start?: string | null; also?: { platform: string; url: string; viewers?: number | null }[] }
 export type Live = Record<string, LiveInfo>
-const readLive = () => new URLSearchParams(location.search).get('live') === '1'
 const fmtViewers = (n: number) => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n)
 const START = new Date('2026-11-03T23:00:00Z'), END = new Date('2026-11-15T23:59:59Z') // boarding pass: 03 Nov 3PM PST / 04 Nov 8AM JST; passport expiry 14–15 Nov
 const NONE = 'Unaffiliated'
@@ -75,11 +74,23 @@ function useNow() {
   useEffect(() => { let t: number; const tick = () => { setNow(Date.now()); t = window.setTimeout(tick, 1000 - (Date.now() % 1000)) }; t = window.setTimeout(tick, 1000 - (Date.now() % 1000)); return () => clearTimeout(t) }, [])
   return now
 }
-function Status() {
-  const now = useNow()
-  if (now >= +START) return <>{now <= +END ? 'Event running now' : 'Event ended'}</>
-  const s = Math.floor((+START - now) / 1000), d = Math.floor(s / 86400)
-  return <time dateTime={START.toISOString()} data-testid="countdown" className="tabular-nums not-italic">{d}d {pad(Math.floor(s / 3600) % 24)}:{pad(Math.floor(s / 60) % 60)}:{pad(s % 60)}</time>
+function LiveNow({ ps, live }: { ps: P[]; live: Live }) {
+  const on = ps.filter(p => live[p.vtuber]?.status === 'live').sort((a, b) => (live[b.vtuber].viewers ?? 0) - (live[a.vtuber].viewers ?? 0))
+  if (!on.length) return null
+  return <section data-testid="live-now" aria-labelledby="live-now-h" className="max-w-7xl mx-auto px-4 pt-6">
+    <h2 id="live-now-h" className="flex items-center gap-2 font-display italic font-bold text-tower text-lg md:text-xl uppercase"><Broadcast size={18} weight="fill" className="text-[#FF0033]" />Live now<span data-testid="live-count" className="not-italic tabular-nums text-sm text-ink/50">{on.length}</span></h2>
+    <div data-testid="live-row" className="mt-3 -mx-4 px-4 pb-2 flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 sm:scroll-px-0 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4">
+      {on.map(p => { const l = live[p.vtuber], all = [l, ...(l.also ?? [])].filter(x => /^https:\/\//.test(x.url))
+        return <article key={p.vtuber} data-live={p.vtuber} className="passport text-white snap-start shrink-0 w-[260px] sm:w-auto min-w-0 p-3 flex flex-col gap-2.5">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="pp-photo shrink-0"><Avatar p={p} size={52} /></div>
+            <div className="min-w-0"><b className="block font-display font-bold text-sm leading-tight truncate">{p.vtuber}</b>{p.character && <small className="block text-[11px] text-white/60 truncate">{p.character.split('/')[0]}</small>}</div>
+          </div>
+          {l.title && <p className="text-[12px] leading-snug text-white/75 line-clamp-2 min-h-[2lh]" title={l.title}>{l.title}</p>}
+          <div className="flex flex-wrap gap-1.5 mt-auto text-xs">{all.map(x => <a key={x.url} href={x.url} target="_blank" rel="noreferrer" data-testid="live-watch" data-platform={x.platform} className={`${plat[x.platform] ?? 'bg-tower'} px-2 py-1 font-semibold inline-flex items-center gap-1`}><PlatIcon p={x.platform} size={13} />Watch on {x.platform}{x.viewers ? <span className="tabular-nums opacity-80">{fmtViewers(x.viewers)}</span> : null}<ArrowSquareOut size={12} weight={W} /></a>)}</div>
+        </article> })}
+    </div>
+  </section>
 }
 export function ChipScroller({ children, label }: { children: ReactNode; label: string }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -97,17 +108,15 @@ export function ChipScroller({ children, label }: { children: ReactNode; label: 
 
 const PER = 48
 const readPage = () => { const n = parseInt(new URLSearchParams(location.search).get('page') ?? '1', 10); return Number.isFinite(n) && n > 0 ? n : 1 }
-const pageUrl = (n: number, lv?: boolean) => { const u = new URL(location.href); if (lv !== undefined) { if (lv) u.searchParams.set('live', '1'); else u.searchParams.delete('live') } if (n > 1) u.searchParams.set('page', String(n)); else u.searchParams.delete('page'); return u.pathname + u.search + u.hash }
+const pageUrl = (n: number) => { const u = new URL(location.href); u.searchParams.delete('live') /* legacy live filter param */; if (n > 1) u.searchParams.set('page', String(n)); else u.searchParams.delete('page'); return u.pathname + u.search + u.hash }
 const pageList = (cur: number, n: number): (number | null)[] => {
   const s = new Set([1, n, cur - 1, cur, cur + 1].filter(x => x >= 1 && x <= n)); if (cur <= 3) [2, 3, 4].forEach(x => x <= n && s.add(x)); if (cur >= n - 2) [n - 3, n - 2, n - 1].forEach(x => x >= 1 && s.add(x))
   const a = [...s].sort((x, y) => x - y); return a.flatMap((x, i) => i && x - a[i - 1] > 1 ? [null, x] : [x])
 }
 function Pager({ cur, pages, total, go }: { cur: number; pages: number; total: number; go: (n: number) => void }) {
   const btn = 'h-9 min-w-9 px-2 grid place-items-center text-sm font-display font-bold focus-visible:ring-2 ring-cyan outline-none'
-  const from = (cur - 1) * PER + 1, to = Math.min(total, cur * PER)
-  return <nav aria-label="Cast pages" data-testid="pager" className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-    <p className="text-xs font-display text-ink/60 tabular-nums" data-testid="range" aria-live="polite"><b className="text-tower">{from}–{to}</b> of {total}</p>
-    <div className="flex items-center gap-1">
+  return <nav aria-label={`Cast pages, page ${cur} of ${pages}, ${total} shown`} data-testid="pager" className="mt-5 flex justify-center">
+    <div className="flex flex-wrap justify-center items-center gap-1">
       <button type="button" aria-label="Previous page" disabled={cur <= 1} onClick={() => go(cur - 1)} className={`${btn} bg-white text-tower outline-chip hover:bg-cyan hover:text-ink disabled:opacity-35 disabled:pointer-events-none`}><CaretLeft size={14} weight={W} /></button>
       {pageList(cur, pages).map((x, i) => x === null ? <span key={'g' + i} aria-hidden className="w-5 text-center text-ink/40">…</span> :
         <button type="button" key={x} data-page={x} aria-label={`Page ${x}`} aria-current={x === cur ? 'page' : undefined} onClick={() => go(x)} className={`${btn} tabular-nums ${x === cur ? 'bg-cyan text-ink outline-chip' : 'bg-ink/5 hover:bg-ink/10 text-tower'}`}>{x}</button>)}
@@ -133,28 +142,27 @@ export function SiteNav({ sub = 'Fan tracker / VTuber GTA RP' }: { sub?: string 
 }
 export default function App({ data, live = {}, liveReady = true }: { data: D | null; live?: Live; liveReady?: boolean }) {
   const ps = (data?.participants ?? []) as P[]
-  const [q, setQ] = useState(''), [g, setG] = useState('All'), [pf, setPf] = useState('All'), [roleOnly, setRoleOnly] = useState(false), [occ, setOcc] = useState('All'), [liveOnly, setLiveOnly] = useState(readLive)
+  const [q, setQ] = useState(''), [g, setG] = useState('All'), [pf, setPf] = useState('All'), [roleOnly, setRoleOnly] = useState(false), [occ, setOcc] = useState('All')
   const groups = useMemo(() => Object.entries(ps.reduce((a, p) => (a[grp(p)] = (a[grp(p)] ?? 0) + 1, a), {} as Record<string, number>)).sort((a, b) => a[0] === NONE ? 1 : b[0] === NONE ? -1 : b[1] - a[1]), [ps])
   const plats = useMemo(() => Object.entries(ps.reduce((a, p) => (a[p.stream.platform] = (a[p.stream.platform] ?? 0) + 1, a), {} as Record<string, number>)).sort((a, b) => b[1] - a[1]), [ps])
   const occs = useMemo(() => Object.entries(ps.reduce((a, p) => (p.role && (a[p.role] = (a[p.role] ?? 0) + 1), a), {} as Record<string, number>)).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(x => x[0]), [ps])
   const roles = useMemo(() => Object.entries(ps.filter(p => p.role).reduce((a, p) => ((a[p.role!] ??= []).push(p), a), {} as Record<string, P[]>)), [ps])
-  const match = (p: P, o: { g?: string; pf?: string; role?: boolean; q?: string; occ?: string; live?: boolean } = {}) => {
-    const L = o.live ?? liveOnly, O = o.occ ?? occ, G = o.g ?? g, PF = o.pf ?? pf, R = o.role ?? roleOnly, Q = norm(o.q ?? q)
-    return (G === 'All' || agencyKey(grp(p)) === agencyKey(G)) && (PF === 'All' || p.stream.platform === PF) && (!R || !!p.role) && (!L || !!live[p.vtuber]) && (O === 'All' || p.role === O) &&
+  const match = (p: P, o: { g?: string; pf?: string; role?: boolean; q?: string; occ?: string; } = {}) => {
+    const O = o.occ ?? occ, G = o.g ?? g, PF = o.pf ?? pf, R = o.role ?? roleOnly, Q = norm(o.q ?? q)
+    return (G === 'All' || agencyKey(grp(p)) === agencyKey(G)) && (PF === 'All' || p.stream.platform === PF) && (!R || !!p.role) && (O === 'All' || p.role === O) &&
       (!Q || norm([p.vtuber, p.character, p.role, p.group, handle(p), p.stream.label, ...(p.tags ? Object.values(p.tags).flat() : [])].join(' ')).includes(Q))
   }
   const shown = ps.filter(p => match(p))
   const [page, setPage] = useState(readPage)
   const listRef = useRef<HTMLDivElement>(null)
-  const pages = Math.max(1, Math.ceil(shown.length / PER)), settled = !!data && (!liveOnly || liveReady), cur = settled ? Math.min(page, pages) : page
+  const pages = Math.max(1, Math.ceil(shown.length / PER)), settled = !!data, cur = settled ? Math.min(page, pages) : page
   const visible = shown.slice((cur - 1) * PER, cur * PER)
-  useEffect(() => { const f = () => { setPage(readPage()); setLiveOnly(readLive()) }; addEventListener('popstate', f); return () => removeEventListener('popstate', f) }, [])
+  useEffect(() => { const f = () => { setPage(readPage()) }; addEventListener('popstate', f); return () => removeEventListener('popstate', f) }, [])
   // Filter change resets to page 1. Done during render (not in an effect) so the clamp effect below never sees the stale page and writes it back.
-  const fkey = JSON.stringify([q, g, pf, roleOnly, occ, liveOnly]), [prevKey, setPrevKey] = useState(fkey)
+  const fkey = JSON.stringify([q, g, pf, roleOnly, occ]), [prevKey, setPrevKey] = useState(fkey)
   if (prevKey !== fkey) { setPrevKey(fkey); if (page !== 1) setPage(1) }
-  const resetUrl = useRef(fkey)
-  useEffect(() => { if (resetUrl.current === fkey) return; resetUrl.current = fkey; history.replaceState(history.state, '', pageUrl(1, liveOnly)) }, [fkey, liveOnly])
-  useEffect(() => { if (!settled) return; const raw = new URLSearchParams(location.search).get('page'); if (page !== cur || raw !== (cur > 1 ? String(cur) : null)) { setPage(cur); history.replaceState(history.state, '', pageUrl(cur)) } }, [settled, page, cur])
+  // URL mirrors state: canonical ?page for the current (clamped) page, legacy params dropped. Runs after every page/filter change.
+  useEffect(() => { if (!settled) return; if (page !== cur) setPage(cur); const want = pageUrl(cur); if (location.pathname + location.search + location.hash !== want) history.replaceState(history.state, '', want) }, [settled, page, cur, fkey])
   const go = (n: number) => { const t = Math.min(Math.max(1, n), pages); if (t === cur) return; history.pushState(history.state, '', pageUrl(t)); setPage(t)
     const el = listRef.current?.parentElement; if (el) scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - 8), behavior: 'smooth' }) }
   const count = (o: Parameters<typeof match>[1]) => ps.filter(p => match(p, o)).length
@@ -164,11 +172,13 @@ export default function App({ data, live = {}, liveReady = true }: { data: D | n
       <SiteNav />
       <div className="max-w-7xl mx-auto px-4 py-8 md:py-10 grid md:grid-cols-[1fr_auto] gap-5 items-center">
         <h1><img src="/logo-art.jpg" alt="District V" className="logo-crop w-full max-w-[620px] [mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_75%)]" /><span className="sr-only">District V Season 2</span></h1>
-        <dl className="grid grid-cols-3 bg-white outline-card text-xs md:text-sm">
-          {([['Status', <Status />], ['Dates', 'Nov 3 – 15'], ['Cast', data ? `${ps.length}` : '–']] as [string, ReactNode][]).map(([k, v]) => <div key={k} className="px-3 md:px-4 py-2 border-r-2 border-tower last:border-0"><dt className="label text-ink/50">{k}</dt><dd className="font-display font-bold italic text-tower whitespace-nowrap">{v}</dd></div>)}
+        <dl className="grid grid-cols-2 bg-white outline-card text-xs md:text-sm">
+          {([['Dates', 'Nov 3 – 15'], ['Cast', data ? `${ps.length}` : '–']] as [string, ReactNode][]).map(([k, v]) => <div key={k} className="px-3 md:px-4 py-2 border-r-2 border-tower last:border-0"><dt className="label text-ink/50">{k}</dt><dd className="font-display font-bold italic text-tower whitespace-nowrap">{v}</dd></div>)}
         </dl>
       </div>
     </header>
+
+    {liveReady && <LiveNow ps={ps} live={live} />}
 
     <main className="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-6">
       <section className="min-w-0">
@@ -180,7 +190,6 @@ export default function App({ data, live = {}, liveReady = true }: { data: D | n
           <ChipScroller label="platforms">
             {['All', ...plats.map(x => x[0])].map(x => { const n = count({ pf: x }); return <button key={x} data-chip="platform" data-value={x} data-count={n} onClick={() => setPf(x)} className={chip(pf === x) + (n ? '' : ' opacity-40')}>{x} <span className="opacity-60">{n}</span></button> })}
             <span className="w-px bg-ink/20 mx-1" />
-            <button data-chip="live" data-count={count({ live: true })} aria-pressed={liveOnly} onClick={() => setLiveOnly(!liveOnly)} className={chip(liveOnly) + ' inline-flex items-center gap-1'}><Broadcast size={12} weight={liveOnly ? 'fill' : W} className={liveOnly ? '' : 'text-[#FF0033]'} />Live now <span className="opacity-60">{count({ live: true })}</span></button>
             <button data-chip="role" data-count={count({ role: true })} onClick={() => setRoleOnly(!roleOnly)} className={chip(roleOnly)}>Has known role <span className="opacity-60">{count({ role: true })}</span></button>
           </ChipScroller>
           {occs.length > 0 && <ChipScroller label="roles">
@@ -193,7 +202,7 @@ export default function App({ data, live = {}, liveReady = true }: { data: D | n
         <div ref={listRef} data-testid="list" className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 scroll-mt-6">{visible.map(p => <Card key={p.vtuber} p={p} i={ps.indexOf(p)} live={live[p.vtuber]} />)}</div>
         {data && pages > 1 && <Pager cur={cur} pages={pages} total={shown.length} go={go} />}
         {!data && <div role="status" aria-label="Loading" className="mt-10 grid place-items-center text-tower"><CircleNotch size={28} weight={W} className="animate-spin" /></div>}
-        {data && !shown.length && <div className="mt-8 text-center text-sm text-ink/55">No one matches <b>{[liveOnly && 'live now', pf !== 'All' && pf, g !== 'All' && g, roleOnly && 'known role', occ !== 'All' && occ, q && `"${q}"`].filter(Boolean).join(' + ')}</b>. <button onClick={() => { setPf('All'); setG('All'); setRoleOnly(false); setOcc('All'); setQ(''); setLiveOnly(false) }} className="ml-1 px-2 py-1 bg-cyan text-ink font-semibold outline-chip inline-flex items-center gap-1"><XCircle size={14} weight={W} />Clear filters</button></div>}
+        {data && !shown.length && <div className="mt-8 text-center text-sm text-ink/55">No one matches <b>{[pf !== 'All' && pf, g !== 'All' && g, roleOnly && 'known role', occ !== 'All' && occ, q && `"${q}"`].filter(Boolean).join(' + ')}</b>. <button onClick={() => { setPf('All'); setG('All'); setRoleOnly(false); setOcc('All'); setQ('') }} className="ml-1 px-2 py-1 bg-cyan text-ink font-semibold outline-chip inline-flex items-center gap-1"><XCircle size={14} weight={W} />Clear filters</button></div>}
       </section>
 
       <aside className="min-w-0 space-y-5 text-sm">
@@ -226,7 +235,7 @@ export default function App({ data, live = {}, liveReady = true }: { data: D | n
         </section>
       </aside>
     </main>
-    <footer className="max-w-7xl mx-auto px-4 pb-8 text-[11px] text-ink/45"><a href="/widget" className="underline">Stream clock for OBS</a> · <a href="/privacy" className="underline">Privacy</a> · Fan tracker. Data: <a className="underline" href="https://nijien.miraheze.org/wiki/District_V/Characters/Season_2">NijiEN wiki</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/htmlview">community sheet</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/htmlview">ID card sheet</a> · <a className="underline" data-testid="holodex" href="https://holodex.net" target="_blank" rel="noopener noreferrer">Live data from Holodex</a> {data && <>· scraped {data.meta.scrapedAt.slice(0, 10)}</>}
+    <footer className="max-w-7xl mx-auto px-4 pb-8 text-[11px] text-ink/45"><a href="/widget" className="underline">Stream clock for OBS</a> · <a href="/privacy" className="underline">Privacy</a> · Fan tracker. Data: <a className="underline" href="https://nijien.miraheze.org/wiki/District_V/Characters/Season_2">NijiEN wiki</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/htmlview">community sheet</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/htmlview">ID card sheet</a> · <span data-testid="stream-credit">Stream data from <a className="underline" data-testid="holodex" href="https://holodex.net" target="_blank" rel="noopener noreferrer">Holodex</a> &amp; <a className="underline" data-testid="twitch-credit" href="https://www.twitch.tv" target="_blank" rel="noopener noreferrer">Twitch</a></span> {data && <>· scraped {data.meta.scrapedAt.slice(0, 10)}</>}
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1"><a href="https://x.com/danirukun" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink"><XLogo size={12} weight={W} />Built by danirukun</a><a href="https://ko-fi.com/danirukun" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink"><Coffee size={12} weight={W} />Support on Ko-fi</a></div></footer>
   </div>
 }

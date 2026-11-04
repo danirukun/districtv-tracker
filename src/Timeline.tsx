@@ -1,7 +1,7 @@
-// /timeline: swimlane Gantt of stream history (/api/streams). One lane per streamer, bars link to the VOD.
-// URL state: view=all (default: day), day=1..12, z=zoom multiple of "fit to width", dv=0 (default: DistrictV only), q, g.
+// /timeline: swimlane Gantt of stream history (/api/streams). One lane per VTuber, bars link to the VOD.
+// URL state: view=all (default: day), day=1..12, z=zoom multiple of "fit to width" , q, g. Only DistrictV-matched streams are shown (legacy dv param is dropped).
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Broadcast, Play, ArrowSquareOut, Clock, Users, MagnifyingGlassPlus, MagnifyingGlassMinus, ArrowsCounterClockwise, CheckSquare, Square, CalendarBlank, GlobeHemisphereWest, CircleNotch, TwitchLogo } from '@phosphor-icons/react'
+import { Broadcast, Play, ArrowSquareOut, Clock, Users, MagnifyingGlassPlus, MagnifyingGlassMinus, ArrowsCounterClockwise, CalendarBlank, GlobeHemisphereWest, CircleNotch, TwitchLogo } from '@phosphor-icons/react'
 import { ChipScroller, SearchBox, SiteNav, chip } from './App'
 
 type S = { id: string; pid: string; vtuber: string | null; character: string | null; group: string | null; avatar: string | null; platform: string; title: string | null; url: string; start: string; end: string | null; duration: number | null; peak: number | null; status: 'live' | 'ended'; is_districtv: boolean; matched_by: string | null }
@@ -17,19 +17,19 @@ const tzLabel = (() => { const o = -new Date().getTimezoneOffset(), h = Math.tru
 const clean = (x: string | null) => (x ?? '').replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/\s{2,}/g, ' ').trim() // titles are streamer-written; keep the UI emoji-free
 const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x))
 
-type St = { view: 'day' | 'all'; day: number; z: number; dv: boolean; q: string; g: string }
+type St = { view: 'day' | 'all'; day: number; z: number; q: string; g: string }
 const readUrl = (now: number): St => { const u = new URLSearchParams(location.search), d = Number(u.get('day')), z = Number(u.get('z'))
-  return { view: u.get('view') === 'all' ? 'all' : 'day', day: d >= 1 && d <= DAYS ? Math.floor(d) : dayOf(now), z: z >= 1 ? z : 1, dv: u.get('dv') !== '0', q: u.get('q') ?? '', g: u.get('g') ?? 'All' } }
+  return { view: u.get('view') === 'all' ? 'all' : 'day', day: d >= 1 && d <= DAYS ? Math.floor(d) : dayOf(now), z: z >= 1 ? z : 1, q: u.get('q') ?? '', g: u.get('g') ?? 'All' } }
 const writeUrl = (s: St) => { const u = new URL(location.href), p = u.searchParams
   const set = (k: string, v: string | null) => v == null ? p.delete(k) : p.set(k, v)
   set('view', s.view === 'all' ? 'all' : null); set('day', s.view === 'day' ? String(s.day) : null)
-  set('z', s.z > 1.001 ? String(Math.round(s.z * 100) / 100) : null); set('dv', s.dv ? null : '0'); set('q', s.q || null); set('g', s.g !== 'All' ? s.g : null)
+  set('z', s.z > 1.001 ? String(Math.round(s.z * 100) / 100) : null); set('dv', null); set('q', s.q || null); set('g', s.g !== 'All' ? s.g : null)
   const next = u.pathname + u.search; if (next !== location.pathname + location.search) history.replaceState(null, '', next) }
 
 function useStreams() {
   const [list, setList] = useState<S[] | null>(null)
   useEffect(() => { let t = 0, dead = false
-    const load = () => fetch('/api/streams', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => { if (!dead && Array.isArray(j?.streams)) setList(j.streams) }).catch(() => { if (!dead) setList(l => l ?? []) }).finally(() => { if (!dead) t = window.setTimeout(load, 60_000) })
+    const load = () => fetch('/api/streams?dv=1', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => { if (!dead && Array.isArray(j?.streams)) setList(j.streams) }).catch(() => { if (!dead) setList(l => l ?? []) }).finally(() => { if (!dead) t = window.setTimeout(load, 60_000) })
     load(); return () => { dead = true; clearTimeout(t) } }, [])
   return list
 }
@@ -42,11 +42,11 @@ function Ini({ name }: { name: string }) { return <span className="grid place-it
 function LaneAvatar({ l }: { l: Lane }) { const [bad, setBad] = useState(false)
   return bad || !l.avatar ? <Ini name={l.vtuber} /> : <img src={l.avatar} alt="" width={28} height={28} loading="lazy" onError={() => setBad(true)} className="w-7 h-7 object-cover shrink-0 bg-tower" /> }
 
-function Tip({ s, x, y, close }: { s: Bar; x: number; y: number; close: () => void }) {
+function Tip({ s, x, y, open, enter, leave }: { s: Bar; x: number; y: number; open: boolean; enter: () => void; leave: () => void }) {
   const ref = useRef<HTMLDivElement>(null), [pos, setPos] = useState({ left: x, top: y + 14 })
   useLayoutEffect(() => { const h = ref.current?.offsetHeight ?? 0, w = 286; setPos({ left: clamp(x - w / 2, 8, innerWidth - w - 8), top: y + h + 16 > innerHeight ? Math.max(8, y - h - 40) : y + 14 }) }, [x, y, s.id])
   const live = s.status === 'live'
-  return <div ref={ref} role="dialog" aria-label="Stream details" data-testid="tip" onMouseLeave={() => matchMedia('(hover:hover)').matches && close()} style={pos} className="fixed z-50 w-[280px] bg-[#1C1F3A] text-white outline-card px-3 py-2.5 text-xs">
+  return <div ref={ref} role="dialog" aria-label="Stream details" data-testid="tip" data-state={open ? 'open' : 'closed'} onMouseEnter={enter} onMouseLeave={leave} style={pos} className={`fixed z-50 w-[280px] bg-[#1C1F3A] text-white outline-card px-3 py-2.5 text-xs transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none ${open ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1 pointer-events-none'}`}>
     <div className="label text-white/70 truncate">{s.vtuber}{s.character ? ' · ' + s.character.split('/')[0] : ''}</div>
     <div data-testid="tip-title" className="font-semibold text-[13px] my-1.5 break-words">{s.title}</div>
     <div className="flex items-center gap-1.5 tabular-nums"><Clock size={13} weight="bold" /><span data-testid="tip-time">{md(s.a)} {hm(s.a)} – {live ? 'now' : hm(s.b)} {tzLabel}</span></div>
@@ -61,7 +61,15 @@ export default function Timeline() {
   const [st, setSt] = useState<St>(() => readUrl(Date.now()))
   const set = useCallback((p: Partial<St>) => setSt(s => ({ ...s, ...p })), [])
   useEffect(() => writeUrl(st), [st])
-  const [tip, setTip] = useState<{ s: Bar; x: number; y: number } | null>(null)
+  const [tip, setTipRaw] = useState<{ s: Bar; x: number; y: number } | null>(null), [tipOpen, setTipOpen] = useState(false)
+  // Tooltip: opens on hover (pointer) / tap (touch) / focus; hover hides ~140ms after the pointer leaves both the bar and
+  // the tooltip (moving into the tooltip cancels it). Fades 150ms; prefers-reduced-motion skips the fade.
+  const tipT = useRef(0), tipT2 = useRef(0)
+  const setTip = useCallback((t: { s: Bar; x: number; y: number } | null, delay = 0) => {
+    clearTimeout(tipT.current); clearTimeout(tipT2.current)
+    if (t) { setTipRaw(t); requestAnimationFrame(() => setTipOpen(true)); return }
+    tipT.current = window.setTimeout(() => { setTipOpen(false); tipT2.current = window.setTimeout(() => setTipRaw(null), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 160) }, delay) }, [])
+  const keepTip = () => { clearTimeout(tipT.current); clearTimeout(tipT2.current); setTipOpen(true) }
   const scRef = useRef<HTMLDivElement>(null), [wrapRef, wrapW] = useWidth<HTMLDivElement>()
   const [scroll, setScroll] = useState({ x: 0, y: 0, h: 800 })
   const LW = wrapW && wrapW < 640 ? 112 : 208
@@ -74,7 +82,7 @@ export default function Timeline() {
 
   // Data
   const all = useMemo(() => (list ?? []).map(s => ({ ...s, title: clean(s.title), a: Date.parse(s.start), b: s.end ? Date.parse(s.end) : now })).filter(s => Number.isFinite(s.a)), [list, now])
-  const pool = useMemo(() => all.filter(s => (!st.dv || s.is_districtv) && s.a < t1 && s.b > t0), [all, st.dv, t0, t1])
+  const pool = useMemo(() => all.filter(s => s.is_districtv && s.a < t1 && s.b > t0), [all, t0, t1])
   const lanesAll = useMemo(() => { const m = new Map<string, Lane>()
     for (const s of pool) { const l = m.get(s.pid) ?? { pid: s.pid, vtuber: s.vtuber ?? s.pid, character: s.character, group: s.group ?? INDIE, avatar: s.avatar, bars: [], first: Infinity }; l.bars.push(s); l.first = Math.min(l.first, s.a); m.set(s.pid, l) }
     return [...m.values()].sort((a, b) => a.first - b.first || a.vtuber.localeCompare(b.vtuber)) }, [pool])
@@ -82,7 +90,7 @@ export default function Timeline() {
   const matchQ = (l: Lane) => !qn || [l.vtuber, l.character ?? '', ...l.bars.map(b => b.title ?? '')].join(' ').toLowerCase().includes(qn)
   const groups = useMemo(() => { const c = new Map<string, number>(); for (const l of lanesAll) if (matchQ(l)) c.set(l.group, (c.get(l.group) ?? 0) + 1); return [...c].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])) }, [lanesAll, qn]) // eslint-disable-line
   const lanes = useMemo(() => lanesAll.filter(l => matchQ(l) && (st.g === 'All' || l.group === st.g)), [lanesAll, qn, st.g]) // eslint-disable-line
-  const dayCount = useMemo(() => Array.from({ length: DAYS }, (_, i) => new Set(all.filter(s => (!st.dv || s.is_districtv) && s.a < EV + (i + 1) * DAY && s.b > EV + i * DAY).map(s => s.pid)).size), [all, st.dv])
+  const dayCount = useMemo(() => Array.from({ length: DAYS }, (_, i) => new Set(all.filter(s => s.is_districtv && s.a < EV + (i + 1) * DAY && s.b > EV + i * DAY).map(s => s.pid)).size), [all])
 
   // Zoom, anchored on a viewport x (px from the scroller's left edge); default anchor = centre of the track area
   const pending = useRef<{ t: number; ax: number } | null>(null)
@@ -132,17 +140,12 @@ export default function Timeline() {
       <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink/65">
         <span className="inline-flex items-center gap-1.5"><CalendarBlank size={14} weight="bold" className="text-tower" />Nov 3 23:00 – Nov 15 08:00 UTC</span>
         <span className="inline-flex items-center gap-1.5"><GlobeHemisphereWest size={14} weight="bold" className="text-tower" />Times in {Intl.DateTimeFormat().resolvedOptions().timeZone} ({tzLabel})</span>
-        {list && <span data-testid="summary" className="inline-flex items-center gap-1.5"><Broadcast size={14} weight="bold" className="text-tower" />{pool.filter(s => lanes.some(l => l.pid === s.pid)).length} streams · {lanes.length} streamers</span>}
+        {list && <span data-testid="summary" className="inline-flex items-center gap-1.5"><Broadcast size={14} weight="bold" className="text-tower" />{(n => `${n} ${n === 1 ? 'stream' : 'streams'}`)(pool.filter(s => lanes.some(l => l.pid === s.pid)).length)} · {lanes.length} {lanes.length === 1 ? 'VTuber' : 'VTubers'}</span>}
       </div>
 
       <div className="sticky top-0 z-30 bg-paper py-3 mt-3 space-y-2 border-b border-ink/10">
         <div className="flex gap-2 items-center">
           <SearchBox value={st.q} onChange={q => set({ q })} placeholder="Find a VTuber, character or title" />
-          <div className="flex gap-1 shrink-0" role="group" aria-label="Zoom">
-            <button data-testid="zoom-out" aria-label="Zoom out" title="Zoom out (-)" disabled={z <= 1.001} onClick={() => zoomTo(z / 1.5)} className={zBtn}><MagnifyingGlassMinus size={16} weight="bold" /></button>
-            <button data-testid="zoom-reset" aria-label="Reset zoom" title="Reset zoom (0)" disabled={z <= 1.001} onClick={() => zoomTo(1)} className={zBtn}><ArrowsCounterClockwise size={16} weight="bold" /></button>
-            <button data-testid="zoom-in" aria-label="Zoom in" title="Zoom in (+)" disabled={z >= zMax - 0.001} onClick={() => zoomTo(z * 1.5)} className={zBtn}><MagnifyingGlassPlus size={16} weight="bold" /></button>
-          </div>
         </div>
         <ChipScroller label="view">
           <button data-chip="view" data-value="all" aria-pressed={st.view === 'all'} onClick={() => set({ view: 'all', z: 1 })} className={chip(st.view === 'all')}>All days so far</button>
@@ -150,15 +153,18 @@ export default function Timeline() {
           {Array.from({ length: DAYS }, (_, i) => i + 1).map(d => <button key={d} data-chip="day" data-value={d} aria-pressed={st.view === 'day' && st.day === d} disabled={d > curDay} onClick={() => set({ view: 'day', day: d, z: 1 })} className={chip(st.view === 'day' && st.day === d) + (d > curDay ? ' opacity-35' : '')}>Day {d}{d <= curDay && <span className="opacity-60"> {dayCount[d - 1]}</span>}</button>)}
         </ChipScroller>
         <ChipScroller label="groups">
-          <button data-chip="dv" aria-pressed={st.dv} onClick={() => set({ dv: !st.dv })} title="Streams with District V in the title or description" className={chip(st.dv) + ' inline-flex items-center gap-1'}>{st.dv ? <CheckSquare size={13} weight="bold" /> : <Square size={13} weight="bold" />}District V only</button>
-          <span className="w-px bg-ink/20 mx-1 shrink-0" />
           {[['All', groups.reduce((n, g) => n + g[1], 0)] as [string, number], ...groups].map(([x, n]) => <button key={x} data-chip="agency" data-value={x} data-count={n} aria-pressed={st.g === x} onClick={() => set({ g: x })} className={chip(st.g === x)}>{x} <span className="opacity-60">{n}</span></button>)}
         </ChipScroller>
       </div>
 
       {!list ? <div role="status" aria-label="Loading" className="mt-10 grid place-items-center text-tower"><CircleNotch size={28} weight="bold" className="animate-spin" /></div> : <>
+      <div data-testid="zoom-bar" className="mt-3 flex justify-end gap-1" role="group" aria-label="Zoom">
+        <button data-testid="zoom-out" aria-label="Zoom out" title="Zoom out (-)" disabled={z <= 1.001} onClick={() => zoomTo(z / 1.5)} className={zBtn}><MagnifyingGlassMinus size={16} weight="bold" /></button>
+        <button data-testid="zoom-reset" aria-label="Reset zoom" title="Reset zoom (0)" disabled={z <= 1.001} onClick={() => zoomTo(1)} className={zBtn}><ArrowsCounterClockwise size={16} weight="bold" /></button>
+        <button data-testid="zoom-in" aria-label="Zoom in" title="Zoom in (+)" disabled={z >= zMax - 0.001} onClick={() => zoomTo(z * 1.5)} className={zBtn}><MagnifyingGlassPlus size={16} weight="bold" /></button>
+      </div>
       <div ref={scRef} data-testid="scroller" data-z={z.toFixed(3)} data-pph={pph.toFixed(2)} data-step={step / 6e4} tabIndex={0} aria-label="Stream timeline, ctrl+scroll or pinch to zoom" onScroll={onScroll}
-        className="mt-3 relative overflow-auto overscroll-x-contain bg-paper outline-card focus:outline-none" style={{ height: Math.min(AXIS + lanes.length * RH + 14, Math.max(360, (typeof innerHeight === 'number' ? innerHeight : 900) - 140)), touchAction: 'pan-x pan-y' }}>
+        className="mt-1.5 relative overflow-auto overscroll-x-contain bg-paper outline-card focus:outline-none" style={{ height: Math.min(AXIS + lanes.length * RH + 14, Math.max(360, (typeof innerHeight === 'number' ? innerHeight : 900) - 140)), touchAction: 'pan-x pan-y' }}>
         <div className="relative" style={{ width: LW + trackW, height: AXIS + lanes.length * RH }}>
           <div className="sticky top-0 z-20 flex bg-paper border-b-2 border-ink" style={{ height: AXIS, width: LW + trackW }}>
             <div className="sticky left-0 z-10 shrink-0 bg-paper border-r-2 border-ink flex items-end pb-1.5 pl-2.5 label text-ink/70" style={{ width: LW }}>{st.view === 'day' ? `Day ${st.day}${LW > 150 ? ' · ' + md(t0) : ''}` : 'Days 1 – ' + dayOf(t1 - 1)}</div>
@@ -177,7 +183,7 @@ export default function Timeline() {
               <div className="relative border-b border-ink/[.08]" style={{ width: trackW, backgroundImage: gridBg, backgroundPosition: `${(-(t0 - EV) % minor) / H * pph}px 0` }}>
                 {l.bars.filter(s => X(s.b) >= vx0 - LW && X(s.a) <= vx1).map(s => { const x = X(s.a), w = Math.max(6, X(s.b) - x), live = s.status === 'live', pad = clamp(scroll.x - x, 0, Math.max(0, w - 90)) // keep the label in view when the bar starts off-screen
                   return <a key={s.id} data-bar={s.id} data-status={s.status} href={s.url} target="_blank" rel="noreferrer" aria-label={`${l.vtuber}: ${s.title ?? 'stream'}, ${hm(s.a)}, ${fmtDur(Math.round((s.b - s.a) / 1000))}`}
-                    onMouseEnter={e => hover && showTip(s, e, e.currentTarget)} onFocus={e => { const r = e.currentTarget.getBoundingClientRect(); setTip({ s, x: r.left + r.width / 2, y: r.bottom }) }}
+                    onMouseEnter={e => hover && showTip(s, e, e.currentTarget)} onMouseLeave={() => hover && setTip(null, 140)} onFocus={e => { const r = e.currentTarget.getBoundingClientRect(); setTip({ s, x: r.left + r.width / 2, y: r.bottom }) }}
                     onClick={e => { if (!hover && tip?.s.id !== s.id) { e.preventDefault(); showTip(s, e, e.currentTarget) } }}
                     className={`absolute top-[7px] h-[26px] flex items-center gap-1 px-1.5 overflow-hidden whitespace-nowrap font-display font-bold text-[11px] tabular-nums shadow-[inset_0_0_0_1.5px_var(--color-ink)] ${live ? 'bg-[#FF0033] text-white' : 'bg-cyan text-ink hover:bg-ice'}`} style={{ left: x, width: w, paddingLeft: 6 + pad }}>
                     {w > 22 && (s.platform === 'Twitch' ? <TwitchLogo size={12} weight="fill" className="shrink-0" data-testid="bar-twitch" /> : live && <Broadcast size={12} weight="fill" className="shrink-0" />)}{w - pad > 74 && <span>{hm(s.a)} · {fmtDur(Math.round((s.b - s.a) / 1000))}</span>}{w - pad > 260 && s.title && <span className="font-body font-semibold opacity-70 truncate">{s.title}</span>}
@@ -191,9 +197,9 @@ export default function Timeline() {
         <span className="inline-flex items-center gap-1.5"><i className="inline-block w-3.5 h-2.5 bg-cyan shadow-[inset_0_0_0_1.5px_var(--color-ink)]" />Ended, opens the VOD</span>
         <span className="inline-flex items-center gap-1.5"><i className="inline-block w-3.5 h-2.5 bg-[#FF0033] shadow-[inset_0_0_0_1.5px_var(--color-ink)]" />Live now</span>
         <span className="inline-flex items-center gap-1.5"><MagnifyingGlassPlus size={13} weight="bold" className="text-tower" />Ctrl + scroll or pinch to zoom</span>
-        <span>Stream data from <a href="https://holodex.net" target="_blank" rel="noreferrer" className="underline">Holodex</a></span>
+        <span>Stream data from <a href="https://holodex.net" target="_blank" rel="noreferrer" className="underline">Holodex</a> &amp; <a href="https://www.twitch.tv" target="_blank" rel="noreferrer" className="underline">Twitch</a></span>
       </div></>}
     </main>
-    {tip && <Tip s={tip.s} x={tip.x} y={tip.y} close={() => setTip(null)} />}
+    {tip && <Tip s={tip.s} x={tip.x} y={tip.y} open={tipOpen} enter={() => hover && keepTip()} leave={() => hover && setTip(null, 140)} />}
   </div>
 }

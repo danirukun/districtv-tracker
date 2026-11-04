@@ -1,6 +1,6 @@
 // /timeline QA (Playwright) against `vite preview` with /api/streams mocked from scripts/data/streams-fixture.json (real snapshot).
 // Covers day + all-days views, zoom in/out/reset (buttons, ctrl+wheel, touch pinch), anchor, adaptive ticks, URL state,
-// DistrictV chip, search + group filters with zoom, tooltip, VOD links, sticky labels, 300-lane virtualisation.
+// DistrictV-only (no toggle), search + group filters with zoom, tooltip, VOD links, sticky labels, 300-lane virtualisation.
 // URL=http://localhost:4173 node scripts/timeline-qa.mjs   (SHOTS=dir saves screenshots)
 import { chromium, devices } from 'playwright'; import fs from 'node:fs'
 const BASE = (process.env.URL ?? 'http://localhost:4173').replace(/\/$/, ''), SHOTS = process.env.SHOTS, MOCK = !process.env.LIVE
@@ -31,7 +31,7 @@ for (const w of [1440, 390]) {
   await run(`w${w}`, opts, async page => {
     await page.load()
     ok(`w${w}: header links to /timeline`, await page.locator('nav a[href="/timeline"][aria-current="page"]').count() === 1)
-    ok(`w${w}: default day view = current day (1), dv on`, await page.locator('[data-chip="day"][data-value="1"][aria-pressed="true"]').count() === 1 && await page.locator('[data-chip="dv"][aria-pressed="true"]').count() === 1)
+    ok(`w${w}: default day view = current day (1), no DV toggle`, await page.locator('[data-chip="day"][data-value="1"][aria-pressed="true"]').count() === 1 && await page.locator('[data-chip="dv"]').count() === 0)
     ok(`w${w}: fetch is no-store to /api/streams`, page.hits.length >= 1)
     ok(`w${w}: no page-level horizontal overflow`, !(await overflow(page)))
     ok(`w${w}: now line in current day`, await page.getByTestId('now').count() === 1)
@@ -94,12 +94,11 @@ for (const w of [1440, 390]) {
     ok(`w${w}: group chip filters lanes, keeps zoom`, (await lanes(page)) === gn && (await z(page)) === zb && qp(page, 'g') === g, [await lanes(page), gn])
     // DistrictV chip
     await page.locator('[data-chip="agency"][data-value="All"]').click()
-    const dvBars = await page.locator('[data-bar]').count()
-    await page.locator('[data-chip="dv"]').click()
-    ok(`w${w}: dv off -> dv=0 in URL, more streams`, qp(page, 'dv') === '0' && (await page.locator('[data-bar]').count()) >= dvBars)
+    const ids = await page.locator('[data-bar]').evaluateAll(es => es.map(e => e.dataset.bar)), nonDv = new Set(FX.streams.filter(s => !s.is_districtv).map(s => s.id))
+    ok(`w${w}: only DistrictV streams shown`, ids.length > 0 && !ids.some(i => nonDv.has(i)), ids.filter(i => nonDv.has(i)))
     // URL restore
     const u = page.url(); await page.goto(u, { waitUntil: 'networkidle' }); await page.getByTestId('scroller').waitFor()
-    ok(`w${w}: URL restores view/zoom/dv`, await page.locator('[data-chip="view"][aria-pressed="true"]').count() === 1 && Math.abs((await z(page)) - zb) < 0.01 && await page.locator('[data-chip="dv"][aria-pressed="false"]').count() === 1)
+    ok(`w${w}: URL restores view/zoom`, await page.locator('[data-chip="view"][aria-pressed="true"]').count() === 1 && Math.abs((await z(page)) - zb) < 0.01 )
     ok(`w${w}: no page-level horizontal overflow (zoomed)`, !(await overflow(page)))
   })
 }
@@ -128,7 +127,7 @@ await run('pinch', { ...devices['iPhone 13'], viewport: { width: 390, height: 84
 })
 // 300 lanes: virtualised + responsive zoom
 await run('300 lanes', { viewport: { width: 1440, height: 900 } }, async page => {
-  await page.load('?day=1&dv=0')
+  await page.load('?day=1')
   const n = await lanes(page)
   ok('300 lanes: rows virtualised (DOM rows << 300)', n > 10 && n < 80, n)
   const t = await page.evaluate(async () => { const t0 = performance.now(); document.querySelector('[data-testid="zoom-in"]').click(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); return performance.now() - t0 })
@@ -151,4 +150,55 @@ for (const [w, dev] of [[1440, { viewport: { width: 1440, height: 900 } }], [390
   ok(`twitch ${w}: no overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
   await shot(page, `timeline-twitch-${w}`)
 }, twFx)
+// Summary copy: "N streams · N VTubers", singular when 1.
+await run('summary copy', { viewport: { width: 1440, height: 900 } }, async page => {
+  await page.load('?view=all'); const txt = await page.getByTestId('summary').innerText()
+  ok('summary says VTubers, not streamers', /\d+ streams? · \d+ VTubers?$/.test(txt.trim()) && !/streamer/i.test(txt), txt)
+  await page.load('?view=all&q=' + encodeURIComponent(FX.streams[0].vtuber)); const one = (await page.getByTestId('summary').innerText()).trim()
+  ok('summary singular: 1 VTuber', / · 1 VTuber$/.test(one), one)
+})
+// DV-only: legacy ?dv=0 ignored + dropped, summary counts DV streams only, API asked for dv=1.
+await run('dv only', { viewport: { width: 1440, height: 900 } }, async page => {
+  await page.load('?view=all&dv=0'); await page.waitForTimeout(200)
+  const txt = (await page.getByTestId('summary').innerText()).trim(), n = Number(txt.match(/^(\d+)/)?.[1])
+  const dv = FX.streams.filter(s => s.is_districtv && Date.parse(s.start) < Date.parse(NOW)).length
+  ok('legacy dv=0 dropped from URL', qp(page, 'dv') === null, page.url())
+  ok('summary counts DistrictV streams only', n === dv && n < FX.streams.length, [txt, dv, FX.streams.length])
+  ok('fetches /api/streams?dv=1', page.hits.some(u => /[?&]dv=1/.test(u)), page.hits)
+})
+// Zoom controls sit on the timeline box (right-aligned, directly above it), not in the search row.
+for (const w of [1440, 390, 360]) await run(`zoom bar ${w}`, { viewport: { width: w, height: 900 } }, async page => {
+  await page.load(); const zb = await page.getByTestId('zoom-bar').boundingBox(), sc = await page.getByTestId('scroller').boundingBox()
+  ok(`zoom bar ${w}: not in search row`, zb.y >= (await page.locator('input').boundingBox()).y + (await page.locator('input').boundingBox()).height)
+  ok(`zoom bar ${w}: right-aligned to box, just above it`, Math.abs((zb.x + zb.width) - (sc.x + sc.width)) <= 4 && sc.y - (zb.y + zb.height) >= 0 && sc.y - (zb.y + zb.height) <= 12, [zb, sc])
+  ok(`zoom bar ${w}: search spans full row`, Math.abs((await page.locator('input').boundingBox()).x + (await page.locator('input').boundingBox()).width - (sc.x + sc.width)) <= 4)
+  ok(`zoom bar ${w}: no overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+  await shot(page, `timeline-zoombar-${w}`)
+})
+// Tooltip hover behaviour (pointer): show on hover, stays while moving into tooltip, hides after leaving both, fades.
+await run('tip hover', { viewport: { width: 1440, height: 900 } }, async page => {
+  await page.load('?day=1'); const bar = page.locator('[data-bar]').first(); await bar.hover(); await page.waitForTimeout(250)
+  const tip = page.getByTestId('tip')
+  ok('tip hover: opens on hover', await tip.getAttribute('data-state') === 'open')
+  ok('tip hover: fades (opacity transition ~150ms)', await tip.evaluate(e => /opacity/.test(getComputedStyle(e).transitionProperty) && parseFloat(getComputedStyle(e).transitionDuration) >= 0.1 && parseFloat(getComputedStyle(e).transitionDuration) <= 0.2))
+  const tb = await tip.boundingBox(); await page.mouse.move(tb.x + 20, tb.y + 20, { steps: 4 }); await page.waitForTimeout(400)
+  ok('tip hover: moving into tooltip keeps it open', await tip.count() === 1 && await tip.getAttribute('data-state') === 'open')
+  await page.mouse.move(5, 5); await page.waitForTimeout(60)
+  ok('tip hover: still visible during hide delay', await tip.count() === 1)
+  await page.waitForTimeout(450)
+  ok('tip hover: hidden after pointer leaves bar and tooltip', await page.getByTestId('tip').count() === 0)
+  await bar.hover(); await page.waitForTimeout(200); await page.mouse.move(5, 5); await page.waitForTimeout(500)
+  ok('tip hover: leaving the bar directly hides it', await page.getByTestId('tip').count() === 0)
+  await bar.focus(); await page.waitForTimeout(200); ok('tip hover: keyboard focus opens', await page.getByTestId('tip').getAttribute('data-state') === 'open')
+})
+await run('tip reduced motion', { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }, async page => {
+  await page.load('?day=1'); await page.locator('[data-bar]').first().hover(); await page.waitForTimeout(200)
+  ok('tip reduced motion: no transition', await page.getByTestId('tip').evaluate(e => getComputedStyle(e).transitionProperty === 'none' || parseFloat(getComputedStyle(e).transitionDuration) === 0))
+})
+await run('tip touch', { ...devices['iPhone 13'], viewport: { width: 390, height: 844 } }, async page => {
+  await page.load('?day=1'); await page.locator('[data-bar]').first().tap(); await page.waitForTimeout(300)
+  ok('tip touch: tap opens and stays', await page.getByTestId('tip').getAttribute('data-state') === 'open' && page.url().includes('/timeline'))
+  await page.waitForTimeout(500); ok('tip touch: no hover auto-hide', await page.getByTestId('tip').count() === 1)
+  await page.locator('h1').tap(); await page.waitForTimeout(400); ok('tip touch: tap away closes', await page.getByTestId('tip').count() === 0)
+})
 await b.close(); console.log(rows.join('\n')); console.log(fail ? `\n${fail} failed` : '\nall passed'); process.exit(fail ? 1 : 0)
