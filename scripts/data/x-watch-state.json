@@ -1,8 +1,8 @@
 {
-  "lastRun": "2026-11-04T09:05:00Z",
+  "lastRun": "2026-11-04T13:15:00Z",
   "window": {
-    "from": "2026-11-03T21:10:00Z",
-    "to": "2026-11-04T09:05:00Z"
+    "from": "2026-11-04T09:05:00Z",
+    "to": "2026-11-04T13:15:00Z"
   },
   "queries": [
     "#DistrictV2 (ID OR passport OR joining OR character)",
@@ -51,7 +51,8 @@
       "2117638236810158234": "YumidukaDango character set to Naomi Brooks",
       "2117724749623120275": "TaigaToragami character -> Talia Torres",
       "2117715887340081636": "ScarlettSaiya character -> Skye Thorne",
-      "2117718206798250369": "LindoAbyss character -> Sir Pick A. Lock"
+      "2117718206798250369": "LindoAbyss character -> Sir Pick A. Lock",
+      "2117919821547647482": "renniesaurus character -> Sunny Side (already applied)"
     },
     "examples": {
       "2117055454945869990": "himuimo example post",
