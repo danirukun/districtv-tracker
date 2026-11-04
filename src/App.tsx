@@ -42,7 +42,7 @@ function Card({ p, i, live, featured, className = '' }: { p: P; i: number; live?
   const w = lp.has(p.stream.platform) ? null : watchUrl(p)
   const tag = p.tags?.live[0] ?? p.tags?.general[0]
   const watch = featured && live ? [live, ...(live.also ?? [])].filter(x => /^https:\/\//.test(x.url)) : []
-  return <article data-vtuber={p.vtuber} data-live={featured ? p.vtuber : undefined} className={`passport relative text-white min-w-0 overflow-hidden ${className}`}>
+  return <article data-vtuber={p.vtuber} data-live={featured ? p.vtuber : undefined} className={`passport relative text-white min-w-0 overflow-hidden ${featured ? 'flex flex-col' : ''} ${className}`}>
     <div className="flex items-start justify-between px-3 pt-2.5">
       <span className="pp-logo">DISTRICT<span className="text-white">V</span></span>
       <span className="pp-label text-right leading-tight">No. {String(i + 1).padStart(3, '0')}<br />Welcome to Los Santos</span>
@@ -50,7 +50,7 @@ function Card({ p, i, live, featured, className = '' }: { p: P; i: number; live?
     <div className="grid grid-cols-[88px_1fr] gap-3 px-3 pt-2">
       <div className="pp-photo"><Avatar p={p} size={86}  /></div>
       <dl className="grid grid-cols-1 gap-1.5 text-[13px] min-w-0">
-        <div className="min-w-0"><dt className="pp-label">Name</dt><dd className="font-display font-medium uppercase leading-tight text-[#C9D6FF] break-words">{p.vtuber}{p.character && norm(p.character) !== norm(p.vtuber) && <><br /><span>({p.character})</span></>}</dd></div>
+        <div className="min-w-0"><dt className="pp-label">Name</dt><dd className={`font-display font-medium uppercase leading-tight text-[#C9D6FF] break-words${featured ? ' line-clamp-2' : ''}`} title={featured ? [p.vtuber, p.character].filter(Boolean).join(' ') : undefined}>{p.vtuber}{p.character && norm(p.character) !== norm(p.vtuber) && <><br /><span>({p.character})</span></>}</dd></div>
         <div className="grid grid-cols-2 gap-2"><F k="Affiliation" v={p.group} accent /><F k="Occupation" v={p.role ? p.role + (p.callSign ? ` · ${p.callSign}` : '') : null} /></div>
       </dl>
     </div>
@@ -70,7 +70,7 @@ function Card({ p, i, live, featured, className = '' }: { p: P; i: number; live?
       {p.staff && <span className="px-2 py-1 bg-[#5B8CFF] text-ink font-semibold inline-flex items-center gap-1"><ShieldCheck size={12} weight={W} />{p.staff}</span>}
     </div>
     {tag && <a href={`https://x.com/search?q=${encodeURIComponent(tag)}&f=live`} target="_blank" rel="noreferrer" className="block px-3 pt-2 text-xs text-[#C9D6FF] hover:text-white truncate"><span className="inline-flex items-center gap-1"><Hash size={12} weight={W} />{tag.slice(1)}</span></a>}
-    {(() => { const m = mrz(p, i); return <div className="pp-mrz mt-2.5" aria-hidden style={{ '--n': 44 } as React.CSSProperties}>{m.map((l, j) => <div key={j}>{l}</div>)}</div> })()}
+    {featured && <div className="h-2.5 shrink-0" aria-hidden />}{(() => { const m = mrz(p, i); return <div className={`pp-mrz ${featured ? 'mt-auto' : 'mt-2.5'}`} aria-hidden style={{ '--n': 44 } as React.CSSProperties}>{m.map((l, j) => <div key={j}>{l}</div>)}</div> })()}
   </article>
 }
 
@@ -82,25 +82,10 @@ function useNow() {
 }
 function LiveNow({ ps, live }: { ps: P[]; live: Live }) {
   const on = ps.filter(p => live[p.vtuber]?.status === 'live').sort((a, b) => (live[b.vtuber].viewers ?? 0) - (live[a.vtuber].viewers ?? 0))
-  const rowRef = useRef<HTMLDivElement>(null)
-  // Phones: the row scrolls sideways, so size it to the cards actually in view instead of the tallest card in the list.
-  useEffect(() => {
-    const row = rowRef.current; if (!row) return
-    let raf = 0
-    const fit = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
-      if (getComputedStyle(row).display !== 'flex') { row.style.height = ''; return }
-      const r = row.getBoundingClientRect(); let h = 0
-      for (const c of Array.from(row.children) as HTMLElement[]) { const b = c.getBoundingClientRect(); if (b.right > r.left + 1 && b.left < r.right - 1) h = Math.max(h, b.height) }
-      if (h) row.style.height = `${Math.ceil(h)}px`
-    }) }
-    fit(); row.addEventListener('scroll', fit, { passive: true }); window.addEventListener('resize', fit)
-    const ro = new ResizeObserver(fit); Array.from(row.children).forEach(c => ro.observe(c))
-    return () => { cancelAnimationFrame(raf); row.removeEventListener('scroll', fit); window.removeEventListener('resize', fit); ro.disconnect() }
-  }, [on.length])
   if (!on.length) return null
   return <section data-testid="live-now" aria-labelledby="live-now-h" className="max-w-7xl mx-auto px-4 pt-6">
     <h2 id="live-now-h" className="section-h flex items-baseline gap-2 uppercase">Live now<span data-testid="live-count" className="tabular-nums text-sm tracking-normal text-ink/50">{on.length}</span></h2>
-    <div ref={rowRef} data-testid="live-row" className="mt-3 -mx-4 px-4 flex items-start overflow-y-hidden sm:h-auto! transition-[height] duration-150 motion-reduce:transition-none sm:items-stretch gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 sm:scroll-px-0 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 xl:grid-cols-3">
+    <div data-testid="live-row" className="mt-3 -mx-4 px-4 flex items-stretch gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 sm:scroll-px-0 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 xl:grid-cols-3">
       {on.map(p => <Card key={p.vtuber} p={p} i={ps.indexOf(p)} live={live[p.vtuber]} featured className="snap-start shrink-0 w-[300px] sm:w-auto" />)}
     </div>
   </section>
