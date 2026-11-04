@@ -148,8 +148,11 @@ export default function App({ data, live = {}, liveReady = true }: { data: D | n
   const pages = Math.max(1, Math.ceil(shown.length / PER)), settled = !!data && (!liveOnly || liveReady), cur = settled ? Math.min(page, pages) : page
   const visible = shown.slice((cur - 1) * PER, cur * PER)
   useEffect(() => { const f = () => { setPage(readPage()); setLiveOnly(readLive()) }; addEventListener('popstate', f); return () => removeEventListener('popstate', f) }, [])
-  const first = useRef(true)
-  useEffect(() => { if (first.current) { first.current = false; return } setPage(1); history.replaceState(history.state, '', pageUrl(1, liveOnly)) }, [q, g, pf, roleOnly, occ, liveOnly])
+  // Filter change resets to page 1. Done during render (not in an effect) so the clamp effect below never sees the stale page and writes it back.
+  const fkey = JSON.stringify([q, g, pf, roleOnly, occ, liveOnly]), [prevKey, setPrevKey] = useState(fkey)
+  if (prevKey !== fkey) { setPrevKey(fkey); if (page !== 1) setPage(1) }
+  const resetUrl = useRef(fkey)
+  useEffect(() => { if (resetUrl.current === fkey) return; resetUrl.current = fkey; history.replaceState(history.state, '', pageUrl(1, liveOnly)) }, [fkey, liveOnly])
   useEffect(() => { if (!settled) return; const raw = new URLSearchParams(location.search).get('page'); if (page !== cur || raw !== (cur > 1 ? String(cur) : null)) { setPage(cur); history.replaceState(history.state, '', pageUrl(cur)) } }, [settled, page, cur])
   const go = (n: number) => { const t = Math.min(Math.max(1, n), pages); if (t === cur) return; history.pushState(history.state, '', pageUrl(t)); setPage(t)
     const el = listRef.current?.parentElement; if (el) scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - 8), behavior: 'smooth' }) }
@@ -222,7 +225,7 @@ export default function App({ data, live = {}, liveReady = true }: { data: D | n
         </section>
       </aside>
     </main>
-    <footer className="max-w-7xl mx-auto px-4 pb-8 text-[11px] text-ink/45"><a href="/widget" className="underline">Stream clock for OBS</a> · Fan tracker. Data: <a className="underline" href="https://nijien.miraheze.org/wiki/District_V/Characters/Season_2">NijiEN wiki</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/htmlview">community sheet</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/htmlview">ID card sheet</a> · <a className="underline" data-testid="holodex" href="https://holodex.net" target="_blank" rel="noopener noreferrer">Live data from Holodex</a> {data && <>· scraped {data.meta.scrapedAt.slice(0, 10)}</>}
+    <footer className="max-w-7xl mx-auto px-4 pb-8 text-[11px] text-ink/45"><a href="/widget" className="underline">Stream clock for OBS</a> · <a href="/privacy" className="underline">Privacy</a> · Fan tracker. Data: <a className="underline" href="https://nijien.miraheze.org/wiki/District_V/Characters/Season_2">NijiEN wiki</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/htmlview">community sheet</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/htmlview">ID card sheet</a> · <a className="underline" data-testid="holodex" href="https://holodex.net" target="_blank" rel="noopener noreferrer">Live data from Holodex</a> {data && <>· scraped {data.meta.scrapedAt.slice(0, 10)}</>}
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1"><a href="https://x.com/danirukun" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink"><XLogo size={12} weight={W} />Built by danirukun</a><a href="https://ko-fi.com/danirukun" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink"><Coffee size={12} weight={W} />Support on Ko-fi</a></div></footer>
   </div>
 }
