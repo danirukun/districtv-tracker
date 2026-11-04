@@ -22,7 +22,7 @@
   "channels": "node scripts/resolve-youtube.mjs",
   "test:streams": "node scripts/streams-test.mjs",
   "streams:backfill": "node scripts/streams-backfill.mjs",
-  "test:timeline": "node scripts/streams-test.mjs"
+  "test:timeline": "node scripts/streams-test.mjs && node scripts/timeline-qa.mjs"
  },
  "dependencies": {
   "@phosphor-icons/react": "^2.1.10",

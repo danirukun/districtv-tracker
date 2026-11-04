@@ -1,7 +1,7 @@
 import type React from 'react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type Data from './data/districtv.json'
-import { TwitchLogo, YoutubeLogo, XLogo, ArrowSquareOut, Coffee, ShieldCheck, IdentificationCard, Hash, Broadcast, Airplane, Play, MagnifyingGlass, XCircle, CircleNotch, CaretLeft, CaretRight, Clock } from '@phosphor-icons/react'
+import { TwitchLogo, YoutubeLogo, XLogo, ArrowSquareOut, Coffee, ShieldCheck, IdentificationCard, Hash, Broadcast, Airplane, Play, MagnifyingGlass, XCircle, CircleNotch, CaretLeft, CaretRight, Clock, ChartBarHorizontal } from '@phosphor-icons/react'
 const W = 'bold' as const
 const PlatIcon = ({ p, size = 14 }: { p: string; size?: number }) => p === 'Twitch' ? <TwitchLogo size={size} weight="fill" /> : p === 'YouTube' ? <YoutubeLogo size={size} weight="fill" /> : <Broadcast size={size} weight={W} />
 export type D = typeof Data
@@ -80,7 +80,7 @@ function Status() {
   const s = Math.floor((+START - now) / 1000), d = Math.floor(s / 86400)
   return <time dateTime={START.toISOString()} data-testid="countdown" className="tabular-nums not-italic">{d}d {pad(Math.floor(s / 3600) % 24)}:{pad(Math.floor(s / 60) % 60)}:{pad(s % 60)}</time>
 }
-function ChipScroller({ children, label }: { children: ReactNode; label: string }) {
+export function ChipScroller({ children, label }: { children: ReactNode; label: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const [edge, setEdge] = useState({ l: false, r: false })
   const update = () => { const el = ref.current; if (!el) return; const l = el.scrollLeft > 2, r = el.scrollLeft + el.clientWidth < el.scrollWidth - 2; setEdge(e => e.l === l && e.r === r ? e : { l, r }) }
@@ -115,6 +115,21 @@ function Pager({ cur, pages, total, go }: { cur: number; pages: number; total: n
   </nav>
 }
 
+export const chip = (on: boolean) => `px-2.5 py-1 text-xs font-display font-medium whitespace-nowrap ${on ? 'bg-cyan text-ink outline-chip' : 'bg-ink/5 hover:bg-ink/10'}`
+export function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
+  return <label className="relative flex-1 min-w-0"><MagnifyingGlass size={16} weight={W} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink/50 pointer-events-none" /><input value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} className="w-full bg-white pl-9 pr-3 py-2 text-sm outline-none focus:ring-2 ring-cyan" /></label>
+}
+export function SiteNav({ sub = 'Fan tracker / VTuber GTA RP' }: { sub?: string }) {
+  const here = location.pathname.replace(/\/$/, '')
+  const link = (href: string) => `inline-flex items-center gap-1.5 shrink-0 hover:text-ink ${here === href ? 'text-ink' : 'text-tower'}`
+  return <nav className="border-b-2 border-tower/15"><div className="max-w-7xl mx-auto px-4 h-10 flex items-center justify-between gap-4 label text-ink/70">
+    <a href="/" className="text-tower hover:text-ink truncate">District V Season 2<span className="hidden sm:inline text-ink/50"> / {sub}</span></a>
+    <div className="flex items-center gap-4 shrink-0">
+      <a href="/timeline" aria-current={here === '/timeline' ? 'page' : undefined} className={link('/timeline')}><ChartBarHorizontal weight="bold" size={14} />Timeline</a>
+      <a href="/widget" className={link('/widget')}><Clock weight="bold" size={14} />Stream clock</a>
+    </div>
+  </div></nav>
+}
 export default function App({ data, live = {}, liveReady = true }: { data: D | null; live?: Live; liveReady?: boolean }) {
   const ps = (data?.participants ?? []) as P[]
   const [q, setQ] = useState(''), [g, setG] = useState('All'), [pf, setPf] = useState('All'), [roleOnly, setRoleOnly] = useState(false), [occ, setOcc] = useState('All'), [liveOnly, setLiveOnly] = useState(readLive)
@@ -139,14 +154,10 @@ export default function App({ data, live = {}, liveReady = true }: { data: D | n
   const go = (n: number) => { const t = Math.min(Math.max(1, n), pages); if (t === cur) return; history.pushState(history.state, '', pageUrl(t)); setPage(t)
     const el = listRef.current?.parentElement; if (el) scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - 8), behavior: 'smooth' }) }
   const count = (o: Parameters<typeof match>[1]) => ps.filter(p => match(p, o)).length
-  const chip = (on: boolean) => `px-2.5 py-1 text-xs font-display font-medium whitespace-nowrap ${on ? 'bg-cyan text-ink outline-chip' : 'bg-ink/5 hover:bg-ink/10'}`
 
   return <div className="min-h-screen">
     <header className="paper relative text-ink">
-      <nav className="border-b-2 border-tower/15"><div className="max-w-7xl mx-auto px-4 h-10 flex items-center justify-between gap-4 label text-ink/70">
-        <a href="/" className="text-tower hover:text-ink truncate">District V Season 2<span className="hidden sm:inline text-ink/50"> / Fan tracker / VTuber GTA RP</span></a>
-        <a href="/widget" className="inline-flex items-center gap-1.5 shrink-0 text-tower hover:text-ink"><Clock weight="bold" size={14} />Stream clock</a>
-      </div></nav>
+      <SiteNav />
       <div className="max-w-7xl mx-auto px-4 py-8 md:py-10 grid md:grid-cols-[1fr_auto] gap-5 items-center">
         <h1><img src="/logo-art.jpg" alt="District V" className="logo-crop w-full max-w-[620px] [mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_75%)]" /><span className="sr-only">District V Season 2</span></h1>
         <dl className="grid grid-cols-3 bg-white outline-card text-xs md:text-sm">
@@ -159,7 +170,7 @@ export default function App({ data, live = {}, liveReady = true }: { data: D | n
       <section className="min-w-0">
         <div className="sticky top-0 z-30 bg-paper py-3 isolate space-y-2 border-b border-ink/10">
           <div className="flex gap-2 items-center">
-            <label className="relative flex-1 min-w-0"><MagnifyingGlass size={16} weight={W} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink/50 pointer-events-none" /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Find a VTuber, character or role" className="w-full bg-white pl-9 pr-3 py-2 text-sm outline-none focus:ring-2 ring-cyan" /></label>
+            <SearchBox value={q} onChange={setQ} placeholder="Find a VTuber, character or role" />
             <span data-testid="shown" data-count={shown.length} className="text-xs font-display whitespace-nowrap"><b className="text-tower">{shown.length}</b> shown</span>
           </div>
           <ChipScroller label="platforms">
