@@ -8,11 +8,13 @@ const { meta, participants } = JSON.parse(fs.readFileSync('src/data/districtv.js
 const q = v => v == null ? 'NULL' : typeof v === 'number' ? String(v) : `'${String(v).replace(/'/g, "''")}'`
 const j = v => v == null ? 'NULL' : q(JSON.stringify(v))
 const slug = s => s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'p'
-const seen = new Set(), out = ['DELETE FROM hashtags;', 'DELETE FROM participants;']
+const yt = fs.existsSync('scripts/data/youtube-channels.json') ? JSON.parse(fs.readFileSync('scripts/data/youtube-channels.json', 'utf8')).channels : {} // npm run channels
+const seen = new Set(), out = [fs.readFileSync('migrations/0002_channels.sql', 'utf8').replace(/--[^\n]*/g, '').replace(/\s+/g, ' ').trim(), 'DELETE FROM channels;', 'DELETE FROM hashtags;', 'DELETE FROM participants;']
 for (const p of participants) {
   let id = p.avatar?.match(/\/avatars\/(.+)\.webp/)?.[1] ?? slug(p.vtuber); while (seen.has(id)) id += '-2'; seen.add(id)
   const prov = Object.fromEntries(['groupSource', 'roleSource', 'characterSource'].filter(k => k in p).map(k => [k, p[k]]))
   out.push(`INSERT INTO participants (id,vtuber,character,x,group_name,role,call_sign,reference,staff,avatar,id_tweet,stream,alt_stream,platforms,avatar_source,sources,conflicts,provenance,has_tags) VALUES (${[q(id), q(p.vtuber), q(p.character), q(p.x), q(p.group), q(p.role), q(p.callSign), q(p.reference), q(p.staff), q(p.avatar), q(p.idTweet), j(p.stream), j(p.altStream), j(p.platforms), j(p.avatarSource), j(p.sources), j(p.conflicts), Object.keys(prov).length ? j(prov) : 'NULL', p.tags ? 1 : 0].join(',')});`)
+  if (yt[id]) out.push(`INSERT INTO channels VALUES (${q(id)},'YouTube',${q(yt[id].channelId)},${q(yt[id].via)});`)
   for (const [kind, tags] of Object.entries(p.tags ?? {})) tags.forEach((t, i) => out.push(`INSERT INTO hashtags VALUES (${q(id)},${q(kind)},${q(t)},${i});`))
 }
 out.push(`INSERT OR REPLACE INTO meta VALUES ('meta',${j(meta)});`, `INSERT OR REPLACE INTO meta VALUES ('version',${q(new Date().toISOString())});`)

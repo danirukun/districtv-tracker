@@ -1,0 +1,564 @@
+{
+ "channels": {
+  "akira-kitsui": {
+   "channelId": "UCcpgDsHDYHO1UyfpwjyNx1g",
+   "via": "search-exact",
+   "label": "Kiichan Ch. 狐井アキラ",
+   "url": null
+  },
+  "altus-zendoji": {
+   "channelId": "UCpxGLLkVwa2Q86w5Brok33g",
+   "via": "search-exact",
+   "label": "Altus Zendoji【FIRST STAGE PRODUCTION EN】",
+   "url": null
+  },
+  "andreia-herz": {
+   "channelId": "UCf1Lqn0k2UN-IAS9V81aXhQ",
+   "via": "search-exact",
+   "label": "Andreia Herz",
+   "url": null
+  },
+  "ashkariel": {
+   "channelId": "UCyJPVXNqCOm5jHaneVwde_A",
+   "via": "search-exact",
+   "label": "Ashkariel【FIRST STAGE PRODUCTION EN】",
+   "url": null
+  },
+  "auteru": {
+   "channelId": "UCYVBRtTp9YAueZGe_HDu_PQ",
+   "via": "search-exact",
+   "label": "Auteru",
+   "url": null
+  },
+  "azeria": {
+   "channelId": "UCnM5_YD6lo7_h15wwgHO-wg",
+   "via": "search-exact",
+   "label": "Azeria",
+   "url": null
+  },
+  "bima-bayusena": {
+   "channelId": "UC-fyBdgoxN1VumuKcIB2bGg",
+   "via": "search-exact",
+   "label": "Bima Bayusena【PANDAVVA】",
+   "url": null
+  },
+  "bluebell": {
+   "channelId": "UCjzH42Z3aiRxY6SBP_MeihA",
+   "via": "search-exact",
+   "label": "Bluebell Ch.",
+   "url": null
+  },
+  "cela-vann-ridian": {
+   "channelId": "UCsjRqYxiTIhsQgDdFm9Ks6g",
+   "via": "page",
+   "label": "https://www.youtube.com/@Cela_vR",
+   "url": "https://www.youtube.com/@Cela_vR"
+  },
+  "claude-clawmark": {
+   "channelId": "UCdh-YF2gTzqDNu0VU9lwPPw",
+   "via": "search-exact",
+   "label": "Claude Clawmark 【NIJISANJI EN】",
+   "url": null
+  },
+  "daipan": {
+   "channelId": "UCliFU-gq52KwewnWaka0hAw",
+   "via": "page",
+   "label": "youtube.com/@daipanchan",
+   "url": "https://www.youtube.com/@daipanchan"
+  },
+  "derem-kado": {
+   "channelId": "UCMzVa7B8UEdrvUGsPmSgyjA",
+   "via": "search-exact",
+   "label": "Derem Kado - にじさんじ / NIJISANJI",
+   "url": null
+  },
+  "dubstep": {
+   "channelId": "UC_vDF8pbCIR8gaAxXAAH7Og",
+   "via": "search-exact",
+   "label": "DubsteP / ダブステップ【IZIGENIA】",
+   "url": null
+  },
+  "elira-pendora": {
+   "channelId": "UCIeSUTOTkF9Hs7q3SGcO-Ow",
+   "via": "search-exact",
+   "label": "Elira Pendora 【NIJISANJI EN】",
+   "url": null
+  },
+  "elvara-throne-rozalia": {
+   "channelId": "UCAF2eDrqFRadsGVZJWptWuw",
+   "via": "search-exact",
+   "label": "Elvara Throne Rozalia【IZIGENIA】",
+   "url": null
+  },
+  "elyzaeve": {
+   "channelId": "UCNKf15eqoAhxJ6CalqgVSCA",
+   "via": "page",
+   "label": "youtube.com/@Elyza_EVE",
+   "url": "https://www.youtube.com/@Elyza_EVE"
+  },
+  "eru-erudite": {
+   "channelId": "UCaDMGSRik6oXYe4ZuI73Odw",
+   "via": "search-exact",
+   "label": "Eru Erudite 【Aegis-Link】",
+   "url": null
+  },
+  "finana-ryugu": {
+   "channelId": "UCu-J8uIXuLZh16gG-cT1naw",
+   "via": "search-exact",
+   "label": "Finana Ryugu 【NIJISANJI EN】",
+   "url": null
+  },
+  "fuwatoki-hamuko": {
+   "channelId": "UC6b58H3ckuGHHY7fqHMqcMw",
+   "via": "page",
+   "label": "youtube.com/@fuwatokihamuko",
+   "url": "https://www.youtube.com/@fuwatokihamuko"
+  },
+  "hana-macchia": {
+   "channelId": "UCpJtk0myFr5WnyfsmnInP-w",
+   "via": "search-exact",
+   "label": "Hana Macchia Ch.【NIJISANJI・にじさんじ】",
+   "url": null
+  },
+  "hyouma-kohaku": {
+   "channelId": "UCQ3s_kQYf3PuqOKu90HrIqw",
+   "via": "search-exact",
+   "label": "Kohaku Hyouma",
+   "url": null
+  },
+  "jellydoughnut": {
+   "channelId": "UCjX2SX4e9pdifgm67e6MiFw",
+   "via": "search-exact",
+   "label": "jellydoughnut",
+   "url": null
+  },
+  "juno-umezono": {
+   "channelId": "UCRJV_1aV4aZjFAEUn6o5arw",
+   "via": "search-exact",
+   "label": "Juno Umezono【VSPO! EN】",
+   "url": null
+  },
+  "jurard-t-rexford": {
+   "channelId": "UCTVSOgYuSWmNAt-lnJPkEEw",
+   "via": "search-exact",
+   "label": "Jurard T Rexford Ch. HOLOSTARS-EN",
+   "url": null
+  },
+  "kaheru": {
+   "channelId": "UCIoRFfQdwgErIokdU4Zb-Sg",
+   "via": "search-exact",
+   "label": "Kaheru Ch. カヘルチャンネル",
+   "url": null
+  },
+  "keyzmi-heart": {
+   "channelId": "UCryqq4sSOgSUerhnTY67j1w",
+   "via": "page",
+   "label": "youtube.com/@keyzmi",
+   "url": "https://www.youtube.com/@keyzmi"
+  },
+  "kumaira": {
+   "channelId": "UCHc1_Etn400BLCdpMKeBrVw",
+   "via": "page",
+   "label": "youtube.com/@Kumaira_vt",
+   "url": "https://www.youtube.com/@Kumaira_vt"
+  },
+  "kyuru-rin": {
+   "channelId": "UCRxQ9A9Rjww_wLUrRyQKb0g",
+   "via": "search-exact",
+   "label": "Kyuru Rin【Aegis-Link】",
+   "url": null
+  },
+  "lan-philia": {
+   "channelId": "UC1Z_ZyF860JM9ZrhqswGUvw",
+   "via": "search-exact",
+   "label": "Lan Philia 【Aegis-Link】",
+   "url": null
+  },
+  "leia-memoria": {
+   "channelId": "UCmlTW8eB-RBrp-EyXs_HLrA",
+   "via": "page",
+   "label": "youtube.com/@leiamemoria",
+   "url": "https://www.youtube.com/@leiamemoria"
+  },
+  "leo-kuga": {
+   "channelId": "UCmpEFsiD67ZOjn2CCJoo1mw",
+   "via": "search-exact",
+   "label": "Leo Kuga / 久我レオ",
+   "url": null
+  },
+  "liron-lockheart": {
+   "channelId": "UCh1BGjlKPa0BJqmeZerVrpA",
+   "via": "page",
+   "label": "youtube.com/@LironLockheart_FSP",
+   "url": "https://www.youtube.com/@LironLockheart_FSP"
+  },
+  "luca-kaneshiro": {
+   "channelId": "UC7Gb7Uawe20QyFibhLl1lzA",
+   "via": "search-exact",
+   "label": "Luca Kaneshiro【NIJISANJI EN】",
+   "url": null
+  },
+  "lykolianna": {
+   "channelId": "UC1nhjH-Jrh7GH9y0Fma-dGw",
+   "via": "search-exact",
+   "label": "Lyko Lianna Ch.【V4Mirai】",
+   "url": null
+  },
+  "mima-meidou": {
+   "channelId": "UC3JRt2RULgvUVuj3PJIobeQ",
+   "via": "page",
+   "label": "https://www.youtube.com/@mimameidou",
+   "url": "https://www.youtube.com/@mimameidou"
+  },
+  "mintmai": {
+   "channelId": "UCBf6i-nsEfzOaVUvM3G8q4g",
+   "via": "search-exact",
+   "label": "Mintmai",
+   "url": null
+  },
+  "mugu": {
+   "channelId": "UCD6SvR9yfqNYilwhzI4rztw",
+   "via": "page",
+   "label": "youtube.com/@MukuMamai",
+   "url": "https://www.youtube.com/@MukuMamai"
+  },
+  "namiji-freesia-ch": {
+   "channelId": "UC2gPbOjo_NM2QeroArW8Yeg",
+   "via": "search-exact",
+   "label": "Namiji Freesia Ch. ナミジ・フリージア【novamore】",
+   "url": null
+  },
+  "nana-asteria": {
+   "channelId": "UCJwnGUjoniJA3It-P2snc-A",
+   "via": "search-exact",
+   "label": "Nana Asteria Ch. アステリアなな",
+   "url": null
+  },
+  "nayuta-umbrage": {
+   "channelId": "UCkN17JBEg63-17srUnyfWaA",
+   "via": "search-exact",
+   "label": "Nayuta Umbrage【FIRST STAGE PRODUCTION EN】",
+   "url": null
+  },
+  "nen-tsurugi": {
+   "channelId": "UCNUS0XshN1Tf7iLdd0MpPAg",
+   "via": "search-exact",
+   "label": "Nen Ch. 弦稀ネン",
+   "url": null
+  },
+  "nyra-nightclaw": {
+   "channelId": "UCwb3FyYsmbtA9SvWLTNUpBA",
+   "via": "search-exact",
+   "label": "Nyra Nightclaw【IZIGENIA】",
+   "url": null
+  },
+  "octavio": {
+   "channelId": "UCLk1hcmxg8rJ3Nm1_GvxTRA",
+   "via": "search-exact",
+   "label": "Octavio Ch. HOLOSTARS-EN",
+   "url": null
+  },
+  "ophie-ouroboros": {
+   "channelId": "UCltYCc7apd8v8tnmWudfobg",
+   "via": "search-exact",
+   "label": "Ophie Ouroboros",
+   "url": null
+  },
+  "otoharu-riyo": {
+   "channelId": "UCiteZBimkFQFm7C152YVqCA",
+   "via": "page",
+   "label": "https://www.youtube.com/@otoharuriyo",
+   "url": "https://www.youtube.com/@otoharuriyo"
+  },
+  "paige-terner": {
+   "channelId": "UCPet_g252gdu3R_jg4VP_ZQ",
+   "via": "search-exact",
+   "label": "Paige Terner Ch. 【V4Mirai】",
+   "url": null
+  },
+  "pan": {
+   "channelId": "UCJjjeqEYMSzdsKt6vJ78WVw",
+   "via": "search-exact",
+   "label": "Pan VTuber パン",
+   "url": null
+  },
+  "paxypop": {
+   "channelId": "UCkOMnCBNot9eY8axD3b8gIQ",
+   "via": "page",
+   "label": "youtube.com/@PaxyPop",
+   "url": "https://www.youtube.com/@PaxyPop"
+  },
+  "phreid": {
+   "channelId": "UCEYQbwiVvSDCDOH9lZIs_fw",
+   "via": "search-exact",
+   "label": "Phreid",
+   "url": null
+  },
+  "rai-galilei": {
+   "channelId": "UC8Snw5i4eOJXEQqURAK17hQ",
+   "via": "search-exact",
+   "label": "Rai Galilei【NIJISANJI / にじさんじ】",
+   "url": null
+  },
+  "raian-valerius": {
+   "channelId": "UC4WsLE_xdrnd05D05Go9oXw",
+   "via": "search-exact",
+   "label": "Raian Valerius Ch.",
+   "url": null
+  },
+  "renneedhealing": {
+   "channelId": "UCiRT23TiAvcQ5RlyOcu6Z8A",
+   "via": "search-exact",
+   "label": "Renneedhealing",
+   "url": null
+  },
+  "ricky": {
+   "channelId": "UCqf2ItQuZIUpF9h27cqTSCA",
+   "via": "search-exact",
+   "label": "Ricky",
+   "url": null
+  },
+  "rihsuri": {
+   "channelId": "UCWZZOQzC6dL8vFI3nWTDkJg",
+   "via": "url",
+   "label": "youtube.com/channel/UCWZZOQzC6dL8vFI3nWTDkJg",
+   "url": "https://www.youtube.com/channel/UCWZZOQzC6dL8vFI3nWTDkJg"
+  },
+  "riko-solari": {
+   "channelId": "UC7Xglp1fske9zmRe7Oj8YyA",
+   "via": "page",
+   "label": "https://www.youtube.com/@rikosolari",
+   "url": "https://www.youtube.com/@rikosolari"
+  },
+  "rina-astera": {
+   "channelId": "UCPltQXIgQaD5mVkAIrO_dSA",
+   "via": "page",
+   "label": "youtube.com/@RinaAstera",
+   "url": "https://www.youtube.com/@RinaAstera"
+  },
+  "rosco-graves": {
+   "channelId": "UCsQqk4cn8pljUeadYbUVgyg",
+   "via": "search-exact",
+   "label": "Rosco Graves【FIRST STAGE PRODUCTION EN】",
+   "url": null
+  },
+  "rua-sakuraha": {
+   "channelId": "UCpd_39_0yknTfwzC00NByCA",
+   "via": "page",
+   "label": "https://www.youtube.com/@sakuraharua",
+   "url": "https://www.youtube.com/@sakuraharua"
+  },
+  "ruridori-kafka": {
+   "channelId": "UC3oBWCwi2UtckYvMbtIOWVA",
+   "via": "search-exact",
+   "label": "Ruridori Kafka / 璃鳥歌深【IZIGENIA】",
+   "url": null
+  },
+  "ryu-hari": {
+   "channelId": "UClS6k3w1sPwlVFqK3-yID5A",
+   "via": "page",
+   "label": "youtube.com/@RyuHari",
+   "url": "https://www.youtube.com/@RyuHari"
+  },
+  "sadewa-sagara": {
+   "channelId": "UCTyzuXqhHQN2BMnFJKPWphA",
+   "via": "search-exact",
+   "label": "Sadewa Sagara【PANDAVVA】",
+   "url": null
+  },
+  "saiken-m-d": {
+   "channelId": "UCSgXSWbvXaGJtWJyJnkggIA",
+   "via": "search-exact",
+   "label": "saiken, M.D.",
+   "url": null
+  },
+  "saki-mojika": {
+   "channelId": "UCcd63VBmNSJvaRxEqKIO7cA",
+   "via": "page",
+   "label": "https://www.youtube.com/@sakimojika",
+   "url": "https://www.youtube.com/@sakimojika"
+  },
+  "sanpaku": {
+   "channelId": "UCQl8t0jnREmlUpGZfnbHlLw",
+   "via": "page",
+   "label": "m.youtube.com/@sanpakuYT",
+   "url": "https://m.youtube.com/@sanpakuYT"
+  },
+  "scapagoat": {
+   "channelId": "UCn5FbG_nnJD_Qic7xDf4KxQ",
+   "via": "search-exact",
+   "label": "Scapagoat",
+   "url": null
+  },
+  "sclimbo": {
+   "channelId": "UCczdHEdQRKIz-6MxZiJcv-Q",
+   "via": "search-exact",
+   "label": "Sclimbo【SVA】",
+   "url": null
+  },
+  "sedric-alfiere": {
+   "channelId": "UC4ROXPtqFQ9SwH0umadkm3w",
+   "via": "search-exact",
+   "label": "Sedric Alfiere【IZIGENIA】",
+   "url": null
+  },
+  "seible": {
+   "channelId": "UCCugV2RWXqJMjVVQl_Yh4TQ",
+   "via": "search-exact",
+   "label": "Seible【NIJISANJI EN】",
+   "url": null
+  },
+  "shao-an": {
+   "channelId": "UCTNH2qG40u2KMe4MvMgaXVA",
+   "via": "search-exact",
+   "label": "SHAO AN【IZIGENIA】",
+   "url": null
+  },
+  "shu-yamino": {
+   "channelId": "UCG0rzBZV_QMP4MtWg6IjhEA",
+   "via": "search-exact",
+   "label": "Shu Yamino【NIJISANJI EN】",
+   "url": null
+  },
+  "shun-nightsong": {
+   "channelId": "UCioI0XCPPlHQyi8XipF54FQ",
+   "via": "search-exact",
+   "label": "Shun Nightsong",
+   "url": null
+  },
+  "sinister-doodle": {
+   "channelId": "UCN6AnA1Ba564oPiN-ltV9HA",
+   "via": "page",
+   "label": "youtube.com/@sinisterdoodle",
+   "url": "https://www.youtube.com/@sinisterdoodle"
+  },
+  "sugi-aoki": {
+   "channelId": "UC4qWG-4KIXShfWY07yuiIAQ",
+   "via": "search-exact",
+   "label": "Sugi Aoki Ch. 杉青木",
+   "url": null
+  },
+  "symbxl": {
+   "channelId": "UCPUx1cgCjM5Rcq-MEQKA8-A",
+   "via": "search-exact",
+   "label": "symbxl",
+   "url": null
+  },
+  "taiga-toragami": {
+   "channelId": "UCiBMH1d7ew_3bi2A_zZGsmw",
+   "via": "search-exact",
+   "label": "Taiga Toragami Ch. ChromaSHIFT",
+   "url": null
+  },
+  "tomoya": {
+   "channelId": "UCrJWs9LeZ0LcnHfRxi8OKPQ",
+   "via": "search-exact",
+   "label": "Tomoya Ch.",
+   "url": null
+  },
+  "triggerphish": {
+   "channelId": "UC9iiZCKQ9jnIM7zZ_mRX_cg",
+   "via": "search-exact",
+   "label": "TRiGGERPHiSH【Aegis-Link】",
+   "url": null
+  },
+  "uki-violeta": {
+   "channelId": "UChJ5FTsHOu72_5OVx0rvsvQ",
+   "via": "page",
+   "label": "youtube.com/@ukivioleta",
+   "url": "https://www.youtube.com/@ukivioleta"
+  },
+  "vantacrow-bringer": {
+   "channelId": "UCpYf6C9QsP_BRf97vLuXlIA",
+   "via": "search-exact",
+   "label": "Vantacrow Bringer 【NIJISANJI EN】",
+   "url": null
+  },
+  "vezalius-bandage": {
+   "channelId": "UCK9l6rTwU3hiSZijIMq51Gw",
+   "via": "page",
+   "label": "youtube.com/@VezaliusBandage",
+   "url": "https://www.youtube.com/@VezaliusBandage"
+  },
+  "vox-akuma": {
+   "channelId": "UCckdfYDGrjojJM28n5SHYrA",
+   "via": "search-exact",
+   "label": "Vox Akuma【NIJISANJI EN】",
+   "url": null
+  },
+  "xander": {
+   "channelId": "UCwITcW4cskLmp-zLv55897w",
+   "via": "search-exact",
+   "label": "XANDER Ch",
+   "url": null
+  },
+  "yoto": {
+   "channelId": "UCi2IRVADWRCkrZdAPwEw_dg",
+   "via": "search-exact",
+   "label": "Yoto 夜都 | JP Vtuber",
+   "url": null
+  },
+  "yu-q-wilson": {
+   "channelId": "UCKpKC3M5fkcEvtOr06dmYlA",
+   "via": "search-exact",
+   "label": "Yu Q. Wilson 【NIJISANJI EN】",
+   "url": null
+  },
+  "yumiduka-dango": {
+   "channelId": "UCUxZV_hTZIaz87wrkDcd8YQ",
+   "via": "search-exact",
+   "label": "Yumiduka Dango 弓塚だんご",
+   "url": null
+  },
+  "yura-rikudou": {
+   "channelId": "UC0ZTVxCHkZanT5dnP2FZD4Q",
+   "via": "search-exact",
+   "label": "Yura Rikudou / 六道ユラ",
+   "url": null
+  },
+  "yuu-ch": {
+   "channelId": "UCnNLZWjl4GvVF4s8zBT9_kA",
+   "via": "search-exact",
+   "label": "Yuu Ch. 絢世ユウ 【Phase Connect】",
+   "url": null
+  },
+  "zombabee": {
+   "channelId": "UCalKghE9e7a0hsxpuLjeqnw",
+   "via": "page",
+   "label": "youtube.com/@Thezombabee",
+   "url": "https://www.youtube.com/@Thezombabee"
+  }
+ },
+ "unresolved": [
+  {
+   "id": "b-b-muamua",
+   "vtuber": "B.B. -MuaMua",
+   "label": "B.B. -MuaMua / べべ もあもあ【IZIGENIA】",
+   "url": null
+  },
+  {
+   "id": "eris-suzukami",
+   "vtuber": "Eris Suzukami",
+   "label": "Eris Suzukami 【VSPO! EN】",
+   "url": null
+  },
+  {
+   "id": "jira-jisaki",
+   "vtuber": "Jira Jisaki",
+   "label": "Jira Jisaki 【VSPO! EN】",
+   "url": null
+  },
+  {
+   "id": "remia-aotsuki",
+   "vtuber": "Remia Aotsuki",
+   "label": "Remia Aotsuki 【VSPO! EN】",
+   "url": null
+  },
+  {
+   "id": "sakino-airi",
+   "vtuber": "Sakino Airi (咲乃愛莉)",
+   "label": "Sakino Airi / 咲乃愛莉",
+   "url": null
+  }
+ ]
+}

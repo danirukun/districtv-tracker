@@ -17,7 +17,9 @@
   "check:avatars": "node scripts/check-avatars.mjs",
   "avatars": "node scripts/fetch-avatars.mjs",
   "test:widget": "node scripts/widget-qa.mjs",
-  "test:pagination": "node scripts/pagination-qa.mjs"
+  "test:pagination": "node scripts/pagination-qa.mjs",
+  "test:live": "node scripts/live-qa.mjs",
+  "channels": "node scripts/resolve-youtube.mjs"
  },
  "dependencies": {
   "@phosphor-icons/react": "^2.1.10",

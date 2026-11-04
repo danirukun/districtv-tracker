@@ -6,6 +6,10 @@ const W = 'bold' as const
 const PlatIcon = ({ p, size = 14 }: { p: string; size?: number }) => p === 'Twitch' ? <TwitchLogo size={size} weight="fill" /> : p === 'YouTube' ? <YoutubeLogo size={size} weight="fill" /> : <Broadcast size={size} weight={W} />
 export type D = typeof Data
 type P = D['participants'][number]
+export type LiveInfo = { platform: string; status: 'live' | 'upcoming'; title?: string; url: string; viewers?: number | null; start?: string | null }
+export type Live = Record<string, LiveInfo>
+const readLive = () => new URLSearchParams(location.search).get('live') === '1'
+const fmtViewers = (n: number) => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n)
 const START = new Date('2026-11-03T23:00:00Z'), END = new Date('2026-11-15T23:59:59Z') // boarding pass: 03 Nov 3PM PST / 04 Nov 8AM JST; passport expiry 14–15 Nov
 const NONE = 'Unaffiliated'
 // Normalise for matching: case, accents, 【tags】, "EN"/"ID"/"JP" branch suffixes, punctuation
@@ -34,7 +38,7 @@ function F({ k, v, accent }: { k: string; v: string | null; accent?: boolean }) 
   if (!v) return null
   return <div className="min-w-0"><dt className="pp-label">{k}</dt><dd className={`truncate font-display font-bold uppercase ${accent ? 'text-[#5B8CFF]' : 'text-white'}`}>{v}</dd></div>
 }
-function Card({ p, i }: { p: P; i: number }) {
+function Card({ p, i, live }: { p: P; i: number; live?: LiveInfo }) {
   const w = watchUrl(p)
   const tag = p.tags?.live[0] ?? p.tags?.general[0]
   return <article data-vtuber={p.vtuber} className="passport relative text-white min-w-0 overflow-hidden">
@@ -50,6 +54,7 @@ function Card({ p, i }: { p: P; i: number }) {
       </dl>
     </div>
     <div className="flex flex-wrap gap-1.5 px-3 pt-2.5 text-xs whitespace-nowrap">
+      {live && <a href={live.url} target="_blank" rel="noreferrer" data-testid="live-badge" title={live.title} className="live-badge px-2 py-1 font-semibold inline-flex items-center gap-1 bg-[#FF0033] text-white"><Broadcast size={12} weight="fill" />Live{live.viewers ? <span className="tabular-nums opacity-80">{fmtViewers(live.viewers)}</span> : null}<ArrowSquareOut size={12} weight={W} /></a>}
       {w ? <a href={w} target="_blank" rel="noreferrer" className={`${plat[p.stream.platform]} px-2 py-1 font-semibold inline-flex items-center gap-1`} title={p.stream.linkSource}><PlatIcon p={p.stream.platform} /> Watch on {p.stream.platform} <ArrowSquareOut size={12} weight={W} /></a>
         : null}
       {p.altStream && <a href={p.altStream.url} target="_blank" rel="noreferrer" className={`${plat[p.altStream.platform]} px-2 py-1 font-semibold inline-flex items-center gap-1`} aria-label={`Also on ${p.altStream.platform}`}><PlatIcon p={p.altStream.platform} /></a>}
@@ -91,7 +96,7 @@ function ChipScroller({ children, label }: { children: ReactNode; label: string 
 
 const PER = 48
 const readPage = () => { const n = parseInt(new URLSearchParams(location.search).get('page') ?? '1', 10); return Number.isFinite(n) && n > 0 ? n : 1 }
-const pageUrl = (n: number) => { const u = new URL(location.href); if (n > 1) u.searchParams.set('page', String(n)); else u.searchParams.delete('page'); return u.pathname + u.search + u.hash }
+const pageUrl = (n: number, lv?: boolean) => { const u = new URL(location.href); if (lv !== undefined) { if (lv) u.searchParams.set('live', '1'); else u.searchParams.delete('live') } if (n > 1) u.searchParams.set('page', String(n)); else u.searchParams.delete('page'); return u.pathname + u.search + u.hash }
 const pageList = (cur: number, n: number): (number | null)[] => {
   const s = new Set([1, n, cur - 1, cur, cur + 1].filter(x => x >= 1 && x <= n)); if (cur <= 3) [2, 3, 4].forEach(x => x <= n && s.add(x)); if (cur >= n - 2) [n - 3, n - 2, n - 1].forEach(x => x >= 1 && s.add(x))
   const a = [...s].sort((x, y) => x - y); return a.flatMap((x, i) => i && x - a[i - 1] > 1 ? [null, x] : [x])
@@ -110,16 +115,16 @@ function Pager({ cur, pages, total, go }: { cur: number; pages: number; total: n
   </nav>
 }
 
-export default function App({ data }: { data: D | null }) {
+export default function App({ data, live = {} }: { data: D | null; live?: Live }) {
   const ps = (data?.participants ?? []) as P[]
-  const [q, setQ] = useState(''), [g, setG] = useState('All'), [pf, setPf] = useState('All'), [roleOnly, setRoleOnly] = useState(false), [occ, setOcc] = useState('All')
+  const [q, setQ] = useState(''), [g, setG] = useState('All'), [pf, setPf] = useState('All'), [roleOnly, setRoleOnly] = useState(false), [occ, setOcc] = useState('All'), [liveOnly, setLiveOnly] = useState(readLive)
   const groups = useMemo(() => Object.entries(ps.reduce((a, p) => (a[grp(p)] = (a[grp(p)] ?? 0) + 1, a), {} as Record<string, number>)).sort((a, b) => a[0] === NONE ? 1 : b[0] === NONE ? -1 : b[1] - a[1]), [ps])
   const plats = useMemo(() => Object.entries(ps.reduce((a, p) => (a[p.stream.platform] = (a[p.stream.platform] ?? 0) + 1, a), {} as Record<string, number>)).sort((a, b) => b[1] - a[1]), [ps])
   const occs = useMemo(() => Object.entries(ps.reduce((a, p) => (p.role && (a[p.role] = (a[p.role] ?? 0) + 1), a), {} as Record<string, number>)).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(x => x[0]), [ps])
   const roles = useMemo(() => Object.entries(ps.filter(p => p.role).reduce((a, p) => ((a[p.role!] ??= []).push(p), a), {} as Record<string, P[]>)), [ps])
-  const match = (p: P, o: { g?: string; pf?: string; role?: boolean; q?: string; occ?: string } = {}) => {
-    const O = o.occ ?? occ, G = o.g ?? g, PF = o.pf ?? pf, R = o.role ?? roleOnly, Q = norm(o.q ?? q)
-    return (G === 'All' || agencyKey(grp(p)) === agencyKey(G)) && (PF === 'All' || p.stream.platform === PF) && (!R || !!p.role) && (O === 'All' || p.role === O) &&
+  const match = (p: P, o: { g?: string; pf?: string; role?: boolean; q?: string; occ?: string; live?: boolean } = {}) => {
+    const L = o.live ?? liveOnly, O = o.occ ?? occ, G = o.g ?? g, PF = o.pf ?? pf, R = o.role ?? roleOnly, Q = norm(o.q ?? q)
+    return (G === 'All' || agencyKey(grp(p)) === agencyKey(G)) && (PF === 'All' || p.stream.platform === PF) && (!R || !!p.role) && (!L || !!live[p.vtuber]) && (O === 'All' || p.role === O) &&
       (!Q || norm([p.vtuber, p.character, p.role, p.group, handle(p), p.stream.label, ...(p.tags ? Object.values(p.tags).flat() : [])].join(' ')).includes(Q))
   }
   const shown = ps.filter(p => match(p))
@@ -127,9 +132,9 @@ export default function App({ data }: { data: D | null }) {
   const listRef = useRef<HTMLDivElement>(null)
   const pages = Math.max(1, Math.ceil(shown.length / PER)), cur = Math.min(page, pages)
   const visible = shown.slice((cur - 1) * PER, cur * PER)
-  useEffect(() => { const f = () => setPage(readPage()); addEventListener('popstate', f); return () => removeEventListener('popstate', f) }, [])
+  useEffect(() => { const f = () => { setPage(readPage()); setLiveOnly(readLive()) }; addEventListener('popstate', f); return () => removeEventListener('popstate', f) }, [])
   const first = useRef(true)
-  useEffect(() => { if (first.current) { first.current = false; return } setPage(1); history.replaceState(history.state, '', pageUrl(1)) }, [q, g, pf, roleOnly, occ])
+  useEffect(() => { if (first.current) { first.current = false; return } setPage(1); history.replaceState(history.state, '', pageUrl(1, liveOnly)) }, [q, g, pf, roleOnly, occ, liveOnly])
   useEffect(() => { if (!data) return; const raw = new URLSearchParams(location.search).get('page'); if (page !== cur || raw !== (cur > 1 ? String(cur) : null)) { setPage(cur); history.replaceState(history.state, '', pageUrl(cur)) } }, [data, page, cur])
   const go = (n: number) => { const t = Math.min(Math.max(1, n), pages); if (t === cur) return; history.pushState(history.state, '', pageUrl(t)); setPage(t)
     const el = listRef.current?.parentElement; if (el) scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - 8), behavior: 'smooth' }) }
@@ -160,6 +165,7 @@ export default function App({ data }: { data: D | null }) {
           <ChipScroller label="platforms">
             {['All', ...plats.map(x => x[0])].map(x => { const n = count({ pf: x }); return <button key={x} data-chip="platform" data-value={x} data-count={n} onClick={() => setPf(x)} className={chip(pf === x) + (n ? '' : ' opacity-40')}>{x} <span className="opacity-60">{n}</span></button> })}
             <span className="w-px bg-ink/20 mx-1" />
+            <button data-chip="live" data-count={count({ live: true })} aria-pressed={liveOnly} onClick={() => setLiveOnly(!liveOnly)} className={chip(liveOnly) + ' inline-flex items-center gap-1'}><Broadcast size={12} weight={liveOnly ? 'fill' : W} className={liveOnly ? '' : 'text-[#FF0033]'} />Live now <span className="opacity-60">{count({ live: true })}</span></button>
             <button data-chip="role" data-count={count({ role: true })} onClick={() => setRoleOnly(!roleOnly)} className={chip(roleOnly)}>Has known role <span className="opacity-60">{count({ role: true })}</span></button>
           </ChipScroller>
           {occs.length > 0 && <ChipScroller label="roles">
@@ -169,10 +175,10 @@ export default function App({ data }: { data: D | null }) {
             {['All', ...groups.map(x => x[0])].map(x => { const n = count({ g: x }); return <button key={x} data-chip="agency" data-value={x} data-count={n} onClick={() => setG(x)} className={chip(g === x) + (n ? '' : ' opacity-40')}>{x} <span className="opacity-60">{n}</span></button> })}
           </ChipScroller>
         </div>
-        <div ref={listRef} data-testid="list" className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 scroll-mt-6">{visible.map(p => <Card key={p.vtuber} p={p} i={ps.indexOf(p)} />)}</div>
+        <div ref={listRef} data-testid="list" className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 scroll-mt-6">{visible.map(p => <Card key={p.vtuber} p={p} i={ps.indexOf(p)} live={live[p.vtuber]} />)}</div>
         {data && pages > 1 && <Pager cur={cur} pages={pages} total={shown.length} go={go} />}
         {!data && <div role="status" aria-label="Loading" className="mt-10 grid place-items-center text-tower"><CircleNotch size={28} weight={W} className="animate-spin" /></div>}
-        {data && !shown.length && <div className="mt-8 text-center text-sm text-ink/55">No one matches <b>{[pf !== 'All' && pf, g !== 'All' && g, roleOnly && 'known role', occ !== 'All' && occ, q && `"${q}"`].filter(Boolean).join(' + ')}</b>. <button onClick={() => { setPf('All'); setG('All'); setRoleOnly(false); setOcc('All'); setQ('') }} className="ml-1 px-2 py-1 bg-cyan text-ink font-semibold outline-chip inline-flex items-center gap-1"><XCircle size={14} weight={W} />Clear filters</button></div>}
+        {data && !shown.length && <div className="mt-8 text-center text-sm text-ink/55">No one matches <b>{[liveOnly && 'live now', pf !== 'All' && pf, g !== 'All' && g, roleOnly && 'known role', occ !== 'All' && occ, q && `"${q}"`].filter(Boolean).join(' + ')}</b>. <button onClick={() => { setPf('All'); setG('All'); setRoleOnly(false); setOcc('All'); setQ(''); setLiveOnly(false) }} className="ml-1 px-2 py-1 bg-cyan text-ink font-semibold outline-chip inline-flex items-center gap-1"><XCircle size={14} weight={W} />Clear filters</button></div>}
       </section>
 
       <aside className="min-w-0 space-y-5 text-sm">
@@ -205,7 +211,7 @@ export default function App({ data }: { data: D | null }) {
         </section>
       </aside>
     </main>
-    <footer className="max-w-7xl mx-auto px-4 pb-8 text-[11px] text-ink/45"><a href="/widget" className="underline">Stream clock for OBS</a> · Fan tracker. Data: <a className="underline" href="https://nijien.miraheze.org/wiki/District_V/Characters/Season_2">NijiEN wiki</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/htmlview">community sheet</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/htmlview">ID card sheet</a> {data && <>· scraped {data.meta.scrapedAt.slice(0, 10)}</>}
+    <footer className="max-w-7xl mx-auto px-4 pb-8 text-[11px] text-ink/45"><a href="/widget" className="underline">Stream clock for OBS</a> · Fan tracker. Data: <a className="underline" href="https://nijien.miraheze.org/wiki/District_V/Characters/Season_2">NijiEN wiki</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/1Rm9lV5bYBLBk70mRUaKgA9apNxHdJlEOc_6tvAVwgOs/htmlview">community sheet</a> · <a className="underline" href="https://docs.google.com/spreadsheets/d/10OBxxE7SzhUgbmTB21_lIHTa5a0Fh5RdmA9MteU2cK8/htmlview">ID card sheet</a> · <a className="underline" data-testid="holodex" href="https://holodex.net" target="_blank" rel="noopener noreferrer">Live data from Holodex</a> {data && <>· scraped {data.meta.scrapedAt.slice(0, 10)}</>}
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1"><a href="https://x.com/danirukun" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink"><XLogo size={12} weight={W} />Built by danirukun</a><a href="https://ko-fi.com/danirukun" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-ink"><Coffee size={12} weight={W} />Support on Ko-fi</a></div></footer>
   </div>
 }
