@@ -85,7 +85,7 @@ function LiveNow({ ps, live }: { ps: P[]; live: Live }) {
   if (!on.length) return null
   return <section data-testid="live-now" aria-labelledby="live-now-h" className="max-w-7xl mx-auto px-4 pt-6">
     <h2 id="live-now-h" className="section-h flex items-baseline gap-2 uppercase">Live now<span data-testid="live-count" className="tabular-nums text-sm tracking-normal text-ink/50">{on.length}</span></h2>
-    <div data-testid="live-row" className="mt-3 -mx-4 px-4 flex items-stretch gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 sm:scroll-px-0 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 xl:grid-cols-3">
+    <div data-testid="live-row" className="mt-3 -mx-4 px-4 pb-2 sm:pb-0 flex items-stretch gap-3 after:content-[''] after:shrink-0 after:w-px sm:after:hidden overflow-x-auto snap-x snap-mandatory scroll-px-4 sm:scroll-px-0 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 xl:grid-cols-3">
       {on.map(p => <Card key={p.vtuber} p={p} i={ps.indexOf(p)} live={live[p.vtuber]} featured className="snap-start shrink-0 w-[300px] sm:w-auto" />)}
     </div>
   </section>
