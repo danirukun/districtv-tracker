@@ -38,7 +38,8 @@ function F({ k, v, accent }: { k: string; v: string | null; accent?: boolean }) 
   return <div className="min-w-0"><dt className="pp-label">{k}</dt><dd className={`truncate font-display font-bold uppercase ${accent ? 'text-[#5B8CFF]' : 'text-white'}`}>{v}</dd></div>
 }
 function Card({ p, i, live, featured, className = '' }: { p: P; i: number; live?: LiveInfo; featured?: boolean; className?: string }) {
-  const w = watchUrl(p)
+  const lp = live?.status === 'live' ? new Set([live.platform, ...(live.also ?? []).map(x => x.platform)]) : new Set<string>()
+  const w = lp.has(p.stream.platform) ? null : watchUrl(p)
   const tag = p.tags?.live[0] ?? p.tags?.general[0]
   const watch = featured && live ? [live, ...(live.also ?? [])].filter(x => /^https:\/\//.test(x.url)) : []
   return <article data-vtuber={p.vtuber} data-live={featured ? p.vtuber : undefined} className={`passport relative text-white min-w-0 overflow-hidden ${className}`}>
@@ -62,8 +63,8 @@ function Card({ p, i, live, featured, className = '' }: { p: P; i: number; live?
       {!featured && live?.also?.filter(x => /^https:\/\//.test(x.url)).map(x => <a key={x.url} href={x.url} target="_blank" rel="noreferrer" data-testid="live-also" aria-label={`Also live on ${x.platform}`} className="px-2 py-1 inline-flex items-center bg-[#FF0033] text-white"><PlatIcon p={x.platform} size={12} /></a>)}
       {w ? <a href={w} target="_blank" rel="noreferrer" className={`${plat[p.stream.platform]} px-2 py-1 font-semibold inline-flex items-center gap-1`} title={p.stream.linkSource}><PlatIcon p={p.stream.platform} /> Watch on {p.stream.platform} <ArrowSquareOut size={12} weight={W} /></a>
         : null}
-      {p.altStream && <a href={p.altStream.url} target="_blank" rel="noreferrer" className={`${plat[p.altStream.platform]} px-2 py-1 font-semibold inline-flex items-center gap-1`} aria-label={`Also on ${p.altStream.platform}`}><PlatIcon p={p.altStream.platform} /></a>}
-      {!p.altStream && p.platforms && p.platforms.filter(x => x !== p.stream.platform).map(x => <span key={x} className={`${plat[x]} px-2 py-1 inline-flex items-center`} title={`Also streams on ${x}`}><PlatIcon p={x} /></span>)}
+      {p.altStream && !lp.has(p.altStream.platform) && <a href={p.altStream.url ?? undefined} target="_blank" rel="noreferrer" className={`${plat[p.altStream.platform]} px-2 py-1 font-semibold inline-flex items-center gap-1`} aria-label={`Also on ${p.altStream.platform}`}><PlatIcon p={p.altStream.platform} /></a>}
+      {!p.altStream && p.platforms && p.platforms.filter(x => x !== p.stream.platform && !lp.has(x)).map(x => <span key={x} className={`${plat[x]} px-2 py-1 inline-flex items-center`} title={`Also streams on ${x}`}><PlatIcon p={x} /></span>)}
       {p.x && <a href={p.x} target="_blank" rel="noreferrer" className="px-2 py-1 bg-white/10 hover:bg-white/20 font-semibold inline-flex items-center gap-1"><XLogo size={12} weight={W} />{handle(p)}</a>}
       {p.idTweet && <a href={p.idTweet} target="_blank" rel="noreferrer" className="px-2 py-1 bg-white/10 hover:bg-white/20 font-semibold inline-flex items-center gap-1"><IdentificationCard size={12} weight={W} />ID</a>}
       {p.staff && <span className="px-2 py-1 bg-[#5B8CFF] text-ink font-semibold inline-flex items-center gap-1"><ShieldCheck size={12} weight={W} />{p.staff}</span>}
@@ -167,11 +168,9 @@ export default function App({ data, live = {}, liveReady = true }: { data: D | n
   return <div className="min-h-screen">
     <header className="paper relative text-ink">
       <SiteNav />
-      <div className="max-w-7xl mx-auto px-4 py-8 md:py-10 grid md:grid-cols-[1fr_auto] gap-5 items-center">
-        <h1><img src="/logo-art.jpg" alt="District V" className="logo-crop w-full max-w-[620px] [mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_75%)]" /><span className="sr-only">District V Season 2</span></h1>
-        <dl className="grid grid-cols-2 bg-white outline-card text-xs md:text-sm">
-          {([['Dates', 'Nov 3 – 15'], ['Cast', data ? `${ps.length}` : '–']] as [string, ReactNode][]).map(([k, v]) => <div key={k} className="px-3 md:px-4 py-2 border-r-2 border-tower last:border-0"><dt className="label text-ink/50">{k}</dt><dd className="font-display font-bold italic text-tower whitespace-nowrap">{v}</dd></div>)}
-        </dl>
+      <div data-testid="hero" className="max-w-7xl mx-auto px-4 pt-1 pb-2 md:pb-3 flex flex-col items-center text-center">
+        <h1 className="w-full flex justify-center"><img src="/logo-art.jpg" alt="District V" className="logo-crop w-full max-w-[560px] [mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_75%)]" /><span className="sr-only">District V Season 2</span></h1>
+        <p data-testid="hero-meta" className="-mt-3 sm:-mt-6 md:-mt-8 relative font-display font-bold italic text-tower text-base md:text-lg">November 3 to 15, 2026{data ? <span className="text-ink/60"> · {ps.length} VTubers</span> : null}</p>
       </div>
     </header>
 

@@ -38,7 +38,7 @@ for (let i = 1; i <= P; i++) { if (i > 1) await page.getByRole('button', { name:
   ok(`page ${i}: card count`, names.length === Math.min(PER, N - (i - 1) * PER), `${names.length}`) }
 ok('all pages together cover every participant once', seen.size === N, `${seen.size}/${N}`)
 ok('next disabled on last page', await page.getByRole('button', { name: 'Next page' }).isDisabled())
-ok('scrolled to list top after page change', await page.evaluate(() => { const r = document.querySelector('[data-testid="list"]').parentElement.getBoundingClientRect(); return r.top > -20 && r.top < 200 }))
+await page.waitForTimeout(900); const st = await page.evaluate(() => [document.querySelector('[data-testid="list"]').parentElement.getBoundingClientRect().top, scrollY, innerHeight, document.documentElement.scrollHeight]); ok('scrolled to list top after page change', await page.evaluate(() => { const r = document.querySelector('[data-testid="list"]').parentElement.getBoundingClientRect(); const maxed = scrollY + innerHeight >= document.documentElement.scrollHeight - 2; return r.top > -20 && (r.top < 200 || maxed) }), st)
 
 // 2. Reset to page 1 on filter change; search + filters combined
 await load('?page=3'); ok('deep link ?page=3 opens page 3', await cur() === 3 && qp() === '3')

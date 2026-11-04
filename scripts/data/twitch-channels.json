@@ -1,10 +1,16 @@
 {
- "resolvedAt": "2026-11-04T22:04:45.095Z",
+ "resolvedAt": "2026-11-04T23:02:28.413Z",
  "channels": {
   "aito-hatsuki": {
    "login": "hatsukivt",
    "userId": "647185072",
    "displayName": "HatsukiVT",
+   "via": "stream-url"
+  },
+  "akahana-haru": {
+   "login": "akahana_haru",
+   "userId": "638289663",
+   "displayName": "Akahana_Haru",
    "via": "stream-url"
   },
   "akun": {
@@ -23,7 +29,7 @@
    "login": "amaikonpeito",
    "userId": "846810138",
    "displayName": "AmaiKonpeito",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "amikoto-ash": {
    "login": "amikotoash",
@@ -59,25 +65,31 @@
    "login": "arurivtuber",
    "userId": "796306339",
    "displayName": "AruriVtuber",
-   "via": "sheet-label"
+   "via": "stream-url"
+  },
+  "ayasunrise": {
+   "login": "ayasunrise_",
+   "userId": "489316867",
+   "displayName": "ayasunrise_",
+   "via": "stream-url"
   },
   "azeru": {
    "login": "azeruofficial",
    "userId": "538481449",
    "displayName": "AzeruOfficial",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "baguette": {
    "login": "baguettech",
    "userId": "22800396",
    "displayName": "BaguetteCh",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "baleela": {
    "login": "baleela",
    "userId": "433118371",
    "displayName": "Baleela",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "banark": {
    "login": "banarkie",
@@ -89,7 +101,7 @@
    "login": "banenaa",
    "userId": "463516612",
    "displayName": "Banenaa",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "bee2br": {
    "login": "bee2br",
@@ -101,7 +113,7 @@
    "login": "bebeduckvt",
    "userId": "932787163",
    "displayName": "BebeDuckVT",
-   "via": "profile-link"
+   "via": "stream-url"
   },
   "bloome": {
    "login": "antibloome",
@@ -131,7 +143,7 @@
    "login": "cptcamille",
    "userId": "712371496",
    "displayName": "cptcamille",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "cela-vann-ridian": {
    "login": "cela_vr",
@@ -139,23 +151,17 @@
    "displayName": "Cela_vR",
    "via": "stream-url"
   },
-  "celadon": {
+  "celadonva": {
    "login": "celadonva",
    "userId": "157796914",
    "displayName": "CeladonVA",
    "via": "stream-url"
   },
-  "celadonva": {
-   "login": "celadonva",
-   "userId": "157796914",
-   "displayName": "CeladonVA",
-   "via": "sheet-label"
-  },
   "celys": {
    "login": "celys_vt",
    "userId": "846260779",
    "displayName": "Celys_VT",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "cesela": {
    "login": "cesela",
@@ -167,7 +173,7 @@
    "login": "cibeans",
    "userId": "451523542",
    "displayName": "CiBeans",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "cind": {
    "login": "cind",
@@ -185,7 +191,7 @@
    "login": "crystalmilktea",
    "userId": "50892977",
    "displayName": "crystalmilktea",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "daiya-diamandis": {
    "login": "daiyadiamandis",
@@ -194,12 +200,6 @@
    "via": "stream-url"
   },
   "dalek-musica": {
-   "login": "dalekmusical",
-   "userId": "911800447",
-   "displayName": "DalekMusical",
-   "via": "sheet-label"
-  },
-  "dalek-musical": {
    "login": "dalekmusical",
    "userId": "911800447",
    "displayName": "DalekMusical",
@@ -221,7 +221,7 @@
    "login": "duffa",
    "userId": "275100624",
    "displayName": "Duffa",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "elia-stellaria": {
    "login": "eliastellaria",
@@ -245,7 +245,7 @@
    "login": "envi",
    "userId": "763051299",
    "displayName": "ENVI",
-   "via": "profile-link"
+   "via": "stream-url"
   },
   "erisa": {
    "login": "erisavtuber",
@@ -257,7 +257,7 @@
    "login": "esperload",
    "userId": "554144485",
    "displayName": "esperload",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "eve": {
    "login": "archangel_eve",
@@ -269,6 +269,12 @@
    "login": "itsewick_",
    "userId": "841310263",
    "displayName": "itsEwick_",
+   "via": "stream-url"
+  },
+  "fibbi": {
+   "login": "fibbiforg",
+   "userId": "911155857",
+   "displayName": "fibbiforg",
    "via": "stream-url"
   },
   "fifi": {
@@ -289,12 +295,6 @@
    "displayName": "FluffisBuff",
    "via": "stream-url"
   },
-  "goose": {
-   "login": "thenotoriousgoose",
-   "userId": "90860289",
-   "displayName": "TheNotoriousGoose",
-   "via": "stream-url"
-  },
   "hachi": {
    "login": "hachi",
    "userId": "124748009",
@@ -305,13 +305,13 @@
    "login": "harmonyyume",
    "userId": "266195470",
    "displayName": "HarmonyYume",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "hazumi": {
    "login": "hazumi",
    "userId": "610069413",
    "displayName": "Hazumi",
-   "via": "profile-link"
+   "via": "stream-url"
   },
   "heiri": {
    "login": "itsmeheiri",
@@ -323,7 +323,7 @@
    "login": "hiktsu",
    "userId": "838920955",
    "displayName": "Hiktsu",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "himuimo": {
    "login": "himuimo",
@@ -359,7 +359,7 @@
    "login": "hylovt",
    "userId": "700463105",
    "displayName": "HyloVT",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "hyuni": {
    "login": "hyunicat",
@@ -377,7 +377,7 @@
    "login": "inaraphim",
    "userId": "554457660",
    "displayName": "inaraphim",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "inazuma-superspeed": {
    "login": "inazumasuperspeed",
@@ -403,7 +403,7 @@
    "displayName": "jeiahn",
    "via": "stream-url"
   },
-  "jelly": {
+  "jellydoughnut": {
    "login": "jellydoughnut",
    "userId": "77625782",
    "displayName": "jellydoughnut",
@@ -413,7 +413,7 @@
    "login": "kaiel",
    "userId": "101477880",
    "displayName": "Kaiel",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "kaine-knight": {
    "login": "kaineknight",
@@ -433,17 +433,11 @@
    "displayName": "Keiseira",
    "via": "stream-url"
   },
-  "keyzmi": {
-   "login": "keyzmi",
-   "userId": "709450635",
-   "displayName": "Keyzmi",
-   "via": "stream-url"
-  },
   "keyzmi-heart": {
    "login": "keyzmi",
    "userId": "709450635",
    "displayName": "Keyzmi",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "khyrsanth-harrenhall": {
    "login": "khyrsanthharrenhall",
@@ -467,7 +461,7 @@
    "login": "koziichu",
    "userId": "616946267",
    "displayName": "koziichu",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "kumaira": {
    "login": "kumairavt",
@@ -485,19 +479,13 @@
    "login": "lambriel",
    "userId": "1209729223",
    "displayName": "Lambriel",
-   "via": "sheet-label"
-  },
-  "laphi": {
-   "login": "laphipi",
-   "userId": "656167069",
-   "displayName": "laphipi",
    "via": "stream-url"
   },
   "laphipii": {
    "login": "laphipi",
    "userId": "656167069",
    "displayName": "laphipi",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "lemmie": {
    "login": "lemmie",
@@ -527,7 +515,7 @@
    "login": "merryweather",
    "userId": "111736667",
    "displayName": "Merryweather",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "lucks-shi": {
    "login": "lucksshi",
@@ -557,12 +545,6 @@
    "login": "maiyuju",
    "userId": "815897093",
    "displayName": "Maiyuju",
-   "via": "sheet-label"
-  },
-  "maiyuju": {
-   "login": "maiyuju",
-   "userId": "815897093",
-   "displayName": "Maiyuju",
    "via": "stream-url"
   },
   "mao": {
@@ -577,17 +559,23 @@
    "displayName": "marieforager",
    "via": "stream-url"
   },
+  "marika-kurenai": {
+   "login": "marika_krn",
+   "userId": "789251569",
+   "displayName": "marika_krn",
+   "via": "stream-url"
+  },
   "michaela-laws": {
    "login": "vamichaelalaws",
    "userId": "42696762",
    "displayName": "VAMichaelaLaws",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "mii": {
    "login": "bun_mii",
    "userId": "155096153",
    "displayName": "bun_mii",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "min": {
    "login": "dreaminspirit",
@@ -605,30 +593,18 @@
    "login": "anonmoka",
    "userId": "597082768",
    "displayName": "AnonMoka",
-   "via": "sheet-label"
-  },
-  "mrsilk": {
-   "login": "mrsilkasmr",
-   "userId": "587382921",
-   "displayName": "MrSilkASMR",
    "via": "stream-url"
   },
   "mrsilkasmr": {
    "login": "mrsilkasmr",
    "userId": "587382921",
    "displayName": "MrSilkASMR",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "mugu": {
    "login": "mukumamai",
    "userId": "570467768",
    "displayName": "MukuMamai",
-   "via": "stream-url"
-  },
-  "nara": {
-   "login": "inaraphim",
-   "userId": "554457660",
-   "displayName": "inaraphim",
    "via": "stream-url"
   },
   "nari-koh": {
@@ -641,7 +617,7 @@
    "login": "natsunami",
    "userId": "180099071",
    "displayName": "NatsuNami",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "naya-torinko": {
    "login": "nayatorinko",
@@ -659,7 +635,7 @@
    "login": "thenotoriousgoose",
    "userId": "90860289",
    "displayName": "TheNotoriousGoose",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "novagloss": {
    "login": "novaglosss",
@@ -677,7 +653,13 @@
    "login": "omi_vt",
    "userId": "541802262",
    "displayName": "omi_vt",
-   "via": "sheet-label"
+   "via": "stream-url"
+  },
+  "ophelia-zita": {
+   "login": "opheliazita",
+   "userId": "598077698",
+   "displayName": "OpheliaZita",
+   "via": "stream-url"
   },
   "ophie-ouroboros": {
    "login": "ophieouroboros",
@@ -713,18 +695,12 @@
    "login": "pups",
    "userId": "100432642",
    "displayName": "pups",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "quill": {
    "login": "quill",
    "userId": "144215150",
    "displayName": "Quill",
-   "via": "stream-url"
-  },
-  "rae": {
-   "login": "raelaveire",
-   "userId": "209264134",
-   "displayName": "RaeLaveire",
    "via": "stream-url"
   },
   "rae-chuu": {
@@ -737,7 +713,7 @@
    "login": "raelaveire",
    "userId": "209264134",
    "displayName": "RaeLaveire",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "rainy-rentyn": {
    "login": "rainyrentyn",
@@ -745,7 +721,7 @@
    "displayName": "RainyRentyn",
    "via": "stream-url"
   },
-  "raizo-2": {
+  "raizo": {
    "login": "raizoshu",
    "userId": "836079457",
    "displayName": "Raizoshu",
@@ -755,7 +731,7 @@
    "login": "raykasuta",
    "userId": "169985830",
    "displayName": "RayKasuta",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "reisa-forte": {
    "login": "reisaforte",
@@ -773,7 +749,7 @@
    "login": "reyaskyheart",
    "userId": "204069231",
    "displayName": "ReyaSkyheart",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "rihsuri": {
    "login": "rihsuri",
@@ -785,18 +761,12 @@
    "login": "riikamivt",
    "userId": "138334943",
    "displayName": "RiiKamiVT",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "riofukai": {
    "login": "riofukai",
    "userId": "704547550",
    "displayName": "RioFukai",
-   "via": "sheet-label"
-  },
-  "riri": {
-   "login": "rihsuri",
-   "userId": "471586777",
-   "displayName": "RIHSURI",
    "via": "stream-url"
   },
   "rokkon6": {
@@ -809,18 +779,12 @@
    "login": "rorakyun",
    "userId": "609085557",
    "displayName": "RoraKyun",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "roy-chiato": {
    "login": "roychiato",
    "userId": "70899168",
    "displayName": "RoyChiato",
-   "via": "sheet-label"
-  },
-  "rua-sakuraha": {
-   "login": "sakuraharua",
-   "userId": "1386063093",
-   "displayName": "桜羽琉愛",
    "via": "stream-url"
   },
   "rubensargasm": {
@@ -833,7 +797,7 @@
    "login": "gachiruri",
    "userId": "571447000",
    "displayName": "gachiruri",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "rynako": {
    "login": "rynako",
@@ -863,7 +827,7 @@
    "login": "saerin4rin",
    "userId": "813130400",
    "displayName": "saerin4RIN",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "sana": {
    "login": "sanauchiha",
@@ -875,13 +839,13 @@
    "login": "scarlettsaiya",
    "userId": "1113337155",
    "displayName": "scarlettsaiya",
-   "via": "profile-link"
+   "via": "stream-url"
   },
   "scifri": {
    "login": "scifri",
    "userId": "71647666",
    "displayName": "SciFri",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "seika": {
    "login": "seikavt",
@@ -913,17 +877,17 @@
    "displayName": "SinisterDoodle",
    "via": "stream-url"
   },
-  "sleepy": {
+  "sleepyphvt": {
    "login": "sleepyphvt",
    "userId": "526978497",
    "displayName": "sleepyphvt",
    "via": "stream-url"
   },
-  "sleepyphvt": {
-   "login": "sleepyphvt",
-   "userId": "526978497",
-   "displayName": "sleepyphvt",
-   "via": "sheet-label"
+  "syenite": {
+   "login": "syenut",
+   "userId": "690631698",
+   "displayName": "syenut",
+   "via": "stream-url"
   },
   "taehoongie": {
    "login": "taehoongie",
@@ -935,7 +899,7 @@
    "login": "taigachama",
    "userId": "93719325",
    "displayName": "TaigaChama",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "tochi": {
    "login": "tochi_vt",
@@ -965,12 +929,6 @@
    "login": "velaerys",
    "userId": "471897828",
    "displayName": "velaerys",
-   "via": "sheet-label"
-  },
-  "vera": {
-   "login": "velaerys",
-   "userId": "471897828",
-   "displayName": "velaerys",
    "via": "stream-url"
   },
   "waffobaffo": {
@@ -989,7 +947,7 @@
    "login": "xochipillivt",
    "userId": "1307396632",
    "displayName": "XochipilliVT",
-   "via": "sheet-label"
+   "via": "stream-url"
   },
   "yanderegg": {
    "login": "yanderegg",

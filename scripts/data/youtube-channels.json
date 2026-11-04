@@ -6,6 +6,12 @@
    "label": "Kiichan Ch. 狐井アキラ",
    "url": null
   },
+  "akira-tsukiyono": {
+   "channelId": "UCDs6S1X9JIvQWWc88qQ-xUQ",
+   "via": "page",
+   "label": "youtube.com/@AkiraTsukiyono",
+   "url": "https://www.youtube.com/@AkiraTsukiyono"
+  },
   "altus-zendoji": {
    "channelId": "UCpxGLLkVwa2Q86w5Brok33g",
    "via": "search-exact",
@@ -17,6 +23,12 @@
    "via": "search-exact",
    "label": "Andreia Herz",
    "url": null
+  },
+  "arin-light": {
+   "channelId": "UCqQW5Y8JkwuYcNdceJ3hCfg",
+   "via": "page",
+   "label": "https://www.youtube.com/@light_arin",
+   "url": "https://www.youtube.com/@light_arin"
   },
   "ashkariel": {
    "channelId": "UCyJPVXNqCOm5jHaneVwde_A",
@@ -60,11 +72,11 @@
    "label": "Claude Clawmark 【NIJISANJI EN】",
    "url": null
   },
-  "daipan": {
-   "channelId": "UCliFU-gq52KwewnWaka0hAw",
+  "coda": {
+   "channelId": "UCV3JbfXSrckU8vOSzwp14Eg",
    "via": "page",
-   "label": "youtube.com/@daipanchan",
-   "url": "https://www.youtube.com/@daipanchan"
+   "label": "youtube.com/@codaisgone",
+   "url": "https://www.youtube.com/@codaisgone"
   },
   "derem-kado": {
    "channelId": "UCMzVa7B8UEdrvUGsPmSgyjA",
@@ -101,6 +113,12 @@
    "via": "search-exact",
    "label": "Eru Erudite 【Aegis-Link】",
    "url": null
+  },
+  "evalia": {
+   "channelId": "UCPtSgQ5-yCPl9wbo5w7tmWQ",
+   "via": "url",
+   "label": "youtube.com/channel/UCPtSgQ5-yCPl9wbo5w7tmWQ",
+   "url": "https://www.youtube.com/channel/UCPtSgQ5-yCPl9wbo5w7tmWQ"
   },
   "finana-ryugu": {
    "channelId": "UCu-J8uIXuLZh16gG-cT1naw",
@@ -228,6 +246,12 @@
    "label": "youtube.com/@MukuMamai",
    "url": "https://www.youtube.com/@MukuMamai"
   },
+  "nacht-elysium": {
+   "channelId": "UCLagVBrrU0hCESuO-FwJUHQ",
+   "via": "page",
+   "label": "youtube.com/@ElysiumNacht",
+   "url": "https://www.youtube.com/@ElysiumNacht"
+  },
   "namiji-freesia-ch": {
    "channelId": "UC2gPbOjo_NM2QeroArW8Yeg",
    "via": "search-exact",
@@ -250,6 +274,12 @@
    "channelId": "UCNUS0XshN1Tf7iLdd0MpPAg",
    "via": "search-exact",
    "label": "Nen Ch. 弦稀ネン",
+   "url": null
+  },
+  "noe": {
+   "channelId": "UC9spXCXS4hBVNrMc4wJTjkA",
+   "via": "search-exact",
+   "label": "NOEノエ",
    "url": null
   },
   "nyra-nightclaw": {
@@ -314,14 +344,20 @@
   },
   "renneedhealing": {
    "channelId": "UCiRT23TiAvcQ5RlyOcu6Z8A",
-   "via": "search-exact",
-   "label": "Renneedhealing",
-   "url": null
+   "via": "page",
+   "label": "youtube.com/@Renneedhealing",
+   "url": "https://www.youtube.com/@Renneedhealing"
   },
   "ricky": {
    "channelId": "UCqf2ItQuZIUpF9h27cqTSCA",
    "via": "search-exact",
    "label": "Ricky",
+   "url": null
+  },
+  "rieru-shindou": {
+   "channelId": "UCgcLbjlTf29gnyi1-vpRrGg",
+   "via": "search-exact",
+   "label": "Rieru Shindou Ch.〖 Davidbeatt 】",
    "url": null
   },
   "rihsuri": {
@@ -496,6 +532,12 @@
    "channelId": "UCwITcW4cskLmp-zLv55897w",
    "via": "search-exact",
    "label": "XANDER Ch",
+   "url": null
+  },
+  "xiulan-long": {
+   "channelId": "UCa2e3c0SDA5aeFTROIPz9eA",
+   "via": "search-exact",
+   "label": "Xiulan Long Ch.",
    "url": null
   },
   "yoto": {

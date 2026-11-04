@@ -14,7 +14,13 @@ function link(s){s=clean(s)||'';let m;
   if(/- YouTube$/.test(s))return{label:s.replace(/ - YouTube$/,''),url:null,platform:'YouTube',linkSource:'unknown (sheet gives channel title only)'};
   return{label:s||null,url:null,platform:s?'Other':'Unknown',linkSource:'unknown'}}
 const rows=parseCSV(csv);const hi=rows.findIndex(r=>r[0]==='VTuber');
-const people=rows.slice(hi+1).filter(r=>clean(r[0])).map(r=>({vtuber:clean(r[0]),character:clean(r[1]),stream:link(r[2]),x:clean(r[3]),group:null,role:null,callSign:null,reference:null,sources:['sheet'],conflicts:[]}));
+// Map columns by header name: the sheet gained a "Faction" column, which shifted Channel/Twitter by one.
+const H=rows[hi].map(h=>h.trim().toLowerCase()),col=(re,d)=>{const i=H.findIndex(h=>re.test(h));return i<0?d:i};
+const cCh=col(/^rp name/,1),cStream=col(/^channel/,2),cX=col(/^(twitter|x)\b/,3);
+// X must be a real x.com/twitter.com profile link or @handle; anything else (channel titles, Twitch/YouTube links) is dropped.
+const xUrl=s=>{s=clean(s)||'';let m=s.match(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:#!\/)?@?([A-Za-z0-9_]{1,15})(?:[/?#].*)?$/)||s.match(/^@([A-Za-z0-9_]{1,15})$/);
+  return m&&!/^(home|search|intent|i|share|hashtag)$/i.test(m[1])?'https://x.com/'+m[1]:null};
+const people=rows.slice(hi+1).filter(r=>clean(r[0])).map(r=>({vtuber:clean(r[0]),character:clean(r[cCh]),stream:link(r[cStream]),x:xUrl(r[cX]),group:null,role:null,callSign:null,reference:null,sources:['sheet'],conflicts:[]}));
 // wiki tables
 const strip=s=>s.replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g,'$1').replace(/\[(https?:\S+) ([^\]]+)\]/g,'$2').replace(/<br>/g,' ').trim();
 const xOf=s=>(s.match(/https:\/\/x\.com\/[^\s/\]]+/)||[null])[0];
@@ -26,9 +32,9 @@ for(let i=1;i<sections.length;i+=2){const sec=sections[i].trim(),body=sections[i
     const [n,ch,role,ref]=cells;if(!strip(n||''))continue;
     const rl=strip(role||'');const cs=(rl.match(/Call sign: (\d+)/)||[])[1]||null;
     wikiRows.push({vtuber:strip(n),x:xOf(n),character:/look at this|^\s*$/.test(ch||'')?null:strip(ch),group:g,role:clean(rl.replace(/Call sign: \d+/,'')),callSign:cs,reference:clean(strip(ref||''))})}}
-for(const w of wikiRows){let p=people.find(p=>norm(p.vtuber)===norm(w.vtuber)||norm(p.vtuber).startsWith(norm(w.vtuber))&&norm(w.vtuber).length>4);
+for(const w of wikiRows){let p=people.find(p=>norm(p.vtuber)===norm(w.vtuber)||norm(p.vtuber).startsWith(norm(w.vtuber))&&norm(w.vtuber).length>4)||people.find(p=>w.character&&p.character&&norm(p.character)===norm(strip(w.character))&&(norm(w.vtuber).startsWith(norm(p.vtuber))||norm(p.vtuber).startsWith(norm(w.vtuber))));
   if(!p){p={vtuber:w.vtuber,character:null,stream:{label:null,url:null,platform:'Unknown',linkSource:'not in sheet'},x:w.x,group:null,role:null,callSign:null,reference:null,sources:[],conflicts:[]};people.push(p)}
-  p.sources.push('wiki');p.group=w.group;p.role=w.role;p.callSign=w.callSign;p.reference=w.reference;p.x=p.x||w.x;
+  p.sources.push('wiki');p.group=w.group;p.role=w.role;p.callSign=w.callSign;p.reference=w.reference;p.x=p.x||xUrl(w.x);
   if(w.character){if(p.character&&norm(p.character)!==norm(w.character))p.conflicts.push(`character: sheet "${p.character}" vs wiki "${w.character}"`);else p.character=p.character||w.character}}
 for(const p of people){if(!p.group){const l=p.stream.label||'';const m=l.match(/【([^】]+)】/);if(m)p.group=m[1].replace(/ EN$/,''),p.groupSource='sheet channel tag';else if(/NIJISANJI/i.test(l))p.group='NIJISANJI';}
   if(p.group&&/first stage/i.test(p.group))p.group='First Stage Production';
@@ -53,7 +59,7 @@ for(const r of s2.slice(h2+1)){const name=clean(r[0]);if(!name)continue;const xh
   const rp=clean(r[2])?title(clean(r[2]).replace(/\s*\+\s*/g,' / ')):null;
   if(rp){if(!p.character){p.character=rp;bump('character')}else if(norm(p.character)!==norm(rp)){p.conflicts.push(`character: kept "${p.character}", sheet 2 ID card says "${rp}"`);log.conflicts.push(`${p.vtuber}: character "${p.character}" vs "${rp}"`)}}
   const st=await link2(r[5]);
-  if(st&&!p.stream.url){if(p.stream.platform!=='Unknown'&&p.stream.platform!==st.platform&&st.platform!=='Other'){log.conflicts.push(`${p.vtuber}: platform ${p.stream.platform} vs ${st.platform} (${st.url}), kept existing`);p.altStream=st}else{p.stream=st;bump('streamUrl')}}
+  if(st&&!p.stream.url){if(p.stream.platform==='YouTube'&&st.platform==='Twitch'){log.conflicts.push(`${p.vtuber}: sheet YouTube title "${p.stream.label}", sheet 2 Twitch ${st.url}; Twitch link used, YouTube kept as alt`);p.altStream=p.stream}p.stream=st;bump('streamUrl')}
   const multi=/youtube/i.test(r[5]||'')&&/twitch/i.test(r[5]||'')&&!/https?:|\.tv\//.test(r[5]);if(multi){p.platforms=['YouTube','Twitch'];bump('multiPlatform')}
   const aff=clean(r[4])||'';const staff=(aff.match(/Moderator\/Developer|Moderator/)||[])[0];if(staff){p.staff=staff==='Moderator'?'Moderator':'Moderator / Developer';bump('staff')}
   let g=aff.replace(/\/?(Moderator\/Developer|Moderator)/,'').trim();g=/^indie$/i.test(g)?'Indie':g.replace(/ EN$/,'');if(/^FSP$/.test(g))g='First Stage Production';if(/^PhaseConnect/i.test(g))g='Phase Connect';
@@ -66,6 +72,7 @@ for(const m of JSON.parse(fs.readFileSync('scripts/data/manual-additions.json','
   const ex=people.find(p=>handle(p.x)===handle(m.x)||norm(p.vtuber)===norm(m.vtuber)||(m.character&&p.character&&norm(p.character)===norm(m.character)));
   if(ex){if(m.x&&!/^https?:\/\//.test(ex.x||""))ex.x=m.x;if(m.idTweet)ex.idTweet??=m.idTweet;if(m.role&&!ex.role){ex.role=m.role;ex.roleSource='X'}if(m.characterOverride&&ex.character!==m.characterOverride){if(ex.character)ex.conflicts.push(`character: sheet "${ex.character}" replaced by X post "${m.characterOverride}"`);ex.character=m.characterOverride;ex.characterSource='X'}ex.character??=m.character;if(!ex.group||ex.group==='Indie'&&m.group!=='Indie')ex.group=m.group;if(m.alt&&!ex.altStream&&ex.stream.url!==m.alt)ex.altStream=mk(m.alt);if(!ex.stream.url&&m.stream)ex.stream=mk(m.stream);ex.sources.push('X');continue} // already listed: fill gaps only
   people.push({vtuber:m.vtuber,character:m.character,stream:mk(m.stream)||{label:null,url:null,platform:'Unknown',linkSource:'not listed'},x:m.x,group:m.group,groupSource:'X',role:m.role??null,callSign:null,reference:null,sources:['X'],conflicts:[],idTweet:m.idTweet,...(m.alt?{altStream:mk(m.alt)}:{}),...(m.platforms?{platforms:m.platforms}:{})})}
+{const O=JSON.parse(fs.readFileSync('scripts/data/x-overrides.json','utf8'));for(const p of people){const o=p.x&&O[p.x.split('/').pop().toLowerCase()];if(o){p.x='https://x.com/'+o.x;if(p.idTweet)p.idTweet=p.idTweet.replace(/x\.com\/[^/]+\//,`x.com/${o.x}/`)}if(p.x&&!/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}$/.test(p.x))p.x=null}}
 for(const p of people)p.avatar=null;
 // unify group spelling (e.g. HOLOSTARS vs Holostars): keep the most common variant per key
 {const key=g=>g.toLowerCase().replace(/[^a-z0-9]/g,'');const c={};for(const p of people)if(p.group)(c[key(p.group)]??={})[p.group]=(c[key(p.group)][p.group]||0)+1;
