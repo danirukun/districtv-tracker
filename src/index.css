@@ -9,11 +9,12 @@ body{background:var(--color-paper);color:var(--color-ink);font-family:var(--font
 .outline-chip{box-shadow:0 0 0 1.5px var(--color-ink)}
 .halftone{background-image:radial-gradient(#5FD0F733 1.2px,transparent 1.6px);background-size:7px 7px}
 h2{font-family:var(--font-label)!important;font-style:normal!important;font-weight:800!important;font-size:11px;letter-spacing:.14em;color:var(--color-ink)!important}
+h2.section-h{font-size:20px;letter-spacing:.1em;line-height:1.2}@media(min-width:768px){h2.section-h{font-size:24px}}
 /* Passport + boarding pass, from the event's ID template (design-refs/erisa-id-card.jpg) */
 .passport{background:#1C1F3A;background-image:repeating-linear-gradient(115deg,#ffffff08 0 1px,transparent 1px 14px),repeating-linear-gradient(25deg,#ffffff06 0 1px,transparent 1px 14px),linear-gradient(#242a55,#15172b);border:2.5px solid var(--color-ink);box-shadow:4px 4px 0 var(--color-ink);border-radius:0}
 .pp-label{font-family:var(--font-label);font-weight:800;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#ffffffb0}
 .pp-logo{font-family:var(--font-display);font-style:italic;font-weight:700;font-size:15px;color:var(--color-cyan);letter-spacing:.02em;text-shadow:0 0 8px #5FD0F780}
-.pp-photo{width:88px;height:88px;background:#8FA3E8;padding:1px;box-shadow:0 0 0 1px #ffffff40}
+.pp-photo{width:88px;height:88px;background:#8FA3E8;padding:1px;box-shadow:0 0 0 1px #ffffff40;overflow:hidden}
 .pp-mrz{container-type:inline-size;font-family:ui-monospace,Menlo,monospace;line-height:1.35;color:#ffffffcc;background:#0f1124;padding:6px 12px;white-space:nowrap;overflow:hidden}.pp-mrz>div{letter-spacing:.06em;overflow:hidden;font-size:min(10.5px,calc(100cqw / (var(--n) * .7)))}
 .barcode{background:repeating-linear-gradient(90deg,var(--color-ink) 0 2px,transparent 2px 4px,var(--color-ink) 4px 5px,transparent 5px 8px,var(--color-ink) 8px 11px,transparent 11px 12px)}
 

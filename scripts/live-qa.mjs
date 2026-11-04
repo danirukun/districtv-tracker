@@ -101,6 +101,10 @@ for (const w of [1440, 390, 360]) await run(w, L, async page => {
   ok(`w${w}: section between header and main`, await sec.evaluate(e => e.previousElementSibling?.tagName === 'HEADER' && e.nextElementSibling?.tagName === 'MAIN'))
   const lx = await sec.locator('h2').evaluate(e => Math.round(e.getBoundingClientRect().left)), mx = await page.locator('main section').first().evaluate(e => Math.round(e.getBoundingClientRect().left)), cx = await sec.locator('[data-live]').first().evaluate(e => Math.round(e.getBoundingClientRect().left))
   ok(`w${w}: heading, first card and list share left edge`, lx === mx && cx === mx, `${lx} ${cx} ${mx}`)
+  { const h = await page.evaluate(() => { const e = document.getElementById('live-now-h'), r = e.getBoundingClientRect(), row = document.querySelector('[data-testid="live-row"] [data-live]').getBoundingClientRect(), cs = getComputedStyle(e); return { tag: e.tagName, svg: e.querySelectorAll('svg').length, text: e.firstChild.textContent.trim(), fs: parseFloat(cs.fontSize), left: r.left, rowLeft: row.left, tt: cs.textTransform, ff: cs.fontFamily, ref: getComputedStyle(document.querySelector('main h2, footer h2, h2:not(#live-now-h)')).fontFamily } })
+    ok(`w${w}: Live now is an h2 heading without icon`, h.tag === 'H2' && h.svg === 0 && /^live now$/i.test(h.text), h)
+    ok(`w${w}: heading readable (>=20px) and uses site heading font`, h.fs >= 20 && h.ff === h.ref && h.tt === 'uppercase', h)
+    ok(`w${w}: heading left edge = first card left edge`, Math.abs(h.left - h.rowLeft) <= 1, h) }
   ok(`w${w}: count shown`, (await page.getByTestId('live-count').innerText()) === '60')
   ok(`w${w}: no status box`, !/Event running|Event ended/.test(await page.locator('header').innerText()) && await page.locator('header dl > div').count() === 2)
   ok(`w${w}: header stats not clipped`, await page.locator('header dl dd').evaluateAll(es => es.every(e => e.scrollWidth <= e.clientWidth + 1)))

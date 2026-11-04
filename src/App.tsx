@@ -25,8 +25,8 @@ function Avatar({ p, size = 56 }: { p: P; size?: number }) {
   const [bad, setBad] = useState(false)
   const init = p.vtuber.replace(/[^A-Za-z ]/g, '').split(' ').map(w => w[0]).join('').slice(0, 2) || '?'
   return bad || !p.avatar
-    ? <div style={{ width: size, height: size }} className="grid place-items-center bg-tower font-display font-bold text-tower shrink-0">{init}</div>
-    : <img src={p.avatar} alt="" width={size} height={size} loading="lazy" onError={() => setBad(true)} className="object-cover shrink-0 bg-tower" style={{ width: size, height: size }} />
+    ? <div style={{ width: '100%', height: '100%' }} className="grid place-items-center bg-tower font-display font-bold text-tower shrink-0">{init}</div>
+    : <img src={p.avatar} alt="" width={size} height={size} loading="lazy" onError={() => setBad(true)} className="block object-cover bg-tower" style={{ width: '100%', height: '100%' }} />
 }
 
 function mrz(p: P, i: number) {
@@ -37,10 +37,11 @@ function F({ k, v, accent }: { k: string; v: string | null; accent?: boolean }) 
   if (!v) return null
   return <div className="min-w-0"><dt className="pp-label">{k}</dt><dd className={`truncate font-display font-bold uppercase ${accent ? 'text-[#5B8CFF]' : 'text-white'}`}>{v}</dd></div>
 }
-function Card({ p, i, live }: { p: P; i: number; live?: LiveInfo }) {
+function Card({ p, i, live, featured, className = '' }: { p: P; i: number; live?: LiveInfo; featured?: boolean; className?: string }) {
   const w = watchUrl(p)
   const tag = p.tags?.live[0] ?? p.tags?.general[0]
-  return <article data-vtuber={p.vtuber} className="passport relative text-white min-w-0 overflow-hidden">
+  const watch = featured && live ? [live, ...(live.also ?? [])].filter(x => /^https:\/\//.test(x.url)) : []
+  return <article data-vtuber={p.vtuber} data-live={featured ? p.vtuber : undefined} className={`passport relative text-white min-w-0 overflow-hidden ${className}`}>
     <div className="flex items-start justify-between px-3 pt-2.5">
       <span className="pp-logo">DISTRICT<span className="text-white">V</span></span>
       <span className="pp-label text-right leading-tight">No. {String(i + 1).padStart(3, '0')}<br />Welcome to Los Santos</span>
@@ -52,9 +53,13 @@ function Card({ p, i, live }: { p: P; i: number; live?: LiveInfo }) {
         <div className="grid grid-cols-2 gap-2"><F k="Affiliation" v={p.group} accent /><F k="Occupation" v={p.role ? p.role + (p.callSign ? ` · ${p.callSign}` : '') : null} /></div>
       </dl>
     </div>
+    {featured && live && <div data-testid="live-layer" className="px-3 pt-2.5">
+      {live.title && <p className="text-[12px] leading-snug text-white/75 line-clamp-2" title={live.title}>{live.title}</p>}
+      <div className="flex flex-wrap gap-1.5 pt-2 text-xs">{watch.map(x => <a key={x.url} href={x.url} target="_blank" rel="noreferrer" data-testid="live-watch" data-platform={x.platform} className={`${plat[x.platform] ?? 'bg-tower'} px-2 py-1 font-semibold inline-flex items-center gap-1`}><PlatIcon p={x.platform} size={13} />Watch on {x.platform}{x.viewers ? <span className="tabular-nums opacity-80">{fmtViewers(x.viewers)}</span> : null}<ArrowSquareOut size={12} weight={W} /></a>)}</div>
+    </div>}
     <div className="flex flex-wrap gap-1.5 px-3 pt-2.5 text-xs whitespace-nowrap">
-      {live && <a href={live.url} target="_blank" rel="noreferrer" data-testid="live-badge" title={live.title} className="live-badge px-2 py-1 font-semibold inline-flex items-center gap-1 bg-[#FF0033] text-white">{live.platform === 'Twitch' ? <TwitchLogo size={12} weight="fill" /> : <Broadcast size={12} weight="fill" />}Live{live.platform === 'Twitch' ? <span className="sr-only"> on Twitch</span> : null}{live.viewers ? <span className="tabular-nums opacity-80">{fmtViewers(live.viewers)}</span> : null}<ArrowSquareOut size={12} weight={W} /></a>}
-      {live?.also?.filter(x => /^https:\/\//.test(x.url)).map(x => <a key={x.url} href={x.url} target="_blank" rel="noreferrer" data-testid="live-also" aria-label={`Also live on ${x.platform}`} className="px-2 py-1 inline-flex items-center bg-[#FF0033] text-white"><PlatIcon p={x.platform} size={12} /></a>)}
+      {live && !featured && <a href={live.url} target="_blank" rel="noreferrer" data-testid="live-badge" title={live.title} className="live-badge px-2 py-1 font-semibold inline-flex items-center gap-1 bg-[#FF0033] text-white">{live.platform === 'Twitch' ? <TwitchLogo size={12} weight="fill" /> : <Broadcast size={12} weight="fill" />}Live{live.platform === 'Twitch' ? <span className="sr-only"> on Twitch</span> : null}{live.viewers ? <span className="tabular-nums opacity-80">{fmtViewers(live.viewers)}</span> : null}<ArrowSquareOut size={12} weight={W} /></a>}
+      {!featured && live?.also?.filter(x => /^https:\/\//.test(x.url)).map(x => <a key={x.url} href={x.url} target="_blank" rel="noreferrer" data-testid="live-also" aria-label={`Also live on ${x.platform}`} className="px-2 py-1 inline-flex items-center bg-[#FF0033] text-white"><PlatIcon p={x.platform} size={12} /></a>)}
       {w ? <a href={w} target="_blank" rel="noreferrer" className={`${plat[p.stream.platform]} px-2 py-1 font-semibold inline-flex items-center gap-1`} title={p.stream.linkSource}><PlatIcon p={p.stream.platform} /> Watch on {p.stream.platform} <ArrowSquareOut size={12} weight={W} /></a>
         : null}
       {p.altStream && <a href={p.altStream.url} target="_blank" rel="noreferrer" className={`${plat[p.altStream.platform]} px-2 py-1 font-semibold inline-flex items-center gap-1`} aria-label={`Also on ${p.altStream.platform}`}><PlatIcon p={p.altStream.platform} /></a>}
@@ -78,17 +83,9 @@ function LiveNow({ ps, live }: { ps: P[]; live: Live }) {
   const on = ps.filter(p => live[p.vtuber]?.status === 'live').sort((a, b) => (live[b.vtuber].viewers ?? 0) - (live[a.vtuber].viewers ?? 0))
   if (!on.length) return null
   return <section data-testid="live-now" aria-labelledby="live-now-h" className="max-w-7xl mx-auto px-4 pt-6">
-    <h2 id="live-now-h" className="flex items-center gap-2 font-display italic font-bold text-tower text-lg md:text-xl uppercase"><Broadcast size={18} weight="fill" className="text-[#FF0033]" />Live now<span data-testid="live-count" className="not-italic tabular-nums text-sm text-ink/50">{on.length}</span></h2>
-    <div data-testid="live-row" className="mt-3 -mx-4 px-4 pb-2 flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 sm:scroll-px-0 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4">
-      {on.map(p => { const l = live[p.vtuber], all = [l, ...(l.also ?? [])].filter(x => /^https:\/\//.test(x.url))
-        return <article key={p.vtuber} data-live={p.vtuber} className="passport text-white snap-start shrink-0 w-[260px] sm:w-auto min-w-0 p-3 flex flex-col gap-2.5">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="pp-photo shrink-0"><Avatar p={p} size={52} /></div>
-            <div className="min-w-0"><b className="block font-display font-bold text-sm leading-tight truncate">{p.vtuber}</b>{p.character && <small className="block text-[11px] text-white/60 truncate">{p.character.split('/')[0]}</small>}</div>
-          </div>
-          {l.title && <p className="text-[12px] leading-snug text-white/75 line-clamp-2 min-h-[2lh]" title={l.title}>{l.title}</p>}
-          <div className="flex flex-wrap gap-1.5 mt-auto text-xs">{all.map(x => <a key={x.url} href={x.url} target="_blank" rel="noreferrer" data-testid="live-watch" data-platform={x.platform} className={`${plat[x.platform] ?? 'bg-tower'} px-2 py-1 font-semibold inline-flex items-center gap-1`}><PlatIcon p={x.platform} size={13} />Watch on {x.platform}{x.viewers ? <span className="tabular-nums opacity-80">{fmtViewers(x.viewers)}</span> : null}<ArrowSquareOut size={12} weight={W} /></a>)}</div>
-        </article> })}
+    <h2 id="live-now-h" className="section-h flex items-baseline gap-2 uppercase">Live now<span data-testid="live-count" className="tabular-nums text-sm tracking-normal text-ink/50">{on.length}</span></h2>
+    <div data-testid="live-row" className="mt-3 -mx-4 px-4 pb-2 flex items-start sm:items-stretch gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 sm:scroll-px-0 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 xl:grid-cols-3">
+      {on.map(p => <Card key={p.vtuber} p={p} i={ps.indexOf(p)} live={live[p.vtuber]} featured className="snap-start shrink-0 w-[300px] sm:w-auto" />)}
     </div>
   </section>
 }
