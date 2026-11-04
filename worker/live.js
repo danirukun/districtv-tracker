@@ -10,7 +10,7 @@ const PROVIDERS = {
     const by = Object.fromEntries(rows.map(r => [r.channel_id, r.vtuber])), ids = Object.keys(by), out = {}
     for (let i = 0; i < ids.length; i += 50) {
       const r = await fetch('https://holodex.net/api/v2/users/live?channels=' + ids.slice(i, i + 50).join(','), { headers: { 'X-APIKEY': env.HOLODEX_API_KEY, 'user-agent': 'districtv-tracker (danirukun.com)' } })
-      if (!r.ok) throw new Error('holodex ' + r.status)
+      if (!r.ok) throw new Error('holodex ' + r.status + ' ' + (await r.text()).slice(0, 160).replace(/\s+/g, ' '))
       for (const v of await r.json()) {
         const who = by[v.channel?.id ?? v.channel_id]; if (!who || (v.status !== 'live' && v.status !== 'upcoming')) continue
         const cur = out[who]; if (cur?.status === 'live' && v.status !== 'live') continue
@@ -39,7 +39,9 @@ async function liveApi(r, env, ctx) {
   let h = await c.match(k); if (h) return h
   let s = null; try { s = await env.AV.get(LIVE_KEY, 'json') } catch { }
   const fresh = s && Date.now() - Date.parse(s.updatedAt) < STALE_MS
+  // Backstop for the cron: if the snapshot is older than 6 min, refresh it in the background (one at a time via a KV lock).
+  if ((!s || Date.now() - Date.parse(s.checkedAt ?? s.updatedAt) > 6 * 60 * 1000) && !(await env.AV.get('live:lock'))) ctx.waitUntil(env.AV.put('live:lock', '1', { expirationTtl: 60 }).then(() => pollLive(env)).catch(x => env.AV.put('live:err', JSON.stringify({ at: new Date().toISOString(), error: String(x?.stack ?? x) }))))
   const body = { updatedAt: s?.updatedAt ?? null, stale: !fresh, attribution: 'Live data from Holodex (https://holodex.net)', people: fresh ? s.people : {} }
-  h = new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60' } })
+  h = new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300, s-maxage=300' } })
   ctx.waitUntil(c.put(k, h.clone())); return h
 }

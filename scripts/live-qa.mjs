@@ -72,6 +72,9 @@ for (const w of [1440, 390]) {
     // deep link
     await page.load('?live=1&page=2')
     ok(`w${w}: deep link ?live=1&page=2`, await shown(page) === 60 && await cards(page) === 12 && await page.locator('[data-chip="live"][aria-pressed="true"]').count() === 1, `${await shown(page)} ${await cards(page)}`)
+    await page.route('**/api/live', async r => { await new Promise(x => setTimeout(x, 2500)); r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(L) }) })
+    await page.goto(BASE + '/?live=1&page=2'); await page.waitForTimeout(4000)
+    ok(`w${w}: cold load ?live=1&page=2 with slow /api/live keeps page 2`, qp(page, 'page') === '2' && await cards(page) === 12, page.url())
     await page.load('?live=1'); await page.locator('[data-page="2"]').click(); await page.waitForTimeout(300); await page.goBack(); await page.waitForTimeout(400)
     ok(`w${w}: back keeps live filter`, qp(page, 'live') === '1' && await shown(page) === 60 && qp(page, 'page') === null, page.url())
   })

@@ -115,7 +115,7 @@ function Pager({ cur, pages, total, go }: { cur: number; pages: number; total: n
   </nav>
 }
 
-export default function App({ data, live = {} }: { data: D | null; live?: Live }) {
+export default function App({ data, live = {}, liveReady = true }: { data: D | null; live?: Live; liveReady?: boolean }) {
   const ps = (data?.participants ?? []) as P[]
   const [q, setQ] = useState(''), [g, setG] = useState('All'), [pf, setPf] = useState('All'), [roleOnly, setRoleOnly] = useState(false), [occ, setOcc] = useState('All'), [liveOnly, setLiveOnly] = useState(readLive)
   const groups = useMemo(() => Object.entries(ps.reduce((a, p) => (a[grp(p)] = (a[grp(p)] ?? 0) + 1, a), {} as Record<string, number>)).sort((a, b) => a[0] === NONE ? 1 : b[0] === NONE ? -1 : b[1] - a[1]), [ps])
@@ -130,12 +130,12 @@ export default function App({ data, live = {} }: { data: D | null; live?: Live }
   const shown = ps.filter(p => match(p))
   const [page, setPage] = useState(readPage)
   const listRef = useRef<HTMLDivElement>(null)
-  const pages = Math.max(1, Math.ceil(shown.length / PER)), cur = Math.min(page, pages)
+  const pages = Math.max(1, Math.ceil(shown.length / PER)), settled = !!data && (!liveOnly || liveReady), cur = settled ? Math.min(page, pages) : page
   const visible = shown.slice((cur - 1) * PER, cur * PER)
   useEffect(() => { const f = () => { setPage(readPage()); setLiveOnly(readLive()) }; addEventListener('popstate', f); return () => removeEventListener('popstate', f) }, [])
   const first = useRef(true)
   useEffect(() => { if (first.current) { first.current = false; return } setPage(1); history.replaceState(history.state, '', pageUrl(1, liveOnly)) }, [q, g, pf, roleOnly, occ, liveOnly])
-  useEffect(() => { if (!data) return; const raw = new URLSearchParams(location.search).get('page'); if (page !== cur || raw !== (cur > 1 ? String(cur) : null)) { setPage(cur); history.replaceState(history.state, '', pageUrl(cur)) } }, [data, page, cur])
+  useEffect(() => { if (!settled) return; const raw = new URLSearchParams(location.search).get('page'); if (page !== cur || raw !== (cur > 1 ? String(cur) : null)) { setPage(cur); history.replaceState(history.state, '', pageUrl(cur)) } }, [settled, page, cur])
   const go = (n: number) => { const t = Math.min(Math.max(1, n), pages); if (t === cur) return; history.pushState(history.state, '', pageUrl(t)); setPage(t)
     const el = listRef.current?.parentElement; if (el) scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - 8), behavior: 'smooth' }) }
   const count = (o: Parameters<typeof match>[1]) => ps.filter(p => match(p, o)).length
