@@ -4,6 +4,7 @@
 // with a link to holodex.net) wherever this data is shown; the site footer carries it. Do not remove.
 // Channels Holodex does not carry (channel lookup HTTP 404) fall back to the YouTube Data API when YOUTUBE_API_KEY
 // is set. That key stays in the X-goog-api-key header. No key: those channels are left unchanged. Holodex still wins.
+// Fallback live status matches Holodex: any current broadcast. The timeline stays DistrictV-only (dv=1).
 // Twitch via Helix /streams?user_login=... (100 per call), app access token from client credentials cached in KV until
 // shortly before expiry. Without TWITCH_CLIENT_ID / TWITCH_CLIENT_SECRET the provider is skipped (no error, nothing ended).
 // A person live on both platforms keeps one entry (the one with more viewers); the other is listed under `also`.

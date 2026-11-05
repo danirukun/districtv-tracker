@@ -125,21 +125,24 @@ const DAY1 = { id: '2918840999', stream_id: '246801357900', user_id: '675644104'
 const DAY2 = { id: '2919881587', stream_id: '318238325347', user_id: '675644104', user_login: 'xiulanlong', title: '[VTUBER!] Day 2 at DistrictV!', created_at: '2026-11-04T23:00:00Z', url: 'https://www.twitch.tv/videos/2919881587', duration: '4h0m0s', view_count: 50, type: 'archive' }
 const OTHER = { id: '3000000001', stream_id: '555', user_id: '675644104', title: 'Mario Kart with friends', created_at: '2026-11-04T12:00:00Z', url: 'https://www.twitch.tv/videos/3000000001', duration: '20m10s', view_count: 10, type: 'archive' }
 const NOID = { id: '3000000002', stream_id: '', user_id: '675644104', title: 'DistrictV no stream id', created_at: '2026-11-04T08:00:00Z', url: 'https://www.twitch.tv/videos/3000000002', duration: '10m', view_count: 3, type: 'archive' }
+const LIVEARCH = { id: '2919000001', stream_id: 'liveNow999', user_id: '675644104', user_login: 'xiulanlong', title: 'DistrictV still live', created_at: '2026-11-05T20:00:00Z', url: 'https://www.twitch.tv/videos/2919000001', duration: '30m', view_count: 80, type: 'archive' }
 let VOD_STATUS = 200
 const vodFetch = async (u, o) => {
   const url = String(u)
   if (url.includes('helix/users')) { const login = new URL(url).searchParams.get('login')?.toLowerCase(); const id = login === 'xiulanlong' ? '675644104' : 'U1'; return new Response(JSON.stringify({ data: [{ id, login }] })) }
-  if (url.includes('helix/videos') && url.includes('type=archive') && url.includes('first=20')) { if (VOD_STATUS !== 200) return new Response('Bearer twitch-token-abcdef', { status: VOD_STATUS }); const uid = new URL(url).searchParams.get('user_id'); return new Response(JSON.stringify({ data: uid === '675644104' ? [DAY1, DAY2, OTHER, NOID] : [] })) }
+  if (url.includes('helix/videos') && url.includes('type=archive') && url.includes('first=20')) { if (VOD_STATUS !== 200) return new Response('Bearer twitch-token-abcdef', { status: VOD_STATUS }); const uid = new URL(url).searchParams.get('user_id'); return new Response(JSON.stringify({ data: uid === '675644104' ? [DAY1, DAY2, OTHER, NOID, LIVEARCH] : [] })) }
   return twFetch(u, o)
 }
-globalThis.fetch = vodFetch; LIVE = []; TW = []; await pollLive(tenv)
+globalThis.fetch = vodFetch; LIVE = []; TW = [tws('liveNow999', 'xiulanlong', 9, 'DistrictV still live')]; await pollLive(tenv)
+ok('twitch archive: live watch link stays on the channel', row('tw:liveNow999')?.status === 'live' && row('tw:liveNow999')?.url === 'https://www.twitch.tv/xiulanlong' && row('tw:liveNow999')?.peak_viewers === 9, row('tw:liveNow999'))
 const day1 = row('tw:246801357900'), dur1 = 5 * 3600 + 30 * 60 + 5
 ok('twitch archive: Day 1 VOD inserted from created_at and duration', day1?.participant_id === 'xiulan' && day1?.url === DAY1.url && day1?.start_at === DAY1.created_at && day1?.duration_s === dur1 && day1?.end_at === new Date(Date.parse(DAY1.created_at) + dur1 * 1000).toISOString() && day1?.peak_viewers == null && day1?.status === 'ended' && day1?.is_districtv === 1 && day1?.title === DAY1.title, day1)
 ok('twitch archive: view_count is not stored as peak viewers', day1?.peak_viewers !== 99999)
 ok('twitch archive: Day 2 keeps the live stream id and does not add the VOD id', nId('tw:318238325347') === 1 && !row('tw:2919881587') && row('tw:318238325347')?.peak_viewers === 42 && row('tw:318238325347')?.start_at === '2026-11-04T23:10:00Z' && row('tw:318238325347')?.url === DAY2.url, row('tw:318238325347'))
 ok('twitch archive: unrelated title and missing stream id are not stored', !row('tw:555') && !row('tw:3000000002') && !row('3000000001'))
-const again = JSON.stringify(day1); await pollLive(tenv)
+const again = JSON.stringify(day1); TW = []; await pollLive(tenv)
 ok('twitch archive: second pass does not duplicate or rewrite Day 1', nId('tw:246801357900') === 1 && JSON.stringify(row('tw:246801357900')) === again)
+ok('twitch archive: VOD link replaces the channel link after the stream ends', row('tw:liveNow999')?.status === 'ended' && row('tw:liveNow999')?.url === LIVEARCH.url && row('tw:liveNow999')?.peak_viewers === 9, row('tw:liveNow999'))
 const beforeArc = row('tw:246801357900'); VOD_STATUS = 429; await pollLive(tenv)
 ok('twitch archive: Helix failure leaves the saved VOD in place', JSON.stringify(row('tw:246801357900')) === JSON.stringify(beforeArc) && !String(kv.get('tw:archive:err')).includes('twitch-token-abcdef'), kv.get('tw:archive:err'))
 
@@ -180,10 +183,12 @@ CALLS = []; await pollLive(yenv)
 ok('yt: absent Holodex channel is polled, known channel is not', chCalls(RIYO) === 1 && chCalls(AIRI) === 1 && CALLS.some(c => c.url.includes('/channels?') && c.url.includes(RIYO)) && !CALLS.some(c => c.url.includes(AIRI) && c.url.includes('googleapis')), { riyo: chCalls(RIYO), airi: chCalls(AIRI) })
 ok('yt: api key stays in the header', CALLS.filter(c => c.url.includes('googleapis')).length > 0 && CALLS.filter(c => c.url.includes('googleapis')).every(c => c.key === 'super-secret-key' && !c.url.includes('super-secret-key')))
 ok('yt: live DistrictV uses actualStartTime, not publishedAt', row('Zenz4SXid1U')?.status === 'live' && row('Zenz4SXid1U').start_at === START && row('Zenz4SXid1U').participant_id === 'riyo' && row('Zenz4SXid1U').peak_viewers === 12, row('Zenz4SXid1U'))
-ok('yt: unrelated title and missing actual start are not stored', !row('luigiVid01') && !row('nostartDV1'))
+ok('yt: missing actual start is not stored', !row('nostartDV1'))
 ok('yt: Holodex live still recorded in the same poll', row('mix1')?.status === 'live' && row('mix1').participant_id === 'lan')
 const snapR = JSON.parse(kv.get('live:v1')).people['Otoharu Riyo (音晴リヨ)']
-ok('yt: live snapshot is the DistrictV stream only', snapR?.status === 'live' && snapR.url === 'https://www.youtube.com/watch?v=Zenz4SXid1U' && snapR.viewers === 12 && snapR.start === START && !String(snapR.title).includes('LUIGI'), snapR)
+ok('yt: live status shows the current broadcast, including a non-DistrictV title', snapR?.status === 'live' && snapR.url === 'https://www.youtube.com/watch?v=luigiVid01' && snapR.viewers === 500 && row('luigiVid01')?.status === 'live' && row('luigiVid01')?.is_districtv === 0, snapR)
+const dvLive = await (await streamsApi(new Request('https://x.test/api/streams?from=2026-11-04T00:02:00Z&to=2026-11-04T00:30:00Z&dv=1&t=unrelated-live'), env, ctx)).json()
+ok('yt: timeline dv=1 omits the unrelated live and keeps the DistrictV one', !dvLive.streams.some(s => s.id === 'luigiVid01') && dvLive.streams.some(s => s.id === 'Zenz4SXid1U' && s.is_districtv), dvLive.streams.map(s => [s.id, s.is_districtv]))
 CALLS = []; YTVIDS = [ytVid('Zenz4SXid1U', DV_TITLE, { live: 'live', details: { actualStartTime: START, concurrentViewers: '40' } })]; await pollLive(yenv)
 ok('yt: lifecycle stays one row and keeps the higher concurrent viewer count', nOf('Zenz4SXid1U') === 1 && row('Zenz4SXid1U')?.peak_viewers === 40 && row('Zenz4SXid1U')?.status === 'live' && chCalls(RIYO) === 0, { n: nOf('Zenz4SXid1U'), peak: row('Zenz4SXid1U')?.peak_viewers, ch: chCalls(RIYO) })
 CALLS = []; YTVIDS = [ytVid('Zenz4SXid1U', DV_TITLE, { live: 'none', details: { actualStartTime: START, actualEndTime: END } })]; LIVE = []; await pollLive(yenv)

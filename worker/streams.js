@@ -97,8 +97,8 @@ function twitchArchiveRow(v, pid) {
 function upsertTwitchArchive(env, r, now) {
   return env.DB.prepare(`INSERT INTO streams (video_id,participant_id,platform,title,url,start_at,end_at,duration_s,peak_viewers,status,source,updated_at,is_districtv,dv_matched_by)
     VALUES (?1,?2,'Twitch',?3,?4,?5,?6,?7,NULL,'ended','twitch-archive',?8,?9,?10)
-    ON CONFLICT(video_id) DO UPDATE SET url=CASE WHEN streams.url LIKE '%/videos/%' THEN streams.url ELSE excluded.url END,
-      updated_at=CASE WHEN streams.url LIKE '%/videos/%' THEN streams.updated_at ELSE excluded.updated_at END`)
+    ON CONFLICT(video_id) DO UPDATE SET url=CASE WHEN streams.status='live' OR streams.url LIKE '%/videos/%' THEN streams.url ELSE excluded.url END,
+      updated_at=CASE WHEN streams.status='live' OR streams.url LIKE '%/videos/%' THEN streams.updated_at ELSE excluded.updated_at END`)
     .bind(r.id, r.pid, r.title, r.url, r.start, r.end, r.dur, now, dvFlag(r.by), r.by)
 }
 // Helix Get Videos (type=archive), one page of 20, at most TW_ARCHIVE_N channels per poll. Documented fields only:
@@ -258,16 +258,20 @@ async function liveIdsFor(env, pids) {
   const { results } = await env.DB.prepare(`SELECT video_id FROM streams WHERE platform='YouTube' AND status='live' AND participant_id IN (SELECT value FROM json_each(?1))`).bind(JSON.stringify(ids)).all()
   return results.map(r => r.video_id)
 }
-function dvIds(items) {
+function playlistIds(items, dvOnly) {
   const ids = []
   for (const it of items ?? []) {
     const id = it.contentDetails?.videoId || it.snippet?.resourceId?.videoId
     if (!id) continue
-    const by = matchDV('YouTube', { title: it.snippet?.title ?? '', description: it.snippet?.description ?? '' })
-    if (by && by !== 'none') ids.push(id)
+    if (dvOnly) {
+      const by = matchDV('YouTube', { title: it.snippet?.title ?? '', description: it.snippet?.description ?? '' })
+      if (!by || by === 'none') continue
+    }
+    ids.push(id)
   }
   return ids
 }
+const dvIds = items => playlistIds(items, true)
 async function playlistItems(env, state, channelId, maxResults, pages) {
   let playlistId = state.uploads[channelId]
   if (!playlistId) {
@@ -315,6 +319,25 @@ export function ytRowsFromApi(items, pid) {
   return out
 }
 const exactRow = p => ({ id: p.id, pid: p.pid, title: p.title, url: p.url, start: p.start, end: p.end, dur: p.dur, status: 'ended', source: 'youtube', by: p.by })
+// Live status matches Holodex: any current broadcast, DistrictV or not. Ended history stays DistrictV-only
+// unless that video was already live (then actualEndTime closes it). Timeline reads dv=1.
+function ytPollRows(items, pid) {
+  const out = []
+  for (const v of items ?? []) {
+    if (!v?.id) continue
+    const start = v.liveStreamingDetails?.actualStartTime || null
+    if (!start) continue
+    const end = v.liveStreamingDetails?.actualEndTime || null
+    if (start >= EV_END || (end && end < EV_START)) continue
+    const title = v.snippet?.title ?? ''
+    const description = v.snippet && 'description' in v.snippet ? v.snippet.description : null
+    const by = matchDV('YouTube', { title, description: description ?? '' }) || 'none'
+    const live = v.snippet?.liveBroadcastContent === 'live' && !end
+    if (!live && by === 'none') continue
+    out.push({ id: v.id, pid, title, description: description ?? '', url: 'https://www.youtube.com/watch?v=' + v.id, start, end: end || null, dur: end ? durS(start, end) : null, status: end ? 'ended' : live ? 'live' : 'open', by, viewers: live ? ytNum(v.liveStreamingDetails?.concurrentViewers) : null })
+  }
+  return out
+}
 async function noteYt(env, e) { await env.AV.put('yt:err', JSON.stringify({ at: new Date().toISOString(), error: clipErr(env, e?.message ?? e) })) }
 async function youtubeHistory(env, state, c) {
   const items = await playlistItems(env, state, c.channel_id, 50, 2)
@@ -352,10 +375,11 @@ async function youtubeFallbackPoll(env, rows, holoChannels = []) {
       try {
         const items = await playlistItems(env, state, row.channel_id, 15, 1)
         const existing = await liveIdsFor(env, [row.participant_id])
-        const ids = [...new Set([...dvIds(items), ...existing])].slice(0, 50)
-        const parsed = ytRowsFromApi(await ytVideos(env, ids), row.participant_id)
-        const got = new Set(parsed.map(p => p.id))
-        for (const id of existing) if (!got.has(id)) keep.push(id)
+        const ids = [...new Set([...playlistIds(items, false), ...existing])].slice(0, 50)
+        const vids = await ytVideos(env, ids)
+        const returned = new Set(vids.map(v => v.id))
+        const parsed = ytPollRows(vids, row.participant_id)
+        for (const id of existing) if (!returned.has(id)) keep.push(id)
         for (const p of parsed) {
           if (p.status === 'live') {
             seen.push({ id: p.id, pid: p.pid, platform: 'YouTube', title: p.title, description: p.description ?? '', url: p.url, start: p.start, viewers: p.viewers })
