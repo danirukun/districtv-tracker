@@ -108,6 +108,12 @@
    "label": "youtube.com/@Elyza_EVE",
    "url": "https://www.youtube.com/@Elyza_EVE"
   },
+  "eris-suzukami": {
+   "channelId": "UCp_3ej2br9l9L1DSoHVDZGw",
+   "via": "pinned",
+   "label": "Eris Suzukami 【VSPO! EN】",
+   "url": null
+  },
   "eru-erudite": {
    "channelId": "UCaDMGSRik6oXYe4ZuI73Odw",
    "via": "search-exact",
@@ -148,6 +154,12 @@
    "channelId": "UCjX2SX4e9pdifgm67e6MiFw",
    "via": "search-exact",
    "label": "jellydoughnut",
+   "url": null
+  },
+  "jira-jisaki": {
+   "channelId": "UCeCWj-SiJG9SWN6wGORiLmw",
+   "via": "pinned",
+   "label": "Jira Jisaki 【VSPO! EN】",
    "url": null
   },
   "juno-umezono": {
@@ -346,6 +358,12 @@
    "channelId": "UC4WsLE_xdrnd05D05Go9oXw",
    "via": "search-exact",
    "label": "Raian Valerius Ch.",
+   "url": null
+  },
+  "remia-aotsuki": {
+   "channelId": "UCCra1t-eIlO3ULyXQQMD9Xw",
+   "via": "pinned",
+   "label": "Remia Aotsuki 【VSPO! EN】",
    "url": null
   },
   "renneedhealing": {
@@ -588,24 +606,6 @@
    "id": "b-b-muamua",
    "vtuber": "B.B. -MuaMua",
    "label": "B.B. -MuaMua / べべ もあもあ【IZIGENIA】",
-   "url": null
-  },
-  {
-   "id": "eris-suzukami",
-   "vtuber": "Eris Suzukami",
-   "label": "Eris Suzukami 【VSPO! EN】",
-   "url": null
-  },
-  {
-   "id": "jira-jisaki",
-   "vtuber": "Jira Jisaki",
-   "label": "Jira Jisaki 【VSPO! EN】",
-   "url": null
-  },
-  {
-   "id": "remia-aotsuki",
-   "vtuber": "Remia Aotsuki",
-   "label": "Remia Aotsuki 【VSPO! EN】",
    "url": null
   },
   {

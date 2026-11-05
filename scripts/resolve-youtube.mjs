@@ -9,10 +9,13 @@ export const pid = p => p.avatar?.match(/\/avatars\/(.+)\.webp/)?.[1] ?? slug(p.
 const H = { 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) Chrome/130 Safari/537.36', 'accept-language': 'en'}
 const norm = s => s.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim()
 const prev = fs.existsSync('scripts/data/youtube-channels.json') ? JSON.parse(fs.readFileSync('scripts/data/youtube-channels.json', 'utf8')).channels : {}
+// Pinned channel IDs for entries the label search can't resolve (checked by hand against the channel page).
+const pinned = fs.existsSync('scripts/data/youtube-overrides.json') ? JSON.parse(fs.readFileSync('scripts/data/youtube-overrides.json', 'utf8')) : {}
 const out = {}, unresolved = []
 for (const p of participants) {
   const s = [p.stream, p.altStream].find(s => s?.platform === 'YouTube'); if (!s) continue
   const id = pid(p); let ch = null, via
+  if (pinned[id]) { out[id] = { channelId: pinned[id], via: 'pinned', label: s.label, url: s.url ?? null }; continue }
   if (prev[id]?.label === s.label && prev[id]?.url === (s.url ?? null)) { out[id] = prev[id]; continue }
   await new Promise(r => setTimeout(r, 3000))
   try {
