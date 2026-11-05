@@ -35,7 +35,6 @@ input,select,textarea{font-size:16px!important}
 .passport::before,.passport::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}
 .passport::before{opacity:.55;background:
   linear-gradient(118deg,transparent 38%,#9fb4ff22 46%,#ffffff10 48%,transparent 56%),
-  url(/pp/sky-top.svg) 12px 0/170px 31px no-repeat,
   url(/pp/sky-bottom.svg) 0 calc(100% - 44px)/360px 64px repeat-x,
   url(/pp/waves.svg) 0 0/100% 100% no-repeat}
 .passport::after{opacity:.07;background:url(/pp/windows.svg) 0 0/14px 12px;
