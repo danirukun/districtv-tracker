@@ -4,6 +4,8 @@
 //   DESC_PER_POLL live streams whose DistrictV match is still unknown.
 // - reconcileStreams: twice a day (cron "*/20 6,18 * * *", 30 channels per run via a KV cursor) asks Holodex
 //   /api/v2/videos per channel (with descriptions) for streams since the event start and writes exact start/end + DV match.
+//   An empty list plus channel HTTP 404 is a channel Holodex does not carry. Those use the YouTube Data API
+//   (liveStreamingDetails only). Empty list plus HTTP 200 stays on Holodex. 5xx/429 leaves the cached gap unchanged.
 // - streamsApi: GET /api/streams?from=&to= (ISO)&dv=1, streams overlapping the window joined to participants, each with
 //   is_districtv and matched_by; dv=1 returns only DistrictV streams.
 const EV_START = '2026-11-03T23:00:00Z', EV_END = '2026-11-15T08:00:00Z', FETCH_FROM = '2026-11-03T11:00:00Z' /* Holodex 'from' filters on scheduled time; early starters go live before 23:00 */, RECON_N = 30, DESC_PER_POLL = 5
@@ -26,7 +28,7 @@ const MATCHERS = {
 const matchDV = (platform, m) => (MATCHERS[platform] ?? (x => dvText(x.title) ? 'title' : 'none'))(m)
 const dvFlag = by => by == null ? null : by === 'none' ? 0 : 1
 
-async function recordStreams(env, seen, providerOk) {
+async function recordStreams(env, seen, providerOk, extra = {}) {
   const now = new Date().toISOString(), st = []
   for (const v of seen) { const by = matchDV(v.platform, v); st.push(env.DB.prepare(`INSERT INTO streams (video_id,participant_id,platform,title,url,start_at,end_at,duration_s,peak_viewers,status,source,updated_at,is_districtv,dv_matched_by)
     VALUES (?1,?2,?3,?4,?5,?6,NULL,NULL,?7,'live','poll',?8,?9,?10)
@@ -36,12 +38,17 @@ async function recordStreams(env, seen, providerOk) {
       is_districtv=CASE WHEN excluded.platform='Twitch' THEN (CASE WHEN streams.dv_matched_by IN ('title','tags') THEN 1 ELSE excluded.is_districtv END) WHEN excluded.dv_matched_by='title' THEN 1 WHEN streams.dv_matched_by='title' THEN NULL ELSE streams.is_districtv END`)
     .bind(v.id, v.pid, v.platform, v.title ?? null, v.url, v.start ?? now, v.viewers ?? null, now, dvFlag(by), by)) }
   // End streams that dropped off a provider's live list, only for providers that answered this poll.
+  // extra.keep: fallback lives we could not recheck (quota, timeout, no key). extra.exact: API actualEndTime,
+  // applied after this update so a poll clock is not stored as the end.
   const okMap = typeof providerOk === 'object' && providerOk ? providerOk : { YouTube: !!providerOk }
+  const hold = new Set([...(extra.keep ?? []), ...(extra.exact ?? []).map(r => r.id)].filter(Boolean))
   for (const pf of ['YouTube', 'Twitch']) if (okMap[pf]) {
     const ids = seen.filter(v => v.platform === pf).map(v => v.id)
+    if (pf === 'YouTube') for (const id of hold) ids.push(id)
     st.push(env.DB.prepare(`UPDATE streams SET status='ended',end_at=?1,duration_s=CAST((julianday(?1)-julianday(start_at))*86400 AS INTEGER),updated_at=?1
       WHERE status='live' AND platform=?3 AND video_id NOT IN (SELECT value FROM json_each(?2))`).bind(now, JSON.stringify(ids), pf))
   }
+  for (const r of extra.exact ?? []) st.push(upsertExact(env, r, now))
   if (st.length) await env.DB.batch(st)
   // Description check for streams the title didn't settle (YouTube via Holodex /videos/{id}).
   const { results } = await env.DB.prepare(`SELECT video_id, title FROM streams WHERE platform='YouTube' AND dv_matched_by IS NULL ORDER BY status='live' DESC, start_at DESC LIMIT ${DESC_PER_POLL}`).all()
@@ -88,16 +95,36 @@ async function reconcileStreams(env) {
   const { results } = await env.DB.prepare("SELECT participant_id, channel_id FROM channels WHERE platform='YouTube' ORDER BY participant_id").all()
   let cur = Number(await env.AV.get('streams:cursor')) || 0; if (cur >= results.length) cur = 0
   const chunk = results.slice(cur, cur + RECON_N), now = new Date().toISOString(), st = [], errs = []
+  const state = await loadYt(env)
   for (const c of chunk) {
     try {
       const r = await fetch(`https://holodex.net/api/v2/videos?channel_id=${c.channel_id}&type=stream&from=${FETCH_FROM}&to=${EV_END}&limit=50&include=live_info,description`, { headers: HDX(env) })
       if (!r.ok) { errs.push(c.participant_id + ':' + r.status); continue }
-      for (const v of await r.json()) { const row = holodexRow(v, c.participant_id, 'reconcile'); if (row) st.push(upsertExact(env, row, now)) }
+      const vs = await r.json()
+      if (!Array.isArray(vs)) { errs.push(c.participant_id + ':bad'); continue }
+      if (vs.length) {
+        delete state.absent[c.channel_id]; state.present[c.channel_id] = { at: now }
+        for (const v of vs) { const row = holodexRow(v, c.participant_id, 'reconcile'); if (row) st.push(upsertExact(env, row, now)) }
+        continue
+      }
+      const gap = await hdxChannel(env, c.channel_id)
+      if (gap === 'error') { errs.push(c.participant_id + ':hdx'); continue }
+      if (gap === 'present') { delete state.absent[c.channel_id]; state.present[c.channel_id] = { at: now }; continue }
+      state.absent[c.channel_id] = { pid: c.participant_id, at: now }; delete state.present[c.channel_id]
+      if (!env.YOUTUBE_API_KEY || state.cooldownUntil > Date.now()) continue
+      try {
+        for (const row of await youtubeHistory(env, state, c)) st.push(upsertExact(env, row, now))
+      } catch (e) {
+        errs.push(c.participant_id + ':yt')
+        await env.AV.put('yt:err', JSON.stringify({ at: now, error: clipErr(env, e?.message ?? e) }))
+        state.cooldownUntil = Date.now() + (e?.badKey ? KEY_COOL_MS : COOL_MS)
+      }
     } catch (e) { errs.push(c.participant_id + ':' + String(e.message ?? e)) }
   }
   if (st.length) await env.DB.batch(st)
   const next = cur + RECON_N >= results.length ? 0 : cur + RECON_N
   await env.AV.put('streams:cursor', String(next))
+  await saveYt(env, state)
   await env.AV.put('streams:reconcile', JSON.stringify({ at: now, from: cur, channels: chunk.length, rows: st.length, errors: errs }))
 }
 const J1 = { 'content-type': 'application/json; charset=utf-8' }
@@ -118,4 +145,184 @@ async function streamsApi(r, env, ctx) {
   const json = JSON.stringify({ from, to, dv, event: { start: EV_START, end: EV_END }, attribution: 'Stream data from Holodex (https://holodex.net) & Twitch (https://www.twitch.tv)', streams })
   ctx.waitUntil(c.put(k, new Response(json, { headers: { ...J1, 'cache-control': 'public, s-maxage=120', 'x-cached-at': String(Date.now()) } })))
   return new Response(json, { headers: { ...J1, 'cache-control': 'no-store' } })
+}
+
+// ---- YouTube Data API fallback (channels Holodex answers 404 for) ----
+// Docs: https://developers.google.com/youtube/v3/docs/videos#liveStreamingDetails
+// actualStartTime / actualEndTime / concurrentViewers are the only timings and viewer counts we store.
+// playlist publishedAt is not a broadcast start. statistics.viewCount is not a peak. Quota: channels.list,
+// playlistItems.list, and videos.list are 1 unit each. search.list (100 units) is not used.
+const YT_STATE = 'yt:fallback:v1', CLASSIFY_N = 4, YT_POLL_N = 5
+const ABSENT_MS = 6 * 3600 * 1000, PRESENT_MS = 24 * 3600 * 1000, COOL_MS = 15 * 60 * 1000, KEY_COOL_MS = 6 * 3600 * 1000
+const HIST_BEFORE = new Date(Date.parse(EV_START) - 48 * 3600 * 1000).toISOString()
+function clipErr(env, s) {
+  let t = String(s ?? '').replace(/\s+/g, ' ')
+  const k = env?.YOUTUBE_API_KEY
+  if (k) t = t.split(k).join('[redacted]')
+  return t.replace(/([?&]key=)[^&\s]+/gi, '$1[redacted]').slice(0, 180)
+}
+function ytNum(x) { if (x == null || x === '') return null; const n = Number(x); return Number.isInteger(n) && n >= 0 ? n : null }
+async function loadYt(env) {
+  const s = await env.AV.get(YT_STATE, 'json')
+  const base = { absent: {}, present: {}, uploads: {}, cooldownUntil: 0, cursor: 0 }
+  if (!s || typeof s !== 'object') return base
+  return { ...base, ...s, absent: { ...(s.absent ?? {}) }, present: { ...(s.present ?? {}) }, uploads: { ...(s.uploads ?? {}) } }
+}
+const saveYt = (env, state) => env.AV.put(YT_STATE, JSON.stringify(state))
+async function hdxChannel(env, id) {
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000)
+  try {
+    const r = await fetch('https://holodex.net/api/v2/channels/' + encodeURIComponent(id), { headers: HDX(env), signal: ac.signal })
+    const status = r.status, ok = r.ok
+    try { await r.body?.cancel?.() } catch { /* response body is not needed */ }
+    if (status === 404) return 'absent'
+    if (ok) return 'present'
+    return 'error'
+  } catch { return 'error' }
+  finally { clearTimeout(t) }
+}
+async function ytGet(env, url) {
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000)
+  try {
+    const r = await fetch(url, { headers: { 'X-goog-api-key': env.YOUTUBE_API_KEY, accept: 'application/json' }, signal: ac.signal })
+    const text = await r.text()
+    if (r.ok) return JSON.parse(text)
+    let reason = ''
+    try { reason = JSON.parse(text)?.error?.errors?.[0]?.reason ?? '' } catch { /* non-JSON error page */ }
+    const err = new Error(clipErr(env, 'youtube ' + r.status + ' ' + reason + ' ' + text.slice(0, 120)))
+    err.quota = r.status === 429 || reason === 'quotaExceeded' || reason === 'rateLimitExceeded'
+    err.badKey = reason === 'keyInvalid' || reason === 'accessNotConfigured'
+    throw err
+  } catch (e) {
+    if (e?.quota || e?.badKey) throw e
+    throw new Error(clipErr(env, e?.name === 'AbortError' ? 'youtube timeout' : (e?.message ?? e)))
+  } finally { clearTimeout(t) }
+}
+async function liveIdsFor(env, pids) {
+  const ids = [...new Set(pids.filter(Boolean))]
+  if (!ids.length) return []
+  const { results } = await env.DB.prepare(`SELECT video_id FROM streams WHERE platform='YouTube' AND status='live' AND participant_id IN (SELECT value FROM json_each(?1))`).bind(JSON.stringify(ids)).all()
+  return results.map(r => r.video_id)
+}
+function dvIds(items) {
+  const ids = []
+  for (const it of items ?? []) {
+    const id = it.contentDetails?.videoId || it.snippet?.resourceId?.videoId
+    if (!id) continue
+    const by = matchDV('YouTube', { title: it.snippet?.title ?? '', description: it.snippet?.description ?? '' })
+    if (by && by !== 'none') ids.push(id)
+  }
+  return ids
+}
+async function playlistItems(env, state, channelId, maxResults, pages) {
+  let playlistId = state.uploads[channelId]
+  if (!playlistId) {
+    const ch = await ytGet(env, 'https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=' + encodeURIComponent(channelId) + '&maxResults=1')
+    playlistId = ch.items?.[0]?.contentDetails?.relatedPlaylists?.uploads || null
+    if (!playlistId) throw new Error('youtube uploads playlist missing')
+    state.uploads[channelId] = playlistId
+  }
+  const items = []
+  let token = ''
+  for (let p = 0; p < pages; p++) {
+    let url = 'https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&maxResults=' + maxResults + '&playlistId=' + encodeURIComponent(playlistId)
+    if (token) url += '&pageToken=' + encodeURIComponent(token)
+    const page = await ytGet(env, url)
+    const chunk = page.items ?? []
+    items.push(...chunk)
+    token = page.nextPageToken || ''
+    if (!token) break
+    let oldest = ''
+    for (const it of chunk) { const ts = it.contentDetails?.videoPublishedAt || it.snippet?.publishedAt || ''; if (ts && (!oldest || ts < oldest)) oldest = ts }
+    if (oldest && oldest < HIST_BEFORE) break
+  }
+  return items
+}
+async function ytVideos(env, ids) {
+  if (!ids.length) return []
+  const data = await ytGet(env, 'https://www.googleapis.com/youtube/v3/videos?part=snippet,liveStreamingDetails&maxResults=50&id=' + ids.slice(0, 50).map(encodeURIComponent).join(','))
+  return data.items ?? []
+}
+export function ytRowsFromApi(items, pid) {
+  const out = []
+  for (const v of items ?? []) {
+    if (!v?.id) continue
+    const start = v.liveStreamingDetails?.actualStartTime || null
+    if (!start) continue
+    const end = v.liveStreamingDetails?.actualEndTime || null
+    if (start >= EV_END || (end && end < EV_START)) continue
+    const title = v.snippet?.title ?? ''
+    const description = v.snippet && 'description' in v.snippet ? v.snippet.description : null
+    const by = matchDV('YouTube', { title, description })
+    if (!by || by === 'none') continue
+    const live = v.snippet?.liveBroadcastContent === 'live' && !end
+    out.push({ id: v.id, pid, title, description, url: 'https://www.youtube.com/watch?v=' + v.id, start, end: end || null, dur: end ? durS(start, end) : null, status: end ? 'ended' : live ? 'live' : 'open', by, viewers: live ? ytNum(v.liveStreamingDetails?.concurrentViewers) : null, source: 'youtube' })
+  }
+  return out
+}
+const exactRow = p => ({ id: p.id, pid: p.pid, title: p.title, url: p.url, start: p.start, end: p.end, dur: p.dur, status: 'ended', source: 'youtube', by: p.by })
+async function noteYt(env, e) { await env.AV.put('yt:err', JSON.stringify({ at: new Date().toISOString(), error: clipErr(env, e?.message ?? e) })) }
+async function youtubeHistory(env, state, c) {
+  const items = await playlistItems(env, state, c.channel_id, 50, 2)
+  const vids = await ytVideos(env, [...new Set(dvIds(items))].slice(0, 50))
+  return ytRowsFromApi(vids, c.participant_id).filter(p => p.status === 'live' || p.status === 'ended').map(p => p.status === 'live' ? { id: p.id, pid: p.pid, title: p.title, url: p.url, start: p.start, end: null, dur: null, status: 'live', source: 'youtube', by: p.by } : exactRow(p))
+}
+async function youtubeFallbackPoll(env, rows, holoChannels = []) {
+  const state = await loadYt(env), seen = [], people = {}, exact = [], keep = []
+  const protect = async pids => { keep.push(...await liveIdsFor(env, pids)) }
+  try {
+    const nowIso = new Date().toISOString(), now = Date.now()
+    for (const id of holoChannels) { if (!id) continue; state.present[id] = { at: nowIso }; delete state.absent[id] }
+    const due = rows.filter(r => {
+      const a = state.absent[r.channel_id], p = state.present[r.channel_id]
+      if (a && now - Date.parse(a.at) < ABSENT_MS) return false
+      if (p && now - Date.parse(p.at) < PRESENT_MS) return false
+      return true
+    }).sort((a, b) => a.channel_id < b.channel_id ? -1 : a.channel_id > b.channel_id ? 1 : 0).slice(0, CLASSIFY_N)
+    for (const r of due) {
+      const gap = await hdxChannel(env, r.channel_id)
+      if (gap === 'error') break
+      const at = new Date().toISOString()
+      if (gap === 'absent') { state.absent[r.channel_id] = { pid: r.participant_id, at }; delete state.present[r.channel_id] }
+      else { state.present[r.channel_id] = { at }; delete state.absent[r.channel_id] }
+    }
+    const absentRows = rows.filter(r => state.absent[r.channel_id]).sort((a, b) => a.channel_id < b.channel_id ? -1 : 1)
+    if (!env.YOUTUBE_API_KEY || state.cooldownUntil > now) { await protect(absentRows.map(r => r.participant_id)); await saveYt(env, state); return { seen, people, keep, exact } }
+    const n = absentRows.length, start = n ? (state.cursor || 0) % n : 0, batch = []
+    for (let i = 0; i < Math.min(YT_POLL_N, n); i++) batch.push(absentRows[(start + i) % n])
+    state.cursor = n ? (start + batch.length) % n : 0
+    const inBatch = new Set(batch.map(r => r.channel_id))
+    await protect(absentRows.filter(r => !inBatch.has(r.channel_id)).map(r => r.participant_id))
+    for (let i = 0; i < batch.length; i++) {
+      const row = batch[i]
+      try {
+        const items = await playlistItems(env, state, row.channel_id, 15, 1)
+        const existing = await liveIdsFor(env, [row.participant_id])
+        const ids = [...new Set([...dvIds(items), ...existing])].slice(0, 50)
+        const parsed = ytRowsFromApi(await ytVideos(env, ids), row.participant_id)
+        const got = new Set(parsed.map(p => p.id))
+        for (const id of existing) if (!got.has(id)) keep.push(id)
+        for (const p of parsed) {
+          if (p.status === 'live') {
+            seen.push({ id: p.id, pid: p.pid, platform: 'YouTube', title: p.title, description: p.description ?? '', url: p.url, start: p.start, viewers: p.viewers })
+            const cur = people[row.vtuber]
+            if (!cur || (p.viewers ?? 0) > (cur.viewers ?? 0)) people[row.vtuber] = { platform: 'YouTube', status: 'live', title: p.title, url: p.url, viewers: p.viewers, start: p.start }
+          } else if (p.status === 'ended') exact.push(exactRow(p))
+          else keep.push(p.id)
+        }
+      } catch (e) {
+        await noteYt(env, e)
+        state.cooldownUntil = Date.now() + (e?.badKey ? KEY_COOL_MS : COOL_MS)
+        await protect(batch.slice(i).map(r => r.participant_id))
+        break
+      }
+    }
+    await saveYt(env, state)
+    return { seen, people, keep, exact }
+  } catch (e) {
+    await noteYt(env, e)
+    try { await protect(rows.filter(r => state.absent[r.channel_id]).map(r => r.participant_id)) } catch { /* keep the ids already collected */ }
+    try { await saveYt(env, state) } catch { /* KV write failed; the live rows stay protected for this poll */ }
+    return { seen, people, keep, exact }
+  }
 }
