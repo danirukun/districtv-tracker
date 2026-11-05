@@ -1,8 +1,8 @@
 {
-  "lastRun": "2026-11-04T21:10:00Z",
+  "lastRun": "2026-11-05T17:03:00Z",
   "window": {
-    "from": "2026-11-04T17:05:00Z",
-    "to": "2026-11-04T21:10:00Z"
+    "from": "2026-11-05T13:06:00Z",
+    "to": "2026-11-05T17:03:00Z"
   },
   "queries": [
     "#DistrictV2 (ID OR passport OR joining OR character)",
@@ -164,7 +164,10 @@
       "2117703091793666056": "daipanchan clock timezone request, not entry correction",
       "2117707990317015324": "ymmu33y - fan art",
       "2117681351273123947": "Nkr_VD - fan art",
-      "2117706148304523529": "chirisazu - fan bingo"
+      "2117706148304523529": "chirisazu - fan bingo",
+      "2118130424647983307": "bun_mii asks to be added; already on tracker",
+      "2118130304091095112": "akty1112 reports X pfp links led back to site (earlier, may be fixed)",
+      "2118387157014650915": "fungi_v asks how to submit VODs for unlisted VTubers (question, not a self-correction)"
     },
     "uncertain": {
       "OpheliaZitaVT": "Name TBA (sheet: Tba)",

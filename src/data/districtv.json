@@ -3131,6 +3131,38 @@
       }
     },
     {
+      "vtuber": "Hirano Kokoro",
+      "character": "Ro Signal",
+      "stream": {
+        "label": "twitch.tv/hiranokokoro",
+        "url": "https://www.twitch.tv/hiranokokoro",
+        "platform": "Twitch",
+        "linkSource": "X bio"
+      },
+      "x": "https://x.com/HiranoKokoroCh",
+      "group": "Indie",
+      "groupSource": "X",
+      "role": null,
+      "callSign": null,
+      "reference": null,
+      "sources": [
+        "X"
+      ],
+      "conflicts": [],
+      "idTweet": "https://x.com/HiranoKokoroCh/status/2118445212720878063",
+      "altStream": {
+        "label": "youtube.com/@HiranoKokoro",
+        "url": "https://www.youtube.com/@HiranoKokoro",
+        "platform": "YouTube",
+        "linkSource": "X bio"
+      },
+      "avatar": "/avatars/hirano-kokoro.webp",
+      "avatarSource": {
+        "type": "twitch",
+        "url": "https://static-cdn.jtvnw.net/jtv_user_pictures/c1c639f7-c6b7-4f30-acf3-0ec12c50f42b-profile_image-300x300.png"
+      }
+    },
+    {
       "vtuber": "Hitori Achylz",
       "character": "Hiro Hardinal",
       "stream": {

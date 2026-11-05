@@ -444,5 +444,16 @@
   "idTweet": "https://x.com/bun_mii/status/2117823355738902632",
   "source": "fan request",
   "idTweetOverride": "https://x.com/bun_mii/status/2117823355738902632"
+ },
+ {
+  "vtuber": "Hirano Kokoro",
+  "character": "Ro Signal",
+  "x": "https://x.com/HiranoKokoroCh",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/hiranokokoro",
+  "alt": "https://www.youtube.com/@HiranoKokoro",
+  "idTweet": "https://x.com/HiranoKokoroCh/status/2118445212720878063",
+  "source": "fan request",
+  "idTweetOverride": "https://x.com/HiranoKokoroCh/status/2118445212720878063"
  }
 ]
