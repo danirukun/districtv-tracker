@@ -48,6 +48,12 @@
    "label": "Azeria",
    "url": null
   },
+  "b-b-muamua": {
+   "channelId": "UC0Jt3GnPJyOjvXCNN2mIQug",
+   "via": "holodex",
+   "label": "B.B. -MuaMua / べべ もあもあ【IZIGENIA】",
+   "url": null
+  },
   "bima-bayusena": {
    "channelId": "UC-fyBdgoxN1VumuKcIB2bGg",
    "via": "search-exact",
@@ -444,6 +450,12 @@
    "label": "https://www.youtube.com/@sakimojika",
    "url": "https://www.youtube.com/@sakimojika"
   },
+  "sakino-airi": {
+   "channelId": "UCDc807KfjvWuX7hxuCUYIdA",
+   "via": "search-exact",
+   "label": "Sakino Airi / 咲乃愛莉",
+   "url": null
+  },
   "sanpaku": {
    "channelId": "UCQl8t0jnREmlUpGZfnbHlLw",
    "via": "page",
@@ -601,18 +613,5 @@
    "url": "https://www.youtube.com/@Thezombabee"
   }
  },
- "unresolved": [
-  {
-   "id": "b-b-muamua",
-   "vtuber": "B.B. -MuaMua",
-   "label": "B.B. -MuaMua / べべ もあもあ【IZIGENIA】",
-   "url": null
-  },
-  {
-   "id": "sakino-airi",
-   "vtuber": "Sakino Airi (咲乃愛莉)",
-   "label": "Sakino Airi / 咲乃愛莉",
-   "url": null
-  }
- ]
+ "unresolved": []
 }
