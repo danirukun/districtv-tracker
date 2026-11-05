@@ -11,7 +11,7 @@ body{background:var(--color-paper);color:var(--color-ink);font-family:var(--font
 h2{font-family:var(--font-label)!important;font-style:normal!important;font-weight:800!important;font-size:11px;letter-spacing:.14em;color:var(--color-ink)!important}
 h2.section-h{font-size:20px;letter-spacing:.1em;line-height:1.2}@media(min-width:768px){h2.section-h{font-size:24px}}
 /* Passport + boarding pass, from the event's ID template (design-refs/erisa-id-card.jpg) */
-.passport{background:#1C1F3A;background-image:repeating-linear-gradient(115deg,#ffffff08 0 1px,transparent 1px 14px),repeating-linear-gradient(25deg,#ffffff06 0 1px,transparent 1px 14px),linear-gradient(#242a55,#15172b);border:2.5px solid var(--color-ink);box-shadow:4px 4px 0 var(--color-ink);border-radius:0}
+.passport{border:2.5px solid var(--color-ink);box-shadow:4px 4px 0 var(--color-ink);border-radius:0}
 .pp-label{font-family:var(--font-label);font-weight:800;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#ffffffb0}
 .pp-logo{font-family:var(--font-display);font-style:italic;font-weight:700;font-size:15px;color:var(--color-cyan);letter-spacing:.02em;text-shadow:0 0 8px #5FD0F780}
 .pp-photo{width:88px;height:88px;background:#8FA3E8;padding:1px;box-shadow:0 0 0 1px #ffffff40;overflow:hidden}
@@ -29,18 +29,15 @@ input,select,textarea{font-size:16px!important}
   button:disabled, [aria-disabled="true"], select:disabled, input:disabled { cursor: not-allowed }
 }
 
-/* Passport background: recreates the official DistrictV ID template (preview). Variant via html[data-pp]. */
-.passport{--pp-o:1;--pp-w:.12;background:#14172f linear-gradient(160deg,#1d2350 0%,#14172f 55%,#101226 100%)}
-html[data-pp=subtle] .passport{--pp-o:.55;--pp-w:.07}
-html[data-pp=old] .passport{--pp-o:0;--pp-w:0}
+/* Passport background: recreates the official DistrictV ID template (subtle). */
+.passport{background:#14172f linear-gradient(160deg,#1d2350 0%,#14172f 55%,#101226 100%)}
 .passport>*{position:relative;z-index:1}
 .passport::before,.passport::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}
-.passport::before{opacity:var(--pp-o);background:
+.passport::before{opacity:.55;background:
   linear-gradient(118deg,transparent 38%,#9fb4ff22 46%,#ffffff10 48%,transparent 56%),
   url(/pp/sky-top.svg) 14px 0/150px 40px no-repeat,
   url(/pp/sky-bottom.svg) 0 calc(100% - 44px)/360px 64px repeat-x,
   url(/pp/waves.svg) 0 0/100% 100% no-repeat}
-.passport::after{opacity:var(--pp-w);background:url(/pp/windows.svg) 0 0/14px 12px;
+.passport::after{opacity:.07;background:url(/pp/windows.svg) 0 0/14px 12px;
   -webkit-mask-image:linear-gradient(90deg,transparent 55%,#000 80%),linear-gradient(#000 25%,transparent 60%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(90deg,transparent 55%,#000 80%),linear-gradient(#000 25%,transparent 60%);mask-composite:intersect}
-html[data-pp=old] .passport{background:#1C1F3A;background-image:repeating-linear-gradient(115deg,#ffffff08 0 1px,transparent 1px 14px),repeating-linear-gradient(25deg,#ffffff06 0 1px,transparent 1px 14px),linear-gradient(#242a55,#15172b)}

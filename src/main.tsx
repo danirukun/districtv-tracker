@@ -8,5 +8,4 @@ function Root() {
   return <App data={data} live={live} liveReady={liveReady} />
 }
 const path = location.pathname.replace(/\/$/, '')
-{ const v = new URLSearchParams(location.search).get('pp'); if (v) document.documentElement.dataset.pp = v }
 createRoot(document.getElementById('root')!).render(path.startsWith('/widget/clock') ? <WidgetClock /> : path === '/widget' ? <WidgetConfig /> : path === '/timeline' ? <Timeline /> : path === '/privacy' ? <Privacy /> : <Root />)
