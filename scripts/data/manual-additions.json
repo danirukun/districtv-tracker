@@ -442,6 +442,7 @@
   "stream": "https://www.twitch.tv/bun_mii",
   "alt": "https://www.youtube.com/@bun_mii",
   "idTweet": "https://x.com/bun_mii/status/2117823355738902632",
-  "source": "fan request"
+  "source": "fan request",
+  "idTweetOverride": "https://x.com/bun_mii/status/2117823355738902632"
  }
 ]
