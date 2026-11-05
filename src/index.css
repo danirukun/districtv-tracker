@@ -28,3 +28,19 @@ input,select,textarea{font-size:16px!important}
   button, a[href], [role="button"], select, summary, label:has(> input[type="checkbox"]), label:has(> input[type="radio"]), label[for], input[type="checkbox"], input[type="radio"], input[type="range"], input[type="color"], [data-bar] { cursor: pointer }
   button:disabled, [aria-disabled="true"], select:disabled, input:disabled { cursor: not-allowed }
 }
+
+/* Passport background: recreates the official DistrictV ID template (preview). Variant via html[data-pp]. */
+.passport{--pp-o:1;--pp-w:.12;background:#14172f linear-gradient(160deg,#1d2350 0%,#14172f 55%,#101226 100%)}
+html[data-pp=subtle] .passport{--pp-o:.55;--pp-w:.07}
+html[data-pp=old] .passport{--pp-o:0;--pp-w:0}
+.passport>*{position:relative;z-index:1}
+.passport::before,.passport::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}
+.passport::before{opacity:var(--pp-o);background:
+  linear-gradient(118deg,transparent 38%,#9fb4ff22 46%,#ffffff10 48%,transparent 56%),
+  url(/pp/sky-top.svg) 14px 0/150px 40px no-repeat,
+  url(/pp/sky-bottom.svg) 0 calc(100% - 44px)/360px 64px repeat-x,
+  url(/pp/waves.svg) 0 0/100% 100% no-repeat}
+.passport::after{opacity:var(--pp-w);background:url(/pp/windows.svg) 0 0/14px 12px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 55%,#000 80%),linear-gradient(#000 25%,transparent 60%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 55%,#000 80%),linear-gradient(#000 25%,transparent 60%);mask-composite:intersect}
+html[data-pp=old] .passport{background:#1C1F3A;background-image:repeating-linear-gradient(115deg,#ffffff08 0 1px,transparent 1px 14px),repeating-linear-gradient(25deg,#ffffff06 0 1px,transparent 1px 14px),linear-gradient(#242a55,#15172b)}
