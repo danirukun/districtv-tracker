@@ -60,9 +60,12 @@ async function recordStreams(env, seen, providerOk, extra = {}) {
   }
   if (up.length) await env.DB.batch(up)
   if (okMap.Twitch) try { await twitchVods(env) } catch { }
+  if (okMap.Twitch) try { await twitchArchiveBackfill(env) } catch { }
 }
 // Ended Twitch streams: swap the channel link for the VOD (Helix /videos type=archive carries stream_id). Up to 5 per poll,
 // only streams that ended in the last 6 hours (VODs appear right after; older ones without a VOD keep the channel link).
+// twitchArchiveBackfill reads the same Helix videos list for archives the live poll never saw. The row id is tw:<stream_id>,
+// the same id live capture uses, so a later live row and this VOD stay one record. view_count is not a peak.
 async function twitchVods(env) {
   const { results } = await env.DB.prepare(`SELECT s.video_id, s.participant_id, c.channel_id login FROM streams s JOIN channels c ON c.participant_id=s.participant_id AND c.platform='Twitch'
     WHERE s.platform='Twitch' AND s.status='ended' AND s.url NOT LIKE '%/videos/%' AND s.end_at > ?1 ORDER BY s.end_at DESC LIMIT 5`).bind(new Date(Date.now() - 6 * 3600e3).toISOString()).all()
@@ -73,6 +76,58 @@ async function twitchVods(env) {
     if (v) up.push(env.DB.prepare('UPDATE streams SET url=?2 WHERE video_id=?1').bind(r.video_id, v.url))
   }
   if (up.length) await env.DB.batch(up)
+}
+const TW_ARCHIVE_N = 5
+function twitchDur(s) {
+  const m = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/.exec(String(s ?? '').trim())
+  if (!m || (!m[1] && !m[2] && !m[3])) return null
+  return Number(m[1] || 0) * 3600 + Number(m[2] || 0) * 60 + Number(m[3] || 0)
+}
+function twitchArchiveRow(v, pid) {
+  const streamId = v?.stream_id ? String(v.stream_id) : ''
+  const start = v?.created_at || null
+  const dur = twitchDur(v?.duration)
+  if (!streamId || !start || Number.isNaN(Date.parse(start)) || dur == null) return null
+  const end = new Date(Date.parse(start) + dur * 1000).toISOString()
+  if (start >= EV_END || end < EV_START) return null
+  const by = matchDV('Twitch', { title: v.title, tags: [] })
+  if (!by || by === 'none') return null
+  return { id: 'tw:' + streamId, pid, title: v.title ?? null, url: v.url || ('https://www.twitch.tv/videos/' + v.id), start, end, dur, by }
+}
+function upsertTwitchArchive(env, r, now) {
+  return env.DB.prepare(`INSERT INTO streams (video_id,participant_id,platform,title,url,start_at,end_at,duration_s,peak_viewers,status,source,updated_at,is_districtv,dv_matched_by)
+    VALUES (?1,?2,'Twitch',?3,?4,?5,?6,?7,NULL,'ended','twitch-archive',?8,?9,?10)
+    ON CONFLICT(video_id) DO UPDATE SET url=CASE WHEN streams.url LIKE '%/videos/%' THEN streams.url ELSE excluded.url END,
+      updated_at=CASE WHEN streams.url LIKE '%/videos/%' THEN streams.updated_at ELSE excluded.updated_at END`)
+    .bind(r.id, r.pid, r.title, r.url, r.start, r.end, r.dur, now, dvFlag(r.by), r.by)
+}
+// Helix Get Videos (type=archive), one page of 20, at most TW_ARCHIVE_N channels per poll. Documented fields only:
+// https://dev.twitch.tv/docs/api/reference/#get-videos — created_at, duration, stream_id, url, title. Not view_count.
+async function twitchArchiveBackfill(env) {
+  if (!env.TWITCH_CLIENT_ID || !env.TWITCH_CLIENT_SECRET) return
+  const { results } = await env.DB.prepare("SELECT participant_id, channel_id FROM channels WHERE platform='Twitch' ORDER BY participant_id").all()
+  if (!results.length) return
+  let cur = Number(await env.AV.get('tw:archive:cursor')) || 0
+  if (cur >= results.length) cur = 0
+  const n = Math.min(TW_ARCHIVE_N, results.length), batch = []
+  for (let i = 0; i < n; i++) batch.push(results[(cur + i) % results.length])
+  let advanced = n
+  const now = new Date().toISOString(), st = []
+  for (let i = 0; i < batch.length; i++) {
+    const c = batch[i]
+    try {
+      const u = (await helix(env, 'https://api.twitch.tv/helix/users?login=' + encodeURIComponent(c.channel_id))).data?.[0]
+      if (!u?.id) continue
+      const vids = (await helix(env, `https://api.twitch.tv/helix/videos?user_id=${encodeURIComponent(u.id)}&type=archive&first=20`)).data ?? []
+      for (const v of vids) { const row = twitchArchiveRow(v, c.participant_id); if (row) st.push(upsertTwitchArchive(env, row, now)) }
+    } catch (e) {
+      advanced = i
+      await env.AV.put('tw:archive:err', JSON.stringify({ at: now, error: clipErr(env, e?.message ?? e) }))
+      break
+    }
+  }
+  if (st.length) await env.DB.batch(st)
+  await env.AV.put('tw:archive:cursor', String((cur + advanced) % results.length))
 }
 function holodexRow(v, pid, source) {
   const start = v.start_actual, end = v.status === 'past' ? (v.end_actual ?? null) : null
@@ -157,9 +212,8 @@ const ABSENT_MS = 6 * 3600 * 1000, PRESENT_MS = 24 * 3600 * 1000, COOL_MS = 15 *
 const HIST_BEFORE = new Date(Date.parse(EV_START) - 48 * 3600 * 1000).toISOString()
 function clipErr(env, s) {
   let t = String(s ?? '').replace(/\s+/g, ' ')
-  const k = env?.YOUTUBE_API_KEY
-  if (k) t = t.split(k).join('[redacted]')
-  return t.replace(/([?&]key=)[^&\s]+/gi, '$1[redacted]').slice(0, 180)
+  for (const k of [env?.YOUTUBE_API_KEY, env?.TWITCH_CLIENT_SECRET, env?.TWITCH_CLIENT_ID]) if (k && k.length >= 8) t = t.split(k).join('[redacted]')
+  return t.replace(/([?&]key=)[^&\s]+/gi, '$1[redacted]').replace(/Bearer\s+\S+/gi, 'Bearer [redacted]').slice(0, 180)
 }
 function ytNum(x) { if (x == null || x === '') return null; const n = Number(x); return Number.isInteger(n) && n >= 0 ? n : null }
 async function loadYt(env) {

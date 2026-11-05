@@ -22,6 +22,7 @@
   "channels": "node scripts/resolve-youtube.mjs",
   "twitch": "node scripts/resolve-twitch.mjs",
   "test:streams": "node scripts/streams-test.mjs",
+  "test:cast": "node scripts/cast-links-test.mjs",
   "streams:backfill": "node scripts/streams-backfill.mjs",
   "test:timeline": "node scripts/streams-test.mjs && node scripts/timeline-qa.mjs"
  },

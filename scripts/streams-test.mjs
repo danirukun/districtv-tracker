@@ -117,6 +117,32 @@ ok('twitch: ended stream gets VOD url', row('tw:902').status === 'ended' && row(
 const r7 = await (await streamsApi(new Request('https://x.test/api/streams?from=2026-11-04T14:00:00Z&to=2026-11-04T23:00:00Z&dv=1&t=tw'), env, ctx)).json()
 ok('twitch: api dv=1 includes tag + title matches', ['tw:901', 'tw:902'].every(i => r7.streams.some(s => s.id === i && s.platform === 'Twitch')), r7.streams.map(s => [s.id, s.matched_by]))
 
+// Helix archive backfill: one row per live stream id (tw:<stream_id>). VOD view_count is not a peak.
+db.exec("INSERT INTO participants VALUES ('xiulan','Xiulan Long','Xilia Long-Sterling','Indie',NULL); INSERT INTO channels VALUES ('xiulan','Twitch','xiulanlong','')")
+db.run("INSERT INTO streams (video_id,participant_id,platform,title,url,start_at,end_at,duration_s,peak_viewers,status,source,updated_at,is_districtv,dv_matched_by) VALUES ('tw:318238325347','xiulan','Twitch','[VTUBER!] Day 2 at DistrictV!','https://www.twitch.tv/xiulanlong','2026-11-04T23:10:00Z','2026-11-05T04:00:00Z',17400,42,'ended','poll','2026-11-05T04:00:00Z',1,'title')")
+const nId = id => { const s = db.prepare('SELECT count(*) n FROM streams WHERE video_id=?'); s.bind([id]); const n = s.step() ? s.getAsObject().n : null; s.free(); return n }
+const DAY1 = { id: '2918840999', stream_id: '246801357900', user_id: '675644104', user_login: 'xiulanlong', title: '[VTUBER!] Want a fraction of my fortune? Day 1 at DistrictV!', created_at: '2026-11-03T23:06:11Z', url: 'https://www.twitch.tv/videos/2918840999', duration: '5h30m05s', view_count: 99999, type: 'archive' }
+const DAY2 = { id: '2919881587', stream_id: '318238325347', user_id: '675644104', user_login: 'xiulanlong', title: '[VTUBER!] Day 2 at DistrictV!', created_at: '2026-11-04T23:00:00Z', url: 'https://www.twitch.tv/videos/2919881587', duration: '4h0m0s', view_count: 50, type: 'archive' }
+const OTHER = { id: '3000000001', stream_id: '555', user_id: '675644104', title: 'Mario Kart with friends', created_at: '2026-11-04T12:00:00Z', url: 'https://www.twitch.tv/videos/3000000001', duration: '20m10s', view_count: 10, type: 'archive' }
+const NOID = { id: '3000000002', stream_id: '', user_id: '675644104', title: 'DistrictV no stream id', created_at: '2026-11-04T08:00:00Z', url: 'https://www.twitch.tv/videos/3000000002', duration: '10m', view_count: 3, type: 'archive' }
+let VOD_STATUS = 200
+const vodFetch = async (u, o) => {
+  const url = String(u)
+  if (url.includes('helix/users')) { const login = new URL(url).searchParams.get('login')?.toLowerCase(); const id = login === 'xiulanlong' ? '675644104' : 'U1'; return new Response(JSON.stringify({ data: [{ id, login }] })) }
+  if (url.includes('helix/videos') && url.includes('type=archive') && url.includes('first=20')) { if (VOD_STATUS !== 200) return new Response('Bearer twitch-token-abcdef', { status: VOD_STATUS }); const uid = new URL(url).searchParams.get('user_id'); return new Response(JSON.stringify({ data: uid === '675644104' ? [DAY1, DAY2, OTHER, NOID] : [] })) }
+  return twFetch(u, o)
+}
+globalThis.fetch = vodFetch; LIVE = []; TW = []; await pollLive(tenv)
+const day1 = row('tw:246801357900'), dur1 = 5 * 3600 + 30 * 60 + 5
+ok('twitch archive: Day 1 VOD inserted from created_at and duration', day1?.participant_id === 'xiulan' && day1?.url === DAY1.url && day1?.start_at === DAY1.created_at && day1?.duration_s === dur1 && day1?.end_at === new Date(Date.parse(DAY1.created_at) + dur1 * 1000).toISOString() && day1?.peak_viewers == null && day1?.status === 'ended' && day1?.is_districtv === 1 && day1?.title === DAY1.title, day1)
+ok('twitch archive: view_count is not stored as peak viewers', day1?.peak_viewers !== 99999)
+ok('twitch archive: Day 2 keeps the live stream id and does not add the VOD id', nId('tw:318238325347') === 1 && !row('tw:2919881587') && row('tw:318238325347')?.peak_viewers === 42 && row('tw:318238325347')?.start_at === '2026-11-04T23:10:00Z' && row('tw:318238325347')?.url === DAY2.url, row('tw:318238325347'))
+ok('twitch archive: unrelated title and missing stream id are not stored', !row('tw:555') && !row('tw:3000000002') && !row('3000000001'))
+const again = JSON.stringify(day1); await pollLive(tenv)
+ok('twitch archive: second pass does not duplicate or rewrite Day 1', nId('tw:246801357900') === 1 && JSON.stringify(row('tw:246801357900')) === again)
+const beforeArc = row('tw:246801357900'); VOD_STATUS = 429; await pollLive(tenv)
+ok('twitch archive: Helix failure leaves the saved VOD in place', JSON.stringify(row('tw:246801357900')) === JSON.stringify(beforeArc) && !String(kv.get('tw:archive:err')).includes('twitch-token-abcdef'), kv.get('tw:archive:err'))
+
 // YouTube channels Holodex does not carry (channel lookup 404). Holodex stays primary.
 // Times and viewer counts come only from videos.list liveStreamingDetails — never from RSS publishedAt or statistics.viewCount.
 const RIYO = 'UCiteZBimkFQFm7C152YVqCA', AIRI = 'UCDc807KfjvWuX7hxuCUYIdA'
