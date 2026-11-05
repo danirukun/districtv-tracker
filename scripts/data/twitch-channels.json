@@ -1,5 +1,5 @@
 {
- "resolvedAt": "2026-11-04T23:02:28.413Z",
+ "resolvedAt": "2026-11-05T00:03:57.607Z",
  "channels": {
   "aito-hatsuki": {
    "login": "hatsukivt",
@@ -377,6 +377,12 @@
    "login": "inaraphim",
    "userId": "554457660",
    "displayName": "inaraphim",
+   "via": "stream-url"
+  },
+  "inari-reiju": {
+   "login": "inarireiju",
+   "userId": "37679159",
+   "displayName": "InariReiju",
    "via": "stream-url"
   },
   "inazuma-superspeed": {
@@ -953,6 +959,12 @@
    "login": "yanderegg",
    "userId": "955390092",
    "displayName": "YanderEgg",
+   "via": "stream-url"
+  },
+  "yozora-hoshizora": {
+   "login": "yozorahoshizora",
+   "userId": "677670291",
+   "displayName": "YozoraHoshizora",
    "via": "stream-url"
   },
   "yupina": {

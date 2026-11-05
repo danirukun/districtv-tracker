@@ -433,5 +433,15 @@
   "group": "ARP",
   "stream": "https://www.youtube.com/channel/UCPtSgQ5-yCPl9wbo5w7tmWQ",
   "idTweet": "https://x.com/Evalia_ARP/status/2117990442386293233"
+ },
+ {
+  "vtuber": "Mii",
+  "character": "Ms. Terri",
+  "x": "https://x.com/bun_mii",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/bun_mii",
+  "alt": "https://www.youtube.com/@bun_mii",
+  "idTweet": "https://x.com/bun_mii/status/2117823355738902632",
+  "source": "fan request"
  }
 ]
