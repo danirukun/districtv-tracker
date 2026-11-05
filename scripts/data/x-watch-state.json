@@ -1,8 +1,8 @@
 {
-  "lastRun": "2026-11-05T17:03:00Z",
+  "lastRun": "2026-11-05T21:12:00Z",
   "window": {
-    "from": "2026-11-05T13:06:00Z",
-    "to": "2026-11-05T17:03:00Z"
+    "from": "2026-11-05T17:03:00Z",
+    "to": "2026-11-05T21:12:00Z"
   },
   "queries": [
     "#DistrictV2 (ID OR passport OR joining OR character)",
@@ -40,7 +40,14 @@
       "2117677305963384900": "ZaynAratos (Zayn Aratos, John Newsman)",
       "2117673833973022934": "MukuMamai (Muku Mamai, Hom Laise)",
       "2117682626639356000": "renniesaurus (rennie, character not named)",
-      "2117990442386293233": "Evalia_ARP (Evalia, Anita Fortune; passport, quotes official post)"
+      "2117990442386293233": "Evalia_ARP (Evalia, Anita Fortune; passport, quotes official post)",
+      "2118440948116169083": "NatACult (Nat, Oasis \"Ace\" Heart)",
+      "2118442517423116621": "AtelierAnoko (Anoko, Twinlight Sprinkle)",
+      "2118369622365983135": "luckyloveshot (lucky loveshot, Chapel Roam)",
+      "2118226876867239996": "PlushyBunni (Muri, character not named)",
+      "2118146278068805740": "ubebechizu (Ubebe Chizu, Dorita Explorita)",
+      "2118439886256734241": "YasushiPandoru (Yasushi Pandoru, Mani)",
+      "2118445212720878063": "HiranoKokoroCh (Hirano Kokoro, Ro Signal; already in data via fan request)"
     },
     "corrected": {
       "2117177703233433928": "himuimo character -> Strawberry Kurosaki",
@@ -167,7 +174,9 @@
       "2117706148304523529": "chirisazu - fan bingo",
       "2118130424647983307": "bun_mii asks to be added; already on tracker",
       "2118130304091095112": "akty1112 reports X pfp links led back to site (earlier, may be fixed)",
-      "2118387157014650915": "fungi_v asks how to submit VODs for unlisted VTubers (question, not a self-correction)"
+      "2118387157014650915": "fungi_v asks how to submit VODs (already skipped)",
+      "2118392056435601514": "yesimdii - fan art (#PendorArt #Finanart LSPD roster)",
+      "2118386896632234354": "RAINEra1ngoaway - clipper"
     },
     "uncertain": {
       "OpheliaZitaVT": "Name TBA (sheet: Tba)",
@@ -180,7 +189,8 @@
       "Sakuya_Taiyo": "2117600813636071797: hype post only; display name hints Kerr Eversea, no explicit joining/ID",
       "WaffoBaffo": "2117571260951806315: 'You'll probably see ol' Jhonny running around' - tentative",
       "vcenchantress": "2117566439779635424: 'new criminaaal!' quoting 2117541712469827663 - unclear if self",
-      "2117718551721058468": "ReyaSkyheart 'Hans ze Bouncer and Johnny arrive' - second character Hans? kept Johnny Tallahassee"
+      "2117718551721058468": "ReyaSkyheart 'Hans ze Bouncer and Johnny arrive' - second character Hans? kept Johnny Tallahassee",
+      "YasushiPandoru character": "Posted as MANI FOLD INTO THE FRAY / Can Mani become...; stored as Mani"
     }
   }
 }
