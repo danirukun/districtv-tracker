@@ -1696,7 +1696,8 @@
       "reference": null,
       "sources": [
         "sheet",
-        "sheet2"
+        "sheet2",
+        "X"
       ],
       "conflicts": [],
       "avatar": "/avatars/coda.webp",
@@ -1713,6 +1714,12 @@
       "avatarSource": {
         "type": "youtube",
         "url": "https://yt3.googleusercontent.com/N5-o8OH8zzZYVbVMzfw2BvSsYWW7mKq7BCbI9Bra9RfwGdsMWAnnYFs6pEDR1PDjLEoMl7R-yg=s900-c-k-c0x00ffffff-no-rj"
+      },
+      "altStream": {
+        "label": "twitch.tv/codaisgone",
+        "url": "https://www.twitch.tv/codaisgone",
+        "platform": "Twitch",
+        "linkSource": "X bio"
       }
     },
     {

@@ -505,5 +505,16 @@
   "group": "Indie",
   "stream": "https://www.twitch.tv/yasushipandoru",
   "idTweet": "https://x.com/YasushiPandoru/status/2118439886256734241"
+ },
+ {
+  "vtuber": "coda",
+  "character": "Forgotten EBoy",
+  "x": "https://x.com/codaisgone",
+  "group": "Indie",
+  "stream": "https://www.youtube.com/@codaisgone",
+  "alt": "https://www.twitch.tv/codaisgone",
+  "idTweet": "https://x.com/codaisgone/status/2118010744101069182",
+  "source": "fan request",
+  "idTweetOverride": "https://x.com/codaisgone/status/2118010744101069182"
  }
 ]
