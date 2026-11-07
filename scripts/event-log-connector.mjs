@@ -5,8 +5,7 @@ import { EVENT_LOG_KEY, EVENT_STATUS_KEY, KV_NAMESPACE_ID } from '../worker/even
 
 export function buildExecuteSource(coreSrc) {
   const body = coreSrc
-    .replace(/^export function /gm, 'function ')
-    .replace(/^export const /gm, 'const ')
+    .replace(/^export (?=async function |function |const )/gm, '')
     .replace(/^export \{[\s\S]*?\}\n?/gm, '')
   return `async () => {
   const command = null

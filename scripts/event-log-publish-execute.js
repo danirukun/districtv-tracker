@@ -261,7 +261,7 @@ function applyPublish(state, status, command, nowIso) {
   const writeStatus = attemptIsNewer && !statusSame(status, nextStatus)
   return { ok: true, error: null, writeState, writeStatus, state: writeState ? next : state, status: nextStatus }
 }
-export async function runPublish(io, command, nowIso) {
+async function runPublish(io, command, nowIso) {
   const before = structuredClone(await io.getState())
   const status = structuredClone(await io.getStatus())
   const result = applyPublish(before, status, command, nowIso)
