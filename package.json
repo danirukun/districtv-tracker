@@ -23,7 +23,8 @@
   "twitch": "node scripts/resolve-twitch.mjs",
   "test:streams": "node scripts/streams-test.mjs",
   "streams:backfill": "node scripts/streams-backfill.mjs",
-  "test:timeline": "node scripts/streams-test.mjs && node scripts/timeline-qa.mjs"
+  "test:timeline": "node scripts/streams-test.mjs && node scripts/timeline-qa.mjs",
+  "test:events": "node scripts/event-log-test.mjs"
  },
  "dependencies": {
   "@phosphor-icons/react": "^2.1.10",
