@@ -21,16 +21,9 @@ Hourly curation is a Grok Bot routine. The routine reads public posts with its b
 
 The page lives at `/events`. The existing site navigation gains one item, Event log. The page uses the current paper background, ink and tower colors, display type, and passport card treatment. Icons are Phosphor only. The page has no emoji and no em dash.
 
-The page header states all of the following:
+Under the title, the page has one subdued line: "Generated summaries may be inaccurate." Cards do not name the summary model and do not repeat that line.
 
-- The cards are AI summaries of public posts.
-- The subject is a roleplay event.
-- Promotions, crimes, arrests, and other plot points are story. They are not real-world reports or allegations.
-- Each card names the model that wrote the summary and links to the source post.
-
-Entries are grouped under day headings. The day is the UTC calendar day of the post time. The heading includes the label UTC. Each entry also shows the post time in the viewer's local zone, with the zone name and the UTC offset.
-
-Each entry shows the kind, the summary, the people, the post time, the precision note, and one link per source post. The precision note says that the time is the source post time and that a separate event time is not known. The kind is one of: Promotion, Role change, Event, RP development.
+Entries are grouped under day headings. The day is the UTC calendar day of the post time. The heading includes the label UTC. Each entry shows the kind, the summary, a character name when that name is not already in the summary, one compact "Posted" time (UTC, and the local zone when it differs), and a quiet text link to each source post. The stored note and model stay in the data. The page does not print them.
 
 The page has these states:
 

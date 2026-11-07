@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowSquareOut, BookOpen, CalendarBlank, CircleNotch, Clock, GlobeHemisphereWest, IdentificationBadge, Medal, Scroll, XLogo } from '@phosphor-icons/react'
+import { BookOpen, CalendarBlank, CircleNotch, Clock, IdentificationBadge, Medal, Scroll } from '@phosphor-icons/react'
 import { SiteNav } from './App'
 
 type Kind = 'promotion' | 'role_change' | 'event' | 'rp'
@@ -46,12 +46,17 @@ const dayLabel = (day: string) => {
 }
 const utcClock = (iso: string) => iso.slice(11, 16) + ' UTC'
 const localClock = (iso: string) => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(iso)) + ' ' + tzName() + ' (' + tzLabel() + ')'
-const when = (iso: string | null) => iso ? utcClock(iso) + ' / ' + localClock(iso) : ''
+const postedLine = (iso: string) => tzLabel() === 'UTC+0' ? `Posted ${utcClock(iso)}` : `Posted ${utcClock(iso)} · ${localClock(iso)}`
+const when = (iso: string | null) => iso ? postedLine(iso).slice('Posted '.length) : ''
+const characters = (e: Entry) => [...new Set(e.subjects.flatMap(s => {
+  const name = s.character?.trim()
+  if (!name || name.toLowerCase() === s.vtuber.toLowerCase() || e.summary.toLowerCase().includes(name.toLowerCase())) return []
+  return [name]
+}))]
 const isPayload = (j: unknown): j is Payload => {
   const o = j as Payload
   return !!o && o.ok === true && Array.isArray(o.entries) && !!o.status && !!o.page && typeof o.disclaimer === 'string'
 }
-const subjectLine = (s: Subject) => s.character && s.character.toLowerCase() !== s.vtuber.toLowerCase() ? `${s.vtuber} as ${s.character}` : s.vtuber
 const groupsOf = (entries: Entry[]) => {
   const days: { day: string; entries: Entry[] }[] = []
   for (const e of entries) {
@@ -80,22 +85,18 @@ function CheckStatus({ data }: { data: Payload }) {
   </div>
 }
 function EntryCard({ e }: { e: Entry }) {
+  const who = characters(e)
   return <article data-testid="event-entry" data-kind={e.kind} aria-label={e.summary} className="passport relative overflow-hidden text-white p-3 sm:p-4 min-w-0">
     <div className="flex items-start justify-between gap-3">
       <span className="pp-logo">DISTRICT<span className="text-white">V</span></span>
       <span className="pp-label inline-flex items-center gap-1 text-right"><KindIcon kind={e.kind} />{KIND[e.kind] ?? e.kind}</span>
     </div>
     <h3 className="mt-2 font-display font-bold text-lg leading-snug text-[#C9D6FF] break-words">{e.summary}</h3>
-    <p className="mt-1 text-sm text-white/85 break-words">{e.subjects.map(subjectLine).join(', ')}</p>
-    <p className="mt-2 text-xs text-white/80">AI summary by {e.model}. Roleplay, not a real-world report.</p>
-    <dl className="mt-3 space-y-1 text-sm">
-      <div className="flex flex-wrap gap-x-2 gap-y-0.5"><dt className="pp-label">Post time</dt><dd className="font-display font-bold tabular-nums">{utcClock(e.postedAt)}</dd></div>
-      <div className="flex flex-wrap gap-x-2 gap-y-0.5"><dt className="pp-label">Local time</dt><dd className="tabular-nums text-white/85">{localClock(e.postedAt)}</dd></div>
-    </dl>
-    <p className="mt-2 text-xs text-white/80 break-words">{e.note || 'The time above is the source post time. A separate event time is not known.'}</p>
-    <div className="mt-3 flex flex-wrap gap-2">
-      {e.sources.map(s => <a key={s.url} href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-2 bg-white/10 hover:bg-white/20 font-semibold text-sm focus-visible:ring-2 ring-cyan"><XLogo size={14} weight="bold" />Source post by @{s.author}<ArrowSquareOut size={14} weight="bold" /></a>)}
-    </div>
+    {who.length > 0 && <p className="mt-0.5 text-sm text-white/75 break-words">{who.join(', ')}</p>}
+    <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs text-white/70">
+      <span className="tabular-nums">{postedLine(e.postedAt)}</span>
+      {e.sources.map(s => <a key={s.url} href={s.url} target="_blank" rel="noreferrer" aria-label={`Source post by @${s.author}`} className="underline decoration-white/40 underline-offset-2 hover:text-white focus-visible:ring-2 ring-cyan">@{s.author}</a>)}
+    </p>
   </article>
 }
 
@@ -130,18 +131,13 @@ export default function EventLog() {
     <header className="paper text-ink"><SiteNav sub="Event log" /></header>
     <main className="max-w-3xl mx-auto px-4 pt-5 pb-12">
       <h1 className="font-display italic font-bold text-tower text-2xl md:text-3xl uppercase">Event log</h1>
-      <p className="mt-2 text-sm text-ink/70 inline-flex items-start gap-1.5"><GlobeHemisphereWest size={16} weight="bold" className="text-tower shrink-0 mt-0.5" />Days are grouped in UTC. Each post also shows {tzName()} ({tzLabel()}).</p>
+      <p data-testid="event-disclaimer" className="mt-1 text-xs text-ink/50">Generated summaries may be inaccurate.</p>
       {phase.kind === 'loading' && <div role="status" aria-label="Loading" data-testid="event-loading" className="mt-10 grid place-items-center text-tower"><CircleNotch size={28} weight="bold" className="animate-spin" /></div>}
       {phase.kind === 'error' && <div role="alert" data-testid="event-error" className="mt-6 bg-white outline-card p-4 text-sm">
         <p>The event log could not be loaded. This is not a successful check.</p>
         <button type="button" onClick={() => { setPhase({ kind: 'loading' }); location.reload() }} className="mt-3 min-h-11 px-3 bg-cyan text-ink font-display font-bold outline-chip focus-visible:ring-2 ring-cyan">Try again</button>
       </div>}
       {phase.kind === 'ready' && <>
-        <section data-testid="event-disclaimer" className="mt-4 bg-white outline-card p-4 text-sm leading-relaxed">
-          <h2 className="inline-flex items-center gap-1.5"><Scroll size={14} weight="bold" />About these cards</h2>
-          <p className="mt-2 text-ink/80">{phase.data.disclaimer}</p>
-          <p className="mt-2 text-ink/70">{phase.data.attribution}</p>
-        </section>
         <CheckStatus data={phase.data} />
         {phase.entries.length === 0 && <div data-testid="event-empty" className="mt-8 text-center text-sm text-ink/70">
           <Scroll size={28} weight="bold" className="mx-auto text-tower" />
