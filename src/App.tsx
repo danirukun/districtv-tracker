@@ -1,11 +1,12 @@
 import type React from 'react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type Data from './data/districtv.json'
-import { TwitchLogo, YoutubeLogo, XLogo, ArrowSquareOut, Coffee, ShieldCheck, IdentificationCard, Hash, Broadcast, Airplane, Play, MagnifyingGlass, XCircle, CircleNotch, CaretLeft, CaretRight, Clock, ChartBarHorizontal } from '@phosphor-icons/react'
+import { TwitchLogo, YoutubeLogo, XLogo, ArrowSquareOut, Coffee, ShieldCheck, IdentificationCard, Hash, Broadcast, Airplane, Play, MagnifyingGlass, XCircle, CircleNotch, CaretLeft, CaretRight, Clock, ChartBarHorizontal, Scroll } from '@phosphor-icons/react'
 const W = 'bold' as const
 const PlatIcon = ({ p, size = 14 }: { p: string; size?: number }) => p === 'Twitch' ? <TwitchLogo size={size} weight="fill" /> : p === 'YouTube' ? <YoutubeLogo size={size} weight="fill" /> : <Broadcast size={size} weight={W} />
 export type D = typeof Data
-type P = D['participants'][number]
+type P = D['participants'][number] & { rank?: string | null; rankSource?: { url: string; postedAt: string; note?: string } | null }
+const occupation = (p: P) => [p.role, p.rank, p.callSign].filter(Boolean).join(' · ') || null
 export type LiveInfo = { platform: string; status: 'live' | 'upcoming'; title?: string; url: string; viewers?: number | null; start?: string | null; also?: { platform: string; url: string; viewers?: number | null }[] }
 export type Live = Record<string, LiveInfo>
 const fmtViewers = (n: number) => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n)
@@ -33,16 +34,16 @@ function mrz(p: P, i: number) {
   const up = (x: string | null) => (x ?? '').toUpperCase().replace(/[^A-Z0-9]+/g, '<')
   return [`DV2<<NO${String(i + 1).padStart(3, '0')}<<${up(p.vtuber)}<<${up(p.character)}`, `${up(p.group)}<<${up(p.role)}<<${up(p.stream.platform)}`].flatMap(l => (l.match(/.{1,44}/g) ?? ['']).map(c => c.padEnd(44, '<')))
 }
-function F({ k, v, accent }: { k: string; v: string | null; accent?: boolean }) {
+function F({ k, v, accent, wrap }: { k: string; v: string | null; accent?: boolean; wrap?: boolean }) {
   if (!v) return null
-  return <div className="min-w-0"><dt className="pp-label">{k}</dt><dd className={`truncate font-display font-bold uppercase ${accent ? 'text-[#5B8CFF]' : 'text-white'}`}>{v}</dd></div>
+  return <div className="min-w-0"><dt className="pp-label">{k}</dt><dd className={`${wrap ? 'whitespace-normal break-words' : 'truncate'} font-display font-bold uppercase ${accent ? 'text-[#5B8CFF]' : 'text-white'}`}>{v}</dd></div>
 }
 function Card({ p, i, live, featured, className = '' }: { p: P; i: number; live?: LiveInfo; featured?: boolean; className?: string }) {
   const lp = live?.status === 'live' ? new Set([live.platform, ...(live.also ?? []).map(x => x.platform)]) : new Set<string>()
   const w = lp.has(p.stream.platform) ? null : watchUrl(p)
   const tag = p.tags?.live[0] ?? p.tags?.general[0]
   const watch = featured && live ? [live, ...(live.also ?? [])].filter(x => /^https:\/\//.test(x.url)) : []
-  return <article data-vtuber={p.vtuber} data-live={featured ? p.vtuber : undefined} className={`passport relative text-white min-w-0 overflow-hidden ${featured ? 'flex flex-col' : ''} ${className}`}>
+  return <article data-vtuber={p.vtuber} data-rank={p.rank || undefined} data-live={featured ? p.vtuber : undefined} className={`passport relative text-white min-w-0 overflow-hidden ${featured ? 'flex flex-col' : ''} ${className}`}>
     <div className="flex items-start justify-between px-3 pt-2.5">
       <span className="pp-logo">DISTRICT<span className="text-white">V</span></span>
       <span className="pp-label text-right leading-tight">No. {String(i + 1).padStart(3, '0')}<br />Welcome to Los Santos</span>
@@ -51,7 +52,7 @@ function Card({ p, i, live, featured, className = '' }: { p: P; i: number; live?
       <div className="pp-photo"><Avatar p={p} size={86}  /></div>
       <dl className="grid grid-cols-1 gap-1.5 text-[13px] min-w-0">
         <div className="min-w-0"><dt className="pp-label">Name</dt><dd className={`font-display font-medium uppercase leading-tight text-[#C9D6FF] break-words${featured ? ' line-clamp-2' : ''}`} title={featured ? [p.vtuber, p.character].filter(Boolean).join(' ') : undefined}>{p.vtuber}{p.character && norm(p.character) !== norm(p.vtuber) && <><br /><span>({p.character})</span></>}</dd></div>
-        <div className="grid grid-cols-2 gap-2"><F k="Affiliation" v={p.group} accent /><F k="Occupation" v={p.role ? p.role + (p.callSign ? ` · ${p.callSign}` : '') : null} /></div>
+        <div className="grid grid-cols-2 gap-2"><F k="Affiliation" v={p.group} accent /><F k="Occupation" v={occupation(p)} wrap /></div>
       </dl>
     </div>
     {featured && live && <div data-testid="live-layer" className="px-3 pt-2.5">
@@ -130,9 +131,10 @@ export function SearchBox({ value, onChange, placeholder }: { value: string; onC
 export function SiteNav({ sub = 'Fan tracker / VTuber GTA RP' }: { sub?: string }) {
   const here = location.pathname.replace(/\/$/, '')
   const link = (href: string) => `inline-flex items-center gap-1.5 shrink-0 hover:text-ink ${here === href ? 'text-ink' : 'text-tower'}`
-  return <nav className="border-b-2 border-tower/15"><div className="max-w-7xl mx-auto px-4 h-10 flex items-center justify-between gap-4 label text-ink/70">
-    <a href="/" className="text-tower hover:text-ink truncate">District V Season 2<span className="hidden sm:inline text-ink/50"> / {sub}</span></a>
-    <div className="flex items-center gap-4 shrink-0">
+  return <nav className="border-b-2 border-tower/15"><div className="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 label text-ink/70">
+    <a href="/" className="text-tower hover:text-ink">District V Season 2<span className="hidden sm:inline text-ink/50"> / {sub}</span></a>
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-4">
+      <a href="/events" aria-current={here === '/events' ? 'page' : undefined} className={link('/events')}><Scroll weight="bold" size={14} />Event log</a>
       <a href="/timeline" aria-current={here === '/timeline' ? 'page' : undefined} className={link('/timeline')}><ChartBarHorizontal weight="bold" size={14} />Timeline</a>
       <a href="/widget" className={link('/widget')}><Clock weight="bold" size={14} />Stream clock</a>
     </div>
@@ -148,7 +150,7 @@ export default function App({ data, live = {}, liveReady = true }: { data: D | n
   const match = (p: P, o: { g?: string; pf?: string; role?: boolean; q?: string; occ?: string; } = {}) => {
     const O = o.occ ?? occ, G = o.g ?? g, PF = o.pf ?? pf, R = o.role ?? roleOnly, Q = norm(o.q ?? q)
     return (G === 'All' || agencyKey(grp(p)) === agencyKey(G)) && (PF === 'All' || p.stream.platform === PF) && (!R || !!p.role) && (O === 'All' || p.role === O) &&
-      (!Q || norm([p.vtuber, p.character, p.role, p.group, handle(p), p.stream.label, ...(p.tags ? Object.values(p.tags).flat() : [])].join(' ')).includes(Q))
+      (!Q || norm([p.vtuber, p.character, p.role, p.rank, p.group, handle(p), p.stream.label, ...(p.tags ? Object.values(p.tags).flat() : [])].join(' ')).includes(Q))
   }
   const shown = ps.filter(p => match(p))
   const [page, setPage] = useState(readPage)
@@ -214,7 +216,7 @@ export default function App({ data, live = {}, liveReady = true }: { data: D | n
           <h2 className="font-display font-bold italic text-tower uppercase tracking-wide">Factions & jobs</h2>
           <ul className="mt-2 space-y-2">{roles.map(([r, list]) => <li key={r}>
             <div className="font-display font-bold text-xs uppercase text-cyan">{r} <span className="text-ink/45">{list.length}</span></div>
-            <div className="flex flex-wrap gap-1 mt-1">{list.map(p => <span key={p.vtuber} className="px-1.5 py-0.5 bg-ink/5 text-xs">{p.character ?? p.vtuber}</span>)}</div></li>)}</ul>
+            <div className="flex flex-wrap gap-1 mt-1">{list.map(p => <span key={p.vtuber} className="px-1.5 py-0.5 bg-ink/5 text-xs">{p.character ?? p.vtuber}{p.rank ? ` (${p.rank})` : ''}</span>)}</div></li>)}</ul>
         </section>
 
         <section className="boarding outline-card overflow-hidden">
