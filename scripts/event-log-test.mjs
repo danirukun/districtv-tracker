@@ -1,6 +1,7 @@
 // Event log publish rules, rank overrides, and GET /api/events.
 // node scripts/event-log-test.mjs
 import fs from 'node:fs'
+import vm from 'node:vm'
 import { buildSyncSql, SYNC_DELETES } from './db-sync.mjs'
 import { buildExecuteSource } from './event-log-connector.mjs'
 
@@ -229,6 +230,14 @@ const execute = fs.readFileSync('scripts/event-log-publish-execute.js', 'utf8')
 const generated = buildExecuteSource(fs.readFileSync('worker/event-log-core.js', 'utf8'))
 ok('publish script matches the generator', execute === generated)
 ok('publish script targets the KV namespace and not X', execute.includes(KV_NAMESPACE_ID) && execute.includes('event-log:v1') && execute.includes('runPublish') && !execute.includes('api.x.com') && !execute.includes('TWITTER'))
+let parsed = true, parseError = ''
+try { new vm.Script(generated) } catch (e) { parsed = false; parseError = e.message }
+ok('publish script parses with no export keyword', parsed && !/^export\b/m.test(generated), parseError)
+const runnable = generated.replace('const command = null', 'const command = ' + JSON.stringify({ op: 'check', checkedAt: '2026-11-07T13:00:00Z', entries: [], rankUpdates: [] }))
+const store = new Map()
+const cloudflare = { request: async ({ method, path, body }) => { if (method === 'GET') { if (!store.has(path)) throw new Error('GET 404 ' + path); return store.get(path) } store.set(path, body); return { success: true } } }
+const published = parsed ? await new Function('cloudflare', 'accountId', 'return (' + runnable + ')')(cloudflare, 'account-test')() : null
+ok('mock publish of an empty check stores the seed', published?.ok === true && published.entries === 1 && published.lastSuccessAt === '2026-11-07T13:00:00Z' && published.writeState === true && store.size === 2, published)
 
 const page = paginateEntries([{ id: 'b', postedAt: '2026-11-07T00:00:00Z' }, { id: 'a', postedAt: '2026-11-06T00:00:00Z' }], '1', '')
 ok('paginate helper returns the newest entry', page.entries[0].id === 'b' && page.nextCursor === 'b')
