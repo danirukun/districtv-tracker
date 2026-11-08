@@ -24,7 +24,8 @@
   "test:streams": "node scripts/streams-test.mjs",
   "streams:backfill": "node scripts/streams-backfill.mjs",
   "test:timeline": "node scripts/streams-test.mjs && node scripts/timeline-qa.mjs",
-  "test:events": "node scripts/event-log-test.mjs"
+  "test:events": "node scripts/event-log-test.mjs",
+  "test:seo": "node scripts/seo-title-test.mjs"
  },
  "dependencies": {
   "@phosphor-icons/react": "^2.1.10",

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Clock, Copy, Check, ArrowSquareOut, DotsSixVertical } from '@phosphor-icons/react'
+import { pageTitle } from './site'
 
 const START = Date.UTC(2026, 10, 3, 23), END = Date.UTC(2026, 10, 15, 8) // 12 server sessions, 23:00-08:00 UTC; Day 12 is the last
 export type Opts = { tz: string; scale: number; theme: 'dark' | 'light'; brand: boolean; h12: boolean; date: boolean; day: boolean; opacity: number }
@@ -81,7 +82,7 @@ export function WidgetConfig() {
   const [o, setO] = useState<Opts>(() => ({ ...DEF, ...parse(new URLSearchParams(location.search)) }))
   const [copied, setCopied] = useState(false), [vw, setVw] = useState(() => window.innerWidth)
   useEffect(() => { const r = () => setVw(window.innerWidth); addEventListener('resize', r); return () => removeEventListener('resize', r) }, [])
-  useEffect(() => { document.title = 'Stream clock | DistrictV Season 2 tracker' }, [])
+  useEffect(() => { document.title = pageTitle('Stream clock') }, [])
   const meas = useRef<HTMLDivElement>(null), [face, setFace] = useState<{ w: number; h: number } | null>(null)
   useLayoutEffect(() => { const el = meas.current; if (!el) return; const m = () => { const r = el.getBoundingClientRect(); setFace({ w: r.width, h: r.height }) }; m(); const ro = new ResizeObserver(m); ro.observe(el); document.fonts?.ready.then(m); return () => ro.disconnect() }, [])
   const { w, h } = size(o, face ?? undefined)

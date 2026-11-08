@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BookOpen, CalendarBlank, CircleNotch, Clock, IdentificationBadge, Medal, Scroll } from '@phosphor-icons/react'
 import { SiteNav } from './App'
+import { pageTitle } from './site'
 
 type Kind = 'promotion' | 'role_change' | 'event' | 'rp'
 type Source = { url: string; postedAt: string; author: string }
@@ -102,7 +103,7 @@ function EntryCard({ e }: { e: Entry }) {
 
 export default function EventLog() {
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' })
-  useEffect(() => { document.title = 'Event log | District V Season 2' }, [])
+  useEffect(() => { document.title = pageTitle('Event log') }, [])
   useEffect(() => {
     let dead = false
     const load = () => fetch('/api/events?limit=' + LIMIT, { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => {

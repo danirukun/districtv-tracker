@@ -1,11 +1,13 @@
 import { SiteNav } from './App'
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
+import { pageTitle } from './site'
 const Row = ({ title, children }: { title: string; children: ReactNode }) =>
   <section className="py-4 border-b-2 border-tower/10">
     <div><h2 className="font-display font-bold text-ink text-base">{title}</h2><div className="mt-1 text-sm text-ink/75 leading-relaxed">{children}</div></div>
   </section>
 const a = 'underline hover:text-ink'
 export default function Privacy() {
+  useEffect(() => { document.title = pageTitle('Privacy') }, [])
   return <div className="min-h-screen">
     <header className="paper text-ink"><SiteNav sub="Privacy" /></header>
     <main className="max-w-2xl mx-auto px-4 pt-5 pb-10">
