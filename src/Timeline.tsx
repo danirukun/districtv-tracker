@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Broadcast, Play, ArrowSquareOut, Clock, Users, MagnifyingGlassPlus, MagnifyingGlassMinus, ArrowsCounterClockwise, CalendarBlank, GlobeHemisphereWest, CircleNotch, TwitchLogo } from '@phosphor-icons/react'
 import { ChipScroller, SearchBox, SiteNav, chip } from './App'
+import { pageTitle } from './site'
 
 type S = { id: string; pid: string; vtuber: string | null; character: string | null; group: string | null; avatar: string | null; platform: string; title: string | null; url: string; start: string; end: string | null; duration: number | null; peak: number | null; status: 'live' | 'ended'; is_districtv: boolean; matched_by: string | null }
 type Bar = S & { a: number; b: number }
@@ -58,6 +59,7 @@ function Tip({ s, x, y, open, enter, leave }: { s: Bar; x: number; y: number; op
 
 export default function Timeline() {
   const now = useNow(), list = useStreams()
+  useEffect(() => { document.title = pageTitle('Timeline') }, [])
   const [st, setSt] = useState<St>(() => readUrl(Date.now()))
   const set = useCallback((p: Partial<St>) => setSt(s => ({ ...s, ...p })), [])
   useEffect(() => writeUrl(st), [st])

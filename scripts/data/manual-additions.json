@@ -455,5 +455,66 @@
   "idTweet": "https://x.com/HiranoKokoroCh/status/2118445212720878063",
   "source": "fan request",
   "idTweetOverride": "https://x.com/HiranoKokoroCh/status/2118445212720878063"
+ },
+ {
+  "vtuber": "Nat",
+  "character": "Oasis \"Ace\" Heart",
+  "x": "https://x.com/NatACult",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/natacult",
+  "alt": "https://www.youtube.com/@NatACult",
+  "idTweet": "https://x.com/NatACult/status/2118440948116169083"
+ },
+ {
+  "vtuber": "Anoko",
+  "character": "Twinlight Sprinkle",
+  "x": "https://x.com/AtelierAnoko",
+  "group": "florAtelier",
+  "stream": "https://www.youtube.com/@atelieranoko",
+  "idTweet": "https://x.com/AtelierAnoko/status/2118442517423116621"
+ },
+ {
+  "vtuber": "lucky loveshot",
+  "character": "Chapel Roam",
+  "x": "https://x.com/luckyloveshot",
+  "group": "melo*chu",
+  "stream": "https://www.youtube.com/@luckyloveshot",
+  "idTweet": "https://x.com/luckyloveshot/status/2118369622365983135"
+ },
+ {
+  "vtuber": "Muri",
+  "character": null,
+  "x": "https://x.com/PlushyBunni",
+  "group": "MythicV",
+  "stream": "https://www.twitch.tv/plushybunni",
+  "idTweet": "https://x.com/PlushyBunni/status/2118226876867239996"
+ },
+ {
+  "vtuber": "Ubebe Chizu",
+  "character": "Dorita Explorita",
+  "x": "https://x.com/ubebechizu",
+  "group": "DAYJOBU",
+  "stream": "https://www.twitch.tv/ubebechizu",
+  "alt": "https://www.youtube.com/@ubebechizu",
+  "idTweet": "https://x.com/ubebechizu/status/2118146278068805740"
+ },
+ {
+  "vtuber": "Yasushi Pandoru",
+  "character": "Mani",
+  "x": "https://x.com/YasushiPandoru",
+  "group": "Indie",
+  "stream": "https://www.twitch.tv/yasushipandoru",
+  "idTweet": "https://x.com/YasushiPandoru/status/2118439886256734241"
+ },
+ {
+  "vtuber": "coda",
+  "character": "Forgotten EBoy",
+  "x": "https://x.com/codaisgone",
+  "group": "Indie",
+  "stream": "https://www.youtube.com/@codaisgone",
+  "alt": "https://www.twitch.tv/codaisgone",
+  "idTweet": "https://x.com/codaisgone/status/2118010744101069182",
+  "source": "fan request",
+  "idTweetOverride": "https://x.com/codaisgone/status/2118010744101069182"
  }
 ]
