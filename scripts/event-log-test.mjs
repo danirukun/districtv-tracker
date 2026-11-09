@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import vm from 'node:vm'
 import { buildSyncSql, SYNC_DELETES } from './db-sync.mjs'
 import { buildExecuteSource } from './event-log-connector.mjs'
+import { assertEventLogBundle } from './assert-event-log-bundle.mjs'
 
 let fail = 0
 const ok = (label, cond, extra = '') => {
@@ -233,6 +234,12 @@ ok('publish script targets the KV namespace and not X', execute.includes(KV_NAME
 let parsed = true, parseError = ''
 try { new vm.Script(generated) } catch (e) { parsed = false; parseError = e.message }
 ok('publish script parses with no export keyword', parsed && !/^export\b/m.test(generated), parseError)
+let refused = false
+try { assertEventLogBundle('old worker with no event route') } catch { refused = true }
+ok('deploy refuses a bundle without the event log', refused)
+let accepted = true
+try { assertEventLogBundle('"/api/events" eventsApi applyRankOverrides') } catch { accepted = false }
+ok('deploy accepts a bundle with the event log', accepted)
 const runnable = generated.replace('const command = null', 'const command = ' + JSON.stringify({ op: 'check', checkedAt: '2026-11-07T13:00:00Z', entries: [], rankUpdates: [] }))
 const store = new Map()
 const cloudflare = { request: async ({ method, path, body }) => { if (method === 'GET') { if (!store.has(path)) throw new Error('GET 404 ' + path); return store.get(path) } store.set(path, body); return { success: true } } }
