@@ -9916,10 +9916,10 @@
       "conflicts": [],
       "avatar": "/avatars/xiulan-long.webp",
       "altStream": {
-        "label": "Xiulan Long Ch.",
-        "url": null,
+        "label": "youtube.com/@XiulanLong",
+        "url": "https://www.youtube.com/@XiulanLong",
         "platform": "YouTube",
-        "linkSource": "unknown (sheet gives channel title only)"
+        "linkSource": "X bio"
       },
       "groupSource": "sheet 2",
       "tags": {

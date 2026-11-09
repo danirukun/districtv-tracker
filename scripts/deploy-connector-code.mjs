@@ -1,5 +1,5 @@
 // Writes dist-worker/deploy.js: code for the Cloudflare connector's `execute` tool that uploads dist-worker/worker.js
-// as districtv-tracker (keeping secrets such as HOLODEX_API_KEY) and sets the */5 cron for live polling and the */20 6,18 stream-history reconcile, with bindings AV (KV districtv-avatars) and DB (D1 districtv).
+// as districtv-tracker (keeping secrets such as HOLODEX_API_KEY and the optional YOUTUBE_API_KEY) and sets the */5 cron for live polling and the */20 6,18 stream-history reconcile, with bindings AV (KV districtv-avatars) and DB (D1 districtv).
 import fs from 'node:fs'; import { DB } from './db-sync.mjs'
 import { assertEventLogBundle } from './assert-event-log-bundle.mjs'
 const w = fs.readFileSync('dist-worker/worker.js', 'utf8')
