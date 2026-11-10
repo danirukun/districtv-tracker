@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BookOpen, CalendarBlank, CircleNotch, Clock, IdentificationBadge, Medal, Scroll } from '@phosphor-icons/react'
+import { CircleNotch, Clock, Scroll } from '@phosphor-icons/react'
 import { peopleForEntry } from '../worker/event-log-core.js'
 import { SiteNav } from './App'
 import { pageTitle } from './site'
@@ -71,13 +71,6 @@ const groupsOf = (entries: Entry[]) => {
   }
   return days
 }
-function KindIcon({ kind }: { kind: Kind }) {
-  const p = { size: 16, weight: 'bold' as const }
-  if (kind === 'promotion') return <Medal {...p} />
-  if (kind === 'role_change') return <IdentificationBadge {...p} />
-  if (kind === 'event') return <CalendarBlank {...p} />
-  return <BookOpen {...p} />
-}
 function CheckStatus({ data }: { data: Payload }) {
   const failed = data.status.lastStatus === 'failed' && (!data.lastSuccessAt || (!!data.status.lastAttemptAt && Date.parse(data.status.lastAttemptAt) > Date.parse(data.lastSuccessAt)))
   return <div data-testid="event-status" className="mt-4 space-y-2 text-sm">
@@ -104,7 +97,7 @@ function EntryCard({ e, people }: { e: Entry; people: Person[] }) {
   return <article data-testid="event-entry" data-kind={e.kind} aria-label={e.summary} className="passport relative overflow-hidden text-white p-3 sm:p-4 min-w-0">
     <div className="flex items-start justify-between gap-3">
       <span className="pp-logo">DISTRICT<span className="text-white">V</span></span>
-      <span className="pp-label inline-flex items-center gap-1 text-right"><KindIcon kind={e.kind} />{KIND[e.kind] ?? e.kind}</span>
+      <span className="pp-label text-right">{KIND[e.kind] ?? e.kind}</span>
     </div>
     {faces.length > 0 && <div className="mt-2 flex flex-wrap items-center gap-1.5">{faces.map(p => <Face key={(p.id || p.avatar || p.vtuber)} p={p} />)}</div>}
     <h3 className="mt-2 font-display font-bold text-lg leading-snug text-[#C9D6FF] break-words">{e.summary}</h3>
