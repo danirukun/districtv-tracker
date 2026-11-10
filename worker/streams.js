@@ -186,14 +186,14 @@ const J1 = { 'content-type': 'application/json; charset=utf-8' }
 async function streamsApi(r, env, ctx) {
   const u = new URL(r.url), iso = (x, d) => { const t = Date.parse(x ?? ''); return new Date(Number.isFinite(t) ? t : Date.parse(d)).toISOString() }
   const from = iso(u.searchParams.get('from'), EV_START), to = iso(u.searchParams.get('to'), EV_END), dv = u.searchParams.get('dv') === '1'
-  const c = caches.default, k = new Request(`${u.origin}/api/streams?from=${from}&to=${to}&dv=${dv ? 1 : 0}&v=3`)
+  const c = caches.default, k = new Request(`${u.origin}/api/streams?from=${from}&to=${to}&dv=${dv ? 1 : 0}&v=4`)
   // Zone cache rules ignore s-maxage and the zone Browser Cache TTL rewrites max-age, so: age-check the edge copy
   // ourselves (2 min) and tell browsers no-store.
   let h = await c.match(k); if (h && Date.now() - Number(h.headers.get('x-cached-at')) > 120_000) h = null
   if (h) return new Response(h.body, { headers: { ...J1, 'cache-control': 'no-store' } })
   const { results } = await env.DB.prepare(`SELECT s.video_id id, s.participant_id pid, p.vtuber, p.character, p.group_name "group", p.avatar, s.platform, s.title, s.url,
       s.start_at start, s.end_at "end", s.duration_s duration, s.peak_viewers peak, s.status, s.is_districtv, s.dv_matched_by
-    FROM streams s LEFT JOIN participants p ON p.id = s.participant_id
+    FROM streams s LEFT JOIN participants p ON p.id = CASE WHEN s.participant_id = 'hirano-kokoro' THEN COALESCE((SELECT id FROM participants WHERE avatar = '/avatars/roro.webp' LIMIT 1), s.participant_id) ELSE s.participant_id END
     WHERE s.start_at < ?2 AND COALESCE(s.end_at, ?3) > ?1 ORDER BY s.start_at`).bind(from, to, new Date().toISOString()).all()
   // Unchecked description: fall back to the title so the flag is always a boolean.
   const streams = results.map(({ is_districtv: f, dv_matched_by: by, ...x }) => ({ ...x, is_districtv: f == null ? dvText(x.title) : !!f, matched_by: by ?? (dvText(x.title) ? 'title' : null) })).filter(x => !dv || x.is_districtv)

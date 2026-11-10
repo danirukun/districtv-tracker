@@ -14,7 +14,7 @@ const ok = (label, cond, extra = '') => {
 }
 
 const core = await import('../worker/event-log-core.js')
-const { applyPublish, runPublish, applyRankOverrides, rankOverridesOf, paginateEntries, SEED, EVENT_LOG_KEY, EVENT_STATUS_KEY, KV_NAMESPACE_ID } = core
+const { applyPublish, runPublish, applyRankOverrides, rankOverridesOf, paginateEntries, peopleForEntry, validateEntry, SEED, EVENT_LOG_KEY, EVENT_STATUS_KEY, KV_NAMESPACE_ID } = core
 const { eventsApi } = await import('../worker/events-api.js')
 
 const NOW = '2026-11-07T13:00:00Z'
@@ -39,6 +39,15 @@ const check = (over = {}) => ({ op: 'check', checkedAt: NOW, entries: [], rankUp
 ok('seed key and namespace', EVENT_LOG_KEY === 'event-log:v1' && EVENT_STATUS_KEY === 'event-log:status' && KV_NAMESPACE_ID === '2a0ed014a88f4d3098b5c1755a0c4b72')
 ok('seed summary and post time', SEED.entries[0].summary === 'Finana Ryugu promoted to Officer' && SEED.entries[0].postedAt === FINANA_AT && SEED.entries[0].sources[0].url === FINANA_URL)
 ok('seed does not claim a check', SEED.lastSuccessAt == null && SEED.rankOverrides[0].rank === 'Officer' && SEED.rankOverrides[0].callSign == null && SEED.rankOverrides[0].occupation === 'Police')
+ok('participants list is optional', validateEntry(entry()).ok && validateEntry(entry()).entry.participants == null)
+ok('participants list is stored', validateEntry(entry({ participants: ['finana-ryugu', 'roro'] })).entry.participants.join() === 'finana-ryugu,roro')
+ok('participants list rejects a bad id', validateEntry(entry({ participants: ['Finana'] })).error === 'invalid_participants')
+const withPeople = applyPublish(null, null, check({ entries: [entry({ participants: ['finana-ryugu'] })] }), NOW)
+const kept = applyPublish(withPeople.state, withPeople.status, check({ entries: [entry()] }), NOW)
+ok('omitted participants list does not wipe a stored list', kept.ok && !kept.writeState && kept.state.entries.find(e => e.id === 'x:2118666175559106714').participants.join() === 'finana-ryugu')
+const cast = [{ id: 'finana-ryugu', vtuber: 'Finana Ryugu', character: 'Clover Field', x: 'https://x.com/FinanaRyugu', avatar: '/avatars/finana-ryugu.webp' }, { vtuber: 'RORO', character: 'Ro Signal', x: 'https://x.com/hiranokokoroch', avatar: '/avatars/roro.webp' }, { id: 'other', vtuber: 'Other Person', character: 'Nobody', x: 'https://x.com/someone', avatar: '/avatars/other.webp' }]
+ok('explicit participant ids win', peopleForEntry({ participants: ['roro'], summary: 'Finana Ryugu promoted to Officer', sources: [{ author: 'FinanaRyugu' }] }, cast).map(p => p.vtuber).join() === 'RORO')
+ok('fallback matches a source handle and a name in the summary', peopleForEntry({ summary: 'Finana Ryugu promoted to Officer', sources: [{ author: 'FinanaRyugu' }] }, cast).map(p => p.vtuber).join() === 'Finana Ryugu')
 
 const first = applyPublish(null, null, check(), NOW)
 ok('empty key check writes the seed and the check time', first.ok && first.writeState && first.state.lastSuccessAt === NOW && first.state.entries.some(e => e.id === 'x:2118666175559106714'))

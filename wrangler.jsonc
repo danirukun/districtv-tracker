@@ -1,0 +1,20 @@
+{
+  // districtv-tracker. Secrets stay on the Worker. This file does not list them.
+  "name": "districtv-tracker",
+  "main": "dist-worker/worker.js",
+  "compatibility_date": "2026-10-01",
+  "no_bundle": true,
+  "kv_namespaces": [
+    { "binding": "AV", "id": "2a0ed014a88f4d3098b5c1755a0c4b72" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "districtv",
+      "database_id": "bec7d518-8bd3-4ed8-b9a1-a05f968366df"
+    }
+  ],
+  "triggers": {
+    "crons": ["*/5 * * * *", "*/20 6,18 * * *"]
+  }
+}

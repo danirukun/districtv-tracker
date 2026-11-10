@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BookOpen, CalendarBlank, CircleNotch, Clock, IdentificationBadge, Medal, Scroll } from '@phosphor-icons/react'
+import { peopleForEntry } from '../worker/event-log-core.js'
 import { SiteNav } from './App'
 import { pageTitle } from './site'
 
@@ -16,7 +17,9 @@ type Entry = {
   eventAtPrecision: 'post'
   model: string
   note: string
+  participants?: string[]
 }
+type Person = { id?: string; vtuber: string; character: string | null; avatar: string | null; x?: string | null }
 type Status = { lastAttemptAt: string | null; lastStatus: 'none' | 'ok' | 'failed'; lastError: string | null; lastSuccessAt: string | null }
 type Payload = {
   ok: true
@@ -85,13 +88,25 @@ function CheckStatus({ data }: { data: Payload }) {
     {!failed && !data.lastSuccessAt && <p className="inline-flex items-start gap-1.5 text-ink/70"><Clock size={16} weight="bold" className="text-tower shrink-0 mt-0.5" />No successful check is stored yet.</p>}
   </div>
 }
-function EntryCard({ e }: { e: Entry }) {
+const initials = (name: string) => name.replace(/[^A-Za-z ]/g, ' ').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2) || '?'
+function Face({ p }: { p: Person }) {
+  const [bad, setBad] = useState(false)
+  const id = (typeof p.id === 'string' && p.id) || (String(p.avatar || '').match(/\/avatars\/([^/]+)\.webp$/) || [])[1] || p.vtuber
+  return <span data-avatar={id} title={p.vtuber} className="inline-grid h-7 w-7 shrink-0 place-items-center overflow-hidden rounded-full bg-tower/40 ring-1 ring-white/40">
+    {bad || !p.avatar
+      ? <span className="font-display text-[10px] font-bold text-white">{initials(p.vtuber)}</span>
+      : <img src={p.avatar} alt="" width={28} height={28} className="h-7 w-7 object-cover" onError={() => setBad(true)} />}
+  </span>
+}
+function EntryCard({ e, people }: { e: Entry; people: Person[] }) {
   const who = characters(e)
+  const faces = peopleForEntry(e, people) as Person[]
   return <article data-testid="event-entry" data-kind={e.kind} aria-label={e.summary} className="passport relative overflow-hidden text-white p-3 sm:p-4 min-w-0">
     <div className="flex items-start justify-between gap-3">
       <span className="pp-logo">DISTRICT<span className="text-white">V</span></span>
       <span className="pp-label inline-flex items-center gap-1 text-right"><KindIcon kind={e.kind} />{KIND[e.kind] ?? e.kind}</span>
     </div>
+    {faces.length > 0 && <div className="mt-2 flex flex-wrap items-center gap-1.5">{faces.map(p => <Face key={(p.id || p.avatar || p.vtuber)} p={p} />)}</div>}
     <h3 className="mt-2 font-display font-bold text-lg leading-snug text-[#C9D6FF] break-words">{e.summary}</h3>
     {who.length > 0 && <p className="mt-0.5 text-sm text-white/75 break-words">{who.join(', ')}</p>}
     <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs text-white/70">
@@ -103,7 +118,15 @@ function EntryCard({ e }: { e: Entry }) {
 
 export default function EventLog() {
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' })
+  const [people, setPeople] = useState<Person[]>([])
   useEffect(() => { document.title = pageTitle('Event log') }, [])
+  useEffect(() => {
+    let dead = false
+    fetch('/api/participants', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+      if (!dead && Array.isArray(j?.participants)) setPeople(j.participants)
+    }).catch(() => { if (!dead) setPeople([]) })
+    return () => { dead = true }
+  }, [])
   useEffect(() => {
     let dead = false
     const load = () => fetch('/api/events?limit=' + LIMIT, { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => {
@@ -147,7 +170,7 @@ export default function EventLog() {
         <div className="mt-6 space-y-6">
           {days.map(g => <section key={g.day} aria-labelledby={'day-' + g.day}>
             <h2 id={'day-' + g.day} data-testid="event-day" className="event-day">{dayLabel(g.day)}</h2>
-            <div className="mt-2 space-y-3">{g.entries.map(e => <EntryCard key={e.id} e={e} />)}</div>
+            <div className="mt-2 space-y-3">{g.entries.map(e => <EntryCard key={e.id} e={e} people={people} />)}</div>
           </section>)}
         </div>
         {phase.moreError && <p role="alert" data-testid="event-more-error" className="mt-4 text-sm">More entries could not be loaded. Entries already shown are unchanged.</p>}
