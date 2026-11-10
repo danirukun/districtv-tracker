@@ -72,6 +72,18 @@ export function asDoc(v) {
 function reject(error, state, status) {
   return { ok: false, error, writeState: false, writeStatus: false, state, status }
 }
+function parseParticipants(raw) {
+  if (raw?.participants == null) return { ok: true, participants: undefined }
+  if (!Array.isArray(raw.participants) || raw.participants.length > 6) return { ok: false, error: 'invalid_participants' }
+  const ids = []
+  const seen = new Set()
+  for (const id of raw.participants) {
+    if (typeof id !== 'string' || !/^[a-z0-9-]{1,80}$/.test(id) || seen.has(id)) return { ok: false, error: 'invalid_participants' }
+    seen.add(id)
+    ids.push(id)
+  }
+  return { ok: true, participants: ids }
+}
 export function validateEntry(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, error: 'invalid_entry' }
   if (raw.framing !== 'roleplay') return { ok: false, error: 'invalid_framing' }
@@ -110,7 +122,11 @@ export function validateEntry(raw) {
     if (participantId != null && !/^[a-z0-9-]{1,80}$/.test(participantId)) return { ok: false, error: 'invalid_subject' }
     subjects.push({ vtuber, character, participantId })
   }
-  return { ok: true, entry: { id, kind: raw.kind, framing: 'roleplay', summary, subjects, sources, postedAt, eventAtPrecision: 'post', model, note } }
+  const peopleIds = parseParticipants(raw)
+  if (!peopleIds.ok) return peopleIds
+  const entry = { id, kind: raw.kind, framing: 'roleplay', summary, subjects, sources, postedAt, eventAtPrecision: 'post', model, note }
+  if (peopleIds.participants) entry.participants = peopleIds.participants
+  return { ok: true, entry }
 }
 function isValidStoredEntry(raw) {
   return validateEntry(raw).ok && !!canonTime(raw?.createdAt) && !!canonTime(raw?.updatedAt)
@@ -157,7 +173,7 @@ function withSeed(doc) {
   return next
 }
 function sameEntry(a, b) {
-  return a.kind === b.kind && a.summary === b.summary && a.note === b.note && a.model === b.model && a.postedAt === b.postedAt && a.framing === b.framing && a.eventAtPrecision === b.eventAtPrecision && JSON.stringify(a.subjects) === JSON.stringify(b.subjects) && JSON.stringify(a.sources) === JSON.stringify(b.sources)
+  return a.kind === b.kind && a.summary === b.summary && a.note === b.note && a.model === b.model && a.postedAt === b.postedAt && a.framing === b.framing && a.eventAtPrecision === b.eventAtPrecision && JSON.stringify(a.subjects) === JSON.stringify(b.subjects) && JSON.stringify(a.sources) === JSON.stringify(b.sources) && JSON.stringify(a.participants ?? null) === JSON.stringify(b.participants ?? null)
 }
 function statusSame(a, b) {
   return !!a && a.lastAttemptAt === b.lastAttemptAt && a.lastStatus === b.lastStatus && a.lastError === b.lastError && a.lastSuccessAt === b.lastSuccessAt
@@ -212,11 +228,15 @@ export function applyPublish(state, status, command, nowIso) {
   let changed = state == null
   for (const e of built) {
     const i = next.entries.findIndex(x => x.id === e.id)
+    const keptPeople = e.participants !== undefined ? e.participants : next.entries[i]?.participants
+    const row = { ...e, createdAt: i < 0 ? checkedAt : next.entries[i].createdAt, updatedAt: checkedAt }
+    if (keptPeople !== undefined) row.participants = keptPeople
+    else delete row.participants
     if (i < 0) {
-      next.entries.push({ ...e, createdAt: checkedAt, updatedAt: checkedAt })
+      next.entries.push(row)
       changed = true
-    } else if (!sameEntry(next.entries[i], e)) {
-      next.entries[i] = { ...e, createdAt: next.entries[i].createdAt, updatedAt: checkedAt }
+    } else if (!sameEntry(next.entries[i], row)) {
+      next.entries[i] = row
       changed = true
     }
   }
@@ -321,6 +341,29 @@ export function publicRead(state, status) {
 }
 export function rankOverridesOf(doc) {
   return unionLog(asDoc(doc)).ranks
+}
+const foldName = s => String(s ?? '').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').trim()
+const personId = p => (typeof p?.id === 'string' && p.id) || (String(p?.avatar || '').match(/\/avatars\/([^/]+)\.webp$/) || [])[1] || null
+export function peopleForEntry(entry, people) {
+  const list = Array.isArray(people) ? people : []
+  if (Array.isArray(entry?.participants)) {
+    const byId = new Map(list.map(p => [personId(p), p]))
+    return entry.participants.map(id => byId.get(id)).filter(Boolean)
+  }
+  const handles = new Set((entry?.sources || []).map(s => String(s.author || '').toLowerCase()))
+  const summary = foldName(entry?.summary)
+  const out = [], seen = new Set()
+  for (const p of list) {
+    const id = personId(p)
+    if (!id || seen.has(id)) continue
+    const handle = String(p.x || '').split('/').pop().toLowerCase()
+    const name = foldName(p.vtuber), character = foldName(p.character)
+    if ((handle && handles.has(handle)) || (name.length >= 4 && summary.includes(name)) || (character.length >= 4 && summary.includes(character))) {
+      seen.add(id)
+      out.push(p)
+    }
+  }
+  return out
 }
 export function applyRankOverrides(people, overrides) {
   const list = Array.isArray(overrides) ? overrides : []

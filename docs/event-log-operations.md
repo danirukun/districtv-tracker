@@ -80,7 +80,8 @@ The first successful check from an empty key stores the verified Finana Ryugu en
   "postedAt": "2026-11-06T11:25:53Z",
   "eventAtPrecision": "post",
   "model": "Grok",
-  "note": "Post time only. The post says Finana Ryugu is promoted to Officer. It does not give a separate time for the promotion."
+  "note": "Post time only. The post says Finana Ryugu is promoted to Officer. It does not give a separate time for the promotion.",
+  "participants": ["finana-ryugu"]
 }
 ```
 
@@ -93,9 +94,20 @@ Rules the script enforces:
 - The id is `x:` plus the status id of the first source. A different id is rejected.
 - One entry can cite more than one post when those posts report the same development. The same status URL cannot belong to two entries.
 - Summary, note, and model are required text. They cannot contain an emoji, an em dash, or a URL. The summary limit is 200 characters.
+- `participants` is optional. When present it is a list of at most six unique participant ids (`^[a-z0-9-]{1,80}$`). The hourly publisher sets it to the people the card should show. Omit the field to leave a stored list unchanged. An empty list clears it. A bad id rejects the whole command. `docs/event-log-participant-backfill.json` is a one-off check for entries that were stored before this field existed. Publish that command through the validated publisher. Do not write the KV key by hand.
 - A bad entry rejects the whole command. The previous document stays.
 
 The verified seed above is already in the Worker. The public page shows it when the document key is missing. The post time is the only known time for that promotion.
+
+## Participant backfill
+
+`docs/event-log-participant-backfill.json` is one check command for the 29 entries stored at `2026-11-10T12:55:29Z`. Publish it with the validated publisher. Do not write the KV document by hand.
+
+Each id is the avatar path stem. The database sync sets `participants.id` from that stem. The current public participants response does not include `id`, so the stem is the id you can check. No stem in this command is a `-2` duplicate.
+
+The entry `x:2119718900648866267` says Tim, Panny and Alpha are hired. The stored note says only Tim is matched to a VTuber. The command sets `jurard-t-rexford` only.
+
+Publish this file only while those entry texts are unchanged. The command writes the snapshot text. A check time that is not newer than `lastSuccessAt` does not move `lastSuccessAt` backward. Entries that are not in the file stay in the log.
 
 ## Rank override
 

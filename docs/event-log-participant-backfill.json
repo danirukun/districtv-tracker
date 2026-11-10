@@ -1,0 +1,835 @@
+{
+  "op": "check",
+  "checkedAt": "2026-11-10T12:55:29Z",
+  "entries": [
+    {
+      "id": "x:2120089884354560341",
+      "kind": "event",
+      "framing": "roleplay",
+      "summary": "Keiseira announces backing out of District V",
+      "subjects": [
+        {
+          "vtuber": "Keiseira",
+          "character": "Detective Chris Xross",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/keiseiraVT/status/2120089884354560341",
+          "postedAt": "2026-11-10T09:43:12Z",
+          "author": "keiseiraVT"
+        }
+      ],
+      "postedAt": "2026-11-10T09:43:12Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "Post time only. Keiseira's post says they have to back out of District V and will explain the reasons on stream the next day. No reason is given in the post.",
+      "participants": [
+        "keiseira"
+      ]
+    },
+    {
+      "id": "x:2120071035110506899",
+      "kind": "rp",
+      "framing": "roleplay",
+      "summary": "Luca Santos impersonates Mayor Bob Burgerweather",
+      "subjects": [
+        {
+          "vtuber": "Lucius Merryweather",
+          "character": "Bob Burgerweather",
+          "participantId": "lucius-merryweather"
+        },
+        {
+          "vtuber": "Luca Kaneshiro",
+          "character": "Luca Santos",
+          "participantId": "luca-kaneshiro"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/Merrydawg/status/2120071035110506899",
+          "postedAt": "2026-11-10T08:28:18Z",
+          "author": "Merrydawg"
+        },
+        {
+          "url": "https://x.com/ReyaSkyheart/status/2120085009272836306",
+          "postedAt": "2026-11-10T09:23:50Z",
+          "author": "ReyaSkyheart"
+        }
+      ],
+      "postedAt": "2026-11-10T08:28:18Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "Post time only. The mayor's player posted in character that Luca Santos impersonated the Mayor. Reya Skyheart's recap says the White Lanterns saved the Mayor from an impostor. Roleplay storyline, not a real-world claim.",
+      "participants": [
+        "luca-kaneshiro",
+        "lucius-merryweather",
+        "reya-skyheart"
+      ]
+    },
+    {
+      "id": "x:2119966434168390014",
+      "kind": "role_change",
+      "framing": "roleplay",
+      "summary": "Yumiduka Dango's Naomi Brooks becomes Manager at the VU, second in command under the boss",
+      "subjects": [
+        {
+          "vtuber": "Yumiduka Dango",
+          "character": "Naomi Brooks",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/YumidukaDango/status/2119966434168390014",
+          "postedAt": "2026-11-10T01:32:39Z",
+          "author": "YumidukaDango"
+        }
+      ],
+      "postedAt": "2026-11-10T01:32:39Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "Post time only. The VTuber's own Day 7 stream post says Naomi is the new Manager at the VU, stepping up as second in command under the boss.",
+      "participants": [
+        "yumiduka-dango"
+      ]
+    },
+    {
+      "id": "x:2119837427351089459",
+      "kind": "rp",
+      "framing": "roleplay",
+      "summary": "Lambriel's Beef Jezos heads to divorce court after marrying Mayor Bob Burgerweather and taking over $300 million from the city account",
+      "subjects": [
+        {
+          "vtuber": "Lambriel",
+          "character": "Beef Jezos",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/LambrielVT/status/2119837427351089459",
+          "postedAt": "2026-11-09T17:00:02Z",
+          "author": "LambrielVT"
+        }
+      ],
+      "postedAt": "2026-11-09T17:00:02Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "Lambriel posted that Beef Jezos tricked Bob Burgerweather into signing marriage papers, took over $300 million from the city as First Man, and faces divorce court today. Roleplay storyline. Court outcome not yet reported. Post time only.",
+      "participants": [
+        "lambriel",
+        "lucius-merryweather"
+      ]
+    },
+    {
+      "id": "x:2119810969358528713",
+      "kind": "role_change",
+      "framing": "roleplay",
+      "summary": "Sedric Alfiere's Dobermann leaves the police force after a short stint and returns to the streets",
+      "subjects": [
+        {
+          "vtuber": "Sedric Alfiere",
+          "character": "Dobermann",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/SedricAlfiere/status/2119810969358528713",
+          "postedAt": "2026-11-09T15:14:53Z",
+          "author": "SedricAlfiere"
+        }
+      ],
+      "postedAt": "2026-11-09T15:14:53Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "Sedric Alfiere posted that Dobermann briefly joined the force but it was not a fit, and he is back in the streets. Post time only.",
+      "participants": [
+        "sedric-alfiere"
+      ]
+    },
+    {
+      "id": "x:2119805620924633164",
+      "kind": "role_change",
+      "framing": "roleplay",
+      "summary": "Uki Violeta's Vi is hired at the VU, and The Memoire gets a home base and recognition as a gang",
+      "subjects": [
+        {
+          "vtuber": "Uki Violeta",
+          "character": "Vi",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/uki_violeta/status/2119805620924633164",
+          "postedAt": "2026-11-09T14:53:38Z",
+          "author": "uki_violeta"
+        },
+        {
+          "url": "https://x.com/chiaki_cheese/status/2119801841747898623",
+          "postedAt": "2026-11-09T14:38:37Z",
+          "author": "chiaki_cheese"
+        }
+      ],
+      "postedAt": "2026-11-09T14:53:38Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "Uki Violeta posted that Vi is finally employed at the VU and that The Memoire has a home base and is officially recognized as a gang. A stream clip shows Vi being hired as a VU host. Post time only.",
+      "participants": [
+        "uki-violeta"
+      ]
+    },
+    {
+      "id": "x:2119767946348400962",
+      "kind": "promotion",
+      "framing": "roleplay",
+      "summary": "Finana Ryugu's Clover Field promoted to Sergeant",
+      "subjects": [
+        {
+          "vtuber": "Finana Ryugu",
+          "character": "Clover Field",
+          "participantId": "finana-ryugu"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/Violetakths/status/2119767946348400962",
+          "postedAt": "2026-11-09T12:23:56Z",
+          "author": "Violetakths"
+        },
+        {
+          "url": "https://x.com/lligaya1212/status/2119774567967449512",
+          "postedAt": "2026-11-09T12:50:15Z",
+          "author": "lligaya1212"
+        },
+        {
+          "url": "https://x.com/FinanaRyugu/status/2119777818922090747",
+          "postedAt": "2026-11-09T13:03:10Z",
+          "author": "FinanaRyugu"
+        }
+      ],
+      "postedAt": "2026-11-09T12:23:56Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "Two stream clips show the police chief offering Clover a promotion to sergeant and then congratulating Sgt. Clover on the radio. Finana Ryugu then posted that she is a PD sergeant now. Post time only.",
+      "participants": [
+        "finana-ryugu"
+      ]
+    },
+    {
+      "id": "x:2119745397963030883",
+      "kind": "promotion",
+      "framing": "roleplay",
+      "summary": "Marika Kurenai's Rika Satou is promoted to Manager",
+      "subjects": [
+        {
+          "vtuber": "Marika Kurenai",
+          "character": "Rika Satou",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/marika_krn/status/2119745397963030883",
+          "postedAt": "2026-11-09T10:54:20Z",
+          "author": "marika_krn"
+        }
+      ],
+      "postedAt": "2026-11-09T10:54:20Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "Post time only. Marika Kurenai's end of stream post says Rika was promoted to Manager. The post does not name the workplace.",
+      "participants": [
+        "marika-kurenai"
+      ]
+    },
+    {
+      "id": "x:2119744817098055719",
+      "kind": "role_change",
+      "framing": "roleplay",
+      "summary": "Altus Zendoji's Key Dinn becomes the official Sprunk ambassador",
+      "subjects": [
+        {
+          "vtuber": "Altus Zendoji",
+          "character": "Key Dinn",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/AltusZendoji/status/2119744817098055719",
+          "postedAt": "2026-11-09T10:52:02Z",
+          "author": "AltusZendoji"
+        }
+      ],
+      "postedAt": "2026-11-09T10:52:02Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "Post time only. Altus Zendoji's end of stream post says they are now the official Sprunk ambassador.",
+      "participants": [
+        "altus-zendoji"
+      ]
+    },
+    {
+      "id": "x:2119739719122854170",
+      "kind": "role_change",
+      "framing": "roleplay",
+      "summary": "saiken's Dean Miks officially joins EMS",
+      "subjects": [
+        {
+          "vtuber": "saiken, M.D.",
+          "character": "Dean Miks",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/saikenMD/status/2119739719122854170",
+          "postedAt": "2026-11-09T10:31:46Z",
+          "author": "saikenMD"
+        }
+      ],
+      "postedAt": "2026-11-09T10:31:46Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "Post time only. saiken's end of stream post says Dean is now officially part of the EMS service.",
+      "participants": [
+        "saiken-m-d"
+      ]
+    },
+    {
+      "id": "x:2119727766723780875",
+      "kind": "role_change",
+      "framing": "roleplay",
+      "summary": "Reya Skyheart's Hans is officially hired as a White Lantern with the Mayor Guardians",
+      "subjects": [
+        {
+          "vtuber": "Reya Skyheart",
+          "character": "Hans",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/ReyaSkyheart/status/2119727766723780875",
+          "postedAt": "2026-11-09T09:44:16Z",
+          "author": "ReyaSkyheart"
+        }
+      ],
+      "postedAt": "2026-11-09T09:44:16Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "Post time only. Reya Skyheart's end of stream post says Hans is officially hired as a White Lantern, with a first mission planned for the next day.",
+      "participants": [
+        "reya-skyheart"
+      ]
+    },
+    {
+      "id": "x:2119718900648866267",
+      "kind": "role_change",
+      "framing": "roleplay",
+      "summary": "Tim, Panny and Alpha are hired at the Vanilla Unicorn",
+      "subjects": [
+        {
+          "vtuber": "Jurard T Rexford",
+          "character": "Tim",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/grabityforces/status/2119718900648866267",
+          "postedAt": "2026-11-09T09:09:03Z",
+          "author": "grabityforces"
+        },
+        {
+          "url": "https://x.com/RAINEra1ngoaway/status/2119810237557522760",
+          "postedAt": "2026-11-09T15:11:59Z",
+          "author": "RAINEra1ngoaway"
+        },
+        {
+          "url": "https://x.com/dubbytime/status/2119817898013471067",
+          "postedAt": "2026-11-09T15:42:25Z",
+          "author": "dubbytime"
+        }
+      ],
+      "postedAt": "2026-11-09T09:09:03Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "Fan posts and two stream clips show Tim, Panny and Alpha working at the Vanilla Unicorn alongside Dubby. Only Tim is matched to a VTuber here. Post time of the first report only.",
+      "participants": [
+        "jurard-t-rexford"
+      ]
+    },
+    {
+      "id": "x:2119704197058707667",
+      "kind": "event",
+      "framing": "roleplay",
+      "summary": "Saerin ends her District V run as Dr. Hannah Ballecter",
+      "subjects": [
+        {
+          "vtuber": "Saerin",
+          "character": "Hannah Ballecter",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/saerin4RIN/status/2119704197058707667",
+          "postedAt": "2026-11-09T08:10:37Z",
+          "author": "saerin4RIN"
+        }
+      ],
+      "postedAt": "2026-11-09T08:10:37Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "Post time only. Saerin's post says it was her last day on District V as Dr. Hannah Ballecter.",
+      "participants": [
+        "saerin"
+      ]
+    },
+    {
+      "id": "x:2119565263670853677",
+      "kind": "promotion",
+      "framing": "roleplay",
+      "summary": "Sabi's Cash Monet becomes Head of Paramedics",
+      "subjects": [
+        {
+          "vtuber": "Sabi",
+          "character": "Cash Monet",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/Sabiniani_/status/2119565263670853677",
+          "postedAt": "2026-11-08T22:58:33Z",
+          "author": "Sabiniani_"
+        }
+      ],
+      "postedAt": "2026-11-08T22:58:33Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "The player reports that her paramedic character is now Head of Paramedics. Post time only. It does not give a separate time for the promotion.",
+      "participants": [
+        "sabi"
+      ]
+    },
+    {
+      "id": "x:2119366014609899888",
+      "kind": "rp",
+      "framing": "roleplay",
+      "summary": "Mayor Bob Burgerweather is framed by Luca Santos and forced to break a laundromat on camera",
+      "subjects": [
+        {
+          "vtuber": "Lucius Merryweather",
+          "character": "Bob Burgerweather",
+          "participantId": "lucius-merryweather"
+        },
+        {
+          "vtuber": "Luca Kaneshiro",
+          "character": "Luca Santos",
+          "participantId": "luca-kaneshiro"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/Merrydawg/status/2119366014609899888",
+          "postedAt": "2026-11-08T09:46:48Z",
+          "author": "Merrydawg"
+        }
+      ],
+      "postedAt": "2026-11-08T09:46:48Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "Post time only. The player says the mayor infiltrated a criminal meeting, was framed by Luca Santos with citizens threatened, and was forced to break a laundromat on camera. It does not give a separate time for these events.",
+      "participants": [
+        "luca-kaneshiro",
+        "lucius-merryweather"
+      ]
+    },
+    {
+      "id": "x:2119360865648746519",
+      "kind": "role_change",
+      "framing": "roleplay",
+      "summary": "Jurard T Rexford's Tim retires from crime after release from prison",
+      "subjects": [
+        {
+          "vtuber": "Jurard T Rexford",
+          "character": "Tim",
+          "participantId": "jurard-t-rexford"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/jurardtrexford/status/2119360865648746519",
+          "postedAt": "2026-11-08T09:26:20Z",
+          "author": "jurardtrexford"
+        }
+      ],
+      "postedAt": "2026-11-08T09:26:20Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "Post time only. The player says a once well-known mafia boss decided to retire from crime after release from prison, and that BGC will live on. It does not give a separate time for the retirement.",
+      "participants": [
+        "jurard-t-rexford"
+      ]
+    },
+    {
+      "id": "x:2119341232375689676",
+      "kind": "role_change",
+      "framing": "roleplay",
+      "summary": "Elias Delborne joins as cadet Ethan Summers",
+      "subjects": [
+        {
+          "vtuber": "Elias Delborne",
+          "character": "Ethan Summers",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/EliasDelborne/status/2119341232375689676",
+          "postedAt": "2026-11-08T08:08:19Z",
+          "author": "EliasDelborne"
+        }
+      ],
+      "postedAt": "2026-11-08T08:08:19Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "Post time only. The player says they will play as Ethan Summers and report for duty as a cadet. It does not give a separate time for the arrival.",
+      "participants": [
+        "elias-delborne"
+      ]
+    },
+    {
+      "id": "x:2119337218435428609",
+      "kind": "promotion",
+      "framing": "roleplay",
+      "summary": "Mintmai promoted to Officer as Mint Conduct",
+      "subjects": [
+        {
+          "vtuber": "Mintmai",
+          "character": "Mint Conduct",
+          "participantId": "mintmai"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/mintmaiVT/status/2119337218435428609",
+          "postedAt": "2026-11-08T07:52:22Z",
+          "author": "mintmaiVT"
+        }
+      ],
+      "postedAt": "2026-11-08T07:52:22Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "The player reports that Mint Conduct is now a full officer. Post time only. The post also names a later stream time, which is not used as the event time.",
+      "participants": [
+        "mintmai"
+      ]
+    },
+    {
+      "id": "x:2119200952901358078",
+      "kind": "promotion",
+      "framing": "roleplay",
+      "summary": "erisa promoted to Officer as Arisa Vice",
+      "subjects": [
+        {
+          "vtuber": "erisa",
+          "character": "Arisa Vice",
+          "participantId": "erisa"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/erisavtuber/status/2119200952901358078",
+          "postedAt": "2026-11-07T22:50:54Z",
+          "author": "erisavtuber"
+        }
+      ],
+      "postedAt": "2026-11-07T22:50:54Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "The player reports the promotion. Post time only. The post also names a later stream time, which is not used as the event time.",
+      "participants": [
+        "erisa"
+      ]
+    },
+    {
+      "id": "x:2119102811535458702",
+      "kind": "rp",
+      "framing": "roleplay",
+      "summary": "Andreia Herz's Aisha faces a terminal prognosis in roleplay",
+      "subjects": [
+        {
+          "vtuber": "Andreia Herz",
+          "character": "Aisha Ashe Castillo",
+          "participantId": "andreia-herz"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/AndreiaHerz/status/2119102811535458702",
+          "postedAt": "2026-11-07T16:20:55Z",
+          "author": "AndreiaHerz"
+        }
+      ],
+      "postedAt": "2026-11-07T16:20:55Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "First-party post with art. Post time only. The art says doctors expect she may not make it by year end. Roleplay story only.",
+      "participants": [
+        "andreia-herz"
+      ]
+    },
+    {
+      "id": "x:2119027861252169768",
+      "kind": "rp",
+      "framing": "roleplay",
+      "summary": "April takes the police chief to hospital twice after shootings; he undergoes two surgeries",
+      "subjects": [
+        {
+          "vtuber": "Hachi",
+          "character": "April Showers",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/Hachi_VT/status/2119027861252169768",
+          "postedAt": "2026-11-07T11:23:06Z",
+          "author": "Hachi_VT"
+        }
+      ],
+      "postedAt": "2026-11-07T11:23:06Z",
+      "eventAtPrecision": "post",
+      "model": "AI",
+      "note": "The player describes April and the police chief in roleplay. Post time only; no separate event time is given.",
+      "participants": [
+        "hachi"
+      ]
+    },
+    {
+      "id": "x:2119018058811310176",
+      "kind": "promotion",
+      "framing": "roleplay",
+      "summary": "AQUA+VERS promoted to Nurse as Agua Fresca",
+      "subjects": [
+        {
+          "vtuber": "AQUA+VERS",
+          "character": "Agua Fresca",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/AQUAV3RS/status/2119018058811310176",
+          "postedAt": "2026-11-07T10:44:09Z",
+          "author": "AQUAV3RS"
+        }
+      ],
+      "postedAt": "2026-11-07T10:44:09Z",
+      "eventAtPrecision": "post",
+      "model": "AI",
+      "note": "The player reports the promotion. Post time only.",
+      "participants": [
+        "aqua-vers"
+      ]
+    },
+    {
+      "id": "x:2118983470802436501",
+      "kind": "event",
+      "framing": "roleplay",
+      "summary": "Bob Burgerweather becomes Mayor on Election Day",
+      "subjects": [
+        {
+          "vtuber": "Lucius Merryweather",
+          "character": "Bob Burgerweather",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/ReyaSkyheart/status/2118983470802436501",
+          "postedAt": "2026-11-07T08:26:42Z",
+          "author": "ReyaSkyheart"
+        }
+      ],
+      "postedAt": "2026-11-07T08:26:42Z",
+      "eventAtPrecision": "post",
+      "model": "AI",
+      "note": "A participating player reports the election result. Post time only.",
+      "participants": [
+        "lucius-merryweather",
+        "reya-skyheart"
+      ]
+    },
+    {
+      "id": "x:2118943488507359648",
+      "kind": "role_change",
+      "framing": "roleplay",
+      "summary": "Baguette joins EMS as Piter Pain",
+      "subjects": [
+        {
+          "vtuber": "Baguette",
+          "character": "Piter Pain",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/BaguetteCh/status/2118943488507359648",
+          "postedAt": "2026-11-07T05:47:50Z",
+          "author": "BaguetteCh"
+        }
+      ],
+      "postedAt": "2026-11-07T05:47:50Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "The player reports starting the EMS job. Post time only. No rank is stated.",
+      "participants": [
+        "baguette"
+      ]
+    },
+    {
+      "id": "x:2118842928877723862",
+      "kind": "role_change",
+      "framing": "roleplay",
+      "summary": "Omi's IMO is fired from the PD",
+      "subjects": [
+        {
+          "vtuber": "Omi",
+          "character": "IMO",
+          "participantId": "omi"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/omi_vt/status/2118842928877723862",
+          "postedAt": "2026-11-06T23:08:15Z",
+          "author": "omi_vt"
+        }
+      ],
+      "postedAt": "2026-11-06T23:08:15Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "First-party post. Post time only. The player says IMO got fired from the PD and now needs a way to make money. Roleplay story only.",
+      "participants": [
+        "omi"
+      ]
+    },
+    {
+      "id": "x:2118824031067795819",
+      "kind": "promotion",
+      "framing": "roleplay",
+      "summary": "Hazumi starts work as a Doctor as Grace A. Natomi",
+      "subjects": [
+        {
+          "vtuber": "Hazumi",
+          "character": "Grace A. Natomi",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/hazumiaileen/status/2118824031067795819",
+          "postedAt": "2026-11-06T21:53:09Z",
+          "author": "hazumiaileen"
+        }
+      ],
+      "postedAt": "2026-11-06T21:53:09Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "The player reports finishing a first shift as Doctor. Post time only.",
+      "participants": [
+        "hazumi"
+      ]
+    },
+    {
+      "id": "x:2118765358656147525",
+      "kind": "promotion",
+      "framing": "roleplay",
+      "summary": "Azeria promoted to Nurse as Izzy Koehen",
+      "subjects": [
+        {
+          "vtuber": "Azeria",
+          "character": "Izzy Koehen",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/azeriadayo/status/2118765358656147525",
+          "postedAt": "2026-11-06T18:00:00Z",
+          "author": "azeriadayo"
+        }
+      ],
+      "postedAt": "2026-11-06T18:00:00Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "The player reports the promotion. Post time only.",
+      "participants": [
+        "azeria"
+      ]
+    },
+    {
+      "id": "x:2118720616656506978",
+      "kind": "promotion",
+      "framing": "roleplay",
+      "summary": "RiiKami promoted to Nurse as Dr. Luscious Lavender",
+      "subjects": [
+        {
+          "vtuber": "RiiKami",
+          "character": "Dr. Luscious Lavender",
+          "participantId": null
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/RiiKami/status/2118720616656506978",
+          "postedAt": "2026-11-06T15:02:13Z",
+          "author": "RiiKami"
+        }
+      ],
+      "postedAt": "2026-11-06T15:02:13Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "The player reports the promotion. Post time only.",
+      "participants": [
+        "riikami"
+      ]
+    },
+    {
+      "id": "x:2118666175559106714",
+      "kind": "promotion",
+      "framing": "roleplay",
+      "summary": "Finana Ryugu promoted to Officer",
+      "subjects": [
+        {
+          "vtuber": "Finana Ryugu",
+          "character": "Clover Field",
+          "participantId": "finana-ryugu"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/FinanaRyugu/status/2118666175559106714",
+          "postedAt": "2026-11-06T11:25:53Z",
+          "author": "FinanaRyugu"
+        }
+      ],
+      "postedAt": "2026-11-06T11:25:53Z",
+      "eventAtPrecision": "post",
+      "model": "Grok",
+      "note": "Post time only. The post says Finana Ryugu is promoted to Officer. It does not give a separate time for the promotion.",
+      "participants": [
+        "finana-ryugu"
+      ]
+    }
+  ],
+  "rankUpdates": []
+}

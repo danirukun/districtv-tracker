@@ -13,7 +13,7 @@ const RH = 40, AXIS = 34, MAX_PPH = 1600, STEPS = [0.25, 0.5, 1, 2, 3, 6, 12, 24
 const dayOf = (t: number) => Math.max(1, Math.min(DAYS, Math.floor((t - EV) / DAY) + 1))
 const hm = (t: number) => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
 const md = (t: number) => new Date(t).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })
-const fmtDur = (s: number) => { const h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); return h ? `${h}h ${String(m).padStart(2, '0')}m` : `${m}m` }
+const fmtDur = (s: number) => { const t = Math.max(0, Math.round(s)), h = Math.floor(t / 3600); let m = Math.round((t % 3600) / 60); if (m === 60) return `${h + 1}h 00m`; return h ? `${h}h ${String(m).padStart(2, '0')}m` : `${m}m` }
 const tzLabel = (() => { const o = -new Date().getTimezoneOffset(), h = Math.trunc(o / 60), m = Math.abs(o % 60); return 'UTC' + (o >= 0 ? '+' : '-') + Math.abs(h) + (m ? ':' + String(m).padStart(2, '0') : '') })()
 const clean = (x: string | null) => (x ?? '').replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/\s{2,}/g, ' ').trim() // titles are streamer-written; keep the UI emoji-free
 const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x))
