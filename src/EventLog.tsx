@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CircleNotch, Clock, Scroll } from '@phosphor-icons/react'
+import { CircleNotch, Scroll } from '@phosphor-icons/react'
 import { peopleForEntry } from '../worker/event-log-core.js'
 import { SiteNav } from './App'
 import { pageTitle } from './site'
@@ -77,8 +77,8 @@ function CheckStatus({ data }: { data: Payload }) {
     {data.degraded && <p role="status" className="bg-white outline-card px-3 py-2">The stored event log could not be read. The verified public entry is shown. Do not treat this page as the full log.</p>}
     {data.statusUnavailable && <p role="status" className="bg-white outline-card px-3 py-2">{data.lastSuccessAt ? 'Check status could not be loaded. The time below is the last successful check stored with the entries.' : 'Check status could not be loaded. No successful check time is stored.'}</p>}
     {failed && <p role="status" data-testid="event-failed" className="bg-white outline-card px-3 py-2">Latest check failed at {when(data.status.lastAttemptAt)}. {data.status.lastError ? data.status.lastError + '. ' : ''}The event log was not updated. {data.lastSuccessAt ? `Entries below are from the last successful check at ${when(data.lastSuccessAt)}.` : 'No successful check is stored.'}</p>}
-    {!failed && data.lastSuccessAt && <p className="inline-flex items-start gap-1.5 text-ink/70"><Clock size={16} weight="bold" className="text-tower shrink-0 mt-0.5" />Last successful check: {when(data.lastSuccessAt)}.</p>}
-    {!failed && !data.lastSuccessAt && <p className="inline-flex items-start gap-1.5 text-ink/70"><Clock size={16} weight="bold" className="text-tower shrink-0 mt-0.5" />No successful check is stored yet.</p>}
+    {!failed && data.lastSuccessAt && <p className="text-ink/70">Last successful check: {when(data.lastSuccessAt)}.</p>}
+    {!failed && !data.lastSuccessAt && <p className="text-ink/70">No successful check is stored yet.</p>}
   </div>
 }
 const initials = (name: string) => name.replace(/[^A-Za-z ]/g, ' ').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2) || '?'
