@@ -24,7 +24,8 @@
   "test:streams": "node scripts/streams-test.mjs",
   "test:cast": "node scripts/cast-links-test.mjs",
   "streams:backfill": "node scripts/streams-backfill.mjs",
-  "test:timeline": "node scripts/streams-test.mjs && node scripts/timeline-qa.mjs",
+  "test:timeline": "node --experimental-strip-types scripts/timeline-events-test.mjs && node scripts/streams-test.mjs && node scripts/timeline-qa.mjs",
+  "test:timeline-events": "node --experimental-strip-types scripts/timeline-events-test.mjs",
   "test:events": "node scripts/event-log-test.mjs",
   "test:seo": "node scripts/seo-title-test.mjs"
  },

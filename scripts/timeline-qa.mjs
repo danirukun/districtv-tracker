@@ -201,4 +201,68 @@ await run('tip touch', { ...devices['iPhone 13'], viewport: { width: 390, height
   await page.waitForTimeout(500); ok('tip touch: no hover auto-hide', await page.getByTestId('tip').count() === 1)
   await page.locator('h1').tap(); await page.waitForTimeout(400); ok('tip touch: tap away closes', await page.getByTestId('tip').count() === 0)
 })
+// Event log markers: paged /api/events, row matching, time position, popover, toggle. Unmatched events add no row.
+const eventPeople = { participants: [
+  { id: 'finana-ryugu', vtuber: 'Finana Ryugu', character: 'Clover Field', x: 'https://x.com/FinanaRyugu', avatar: '/avatars/finana-ryugu.webp' },
+  { id: 'lan-philia', vtuber: 'Lan Philia', character: 'Juniper Su', x: 'https://x.com/LanPhilia', avatar: '/avatars/lan-philia.webp' },
+  { id: 'ghost', vtuber: 'Ghost Person', character: 'Nobody Here', x: 'https://x.com/ghostperson', avatar: null },
+] }
+const ev = (id, kind, summary, postedAt, participants) => ({ id, kind, summary, postedAt, participants, sources: [{ url: 'https://x.com/FinanaRyugu/status/' + id, author: id === 'x:e3' ? 'LanPhilia' : 'FinanaRyugu', postedAt }] })
+const e1 = ev('x:e1', 'role_change', 'Finana Ryugu promoted to Officer', '2026-11-04T04:00:00Z', ['finana-ryugu'])
+const e2 = ev('x:e2', 'event', 'Clover Field files a report', '2026-11-04T04:08:00Z', ['finana-ryugu'])
+const e3 = ev('x:e3', 'rp', 'Lan Philia opens the cafe', '2026-11-04T08:00:00Z')
+const e4 = ev('x:e4', 'event', 'Ghost Person arrives', '2026-11-04T09:00:00Z', ['ghost'])
+const e5 = ev('x:e5', 'event', 'Finana Ryugu posts later', '2026-11-06T11:25:53Z', ['finana-ryugu'])
+async function routeEvents(page) {
+  let n = 0
+  await page.route('**/api/participants*', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(eventPeople) }))
+  await page.route('**/api/events*', r => {
+    n++
+    const cursor = new URL(r.request().url()).searchParams.get('cursor')
+    const body = !cursor ? { ok: true, entries: [e1, e2, e4], page: { nextCursor: 'x:e4', total: 5 } } : { ok: true, entries: [e3, e5], page: { nextCursor: null, total: 5 } }
+    r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
+  })
+  return () => n
+}
+await run('event marks', { viewport: { width: 1440, height: 900 } }, async page => {
+  const hits = await routeEvents(page)
+  await page.load('?day=1')
+  ok('event marks: reads every event page', hits() >= 2, hits())
+  ok('event marks: default on, no DistrictV toggle', (await page.getByTestId('events-toggle').getAttribute('aria-pressed')) === 'true' && await page.locator('[data-chip="dv"]').count() === 0)
+  ok('event marks: one stamp per matching row', await page.locator('[data-lane="finana-ryugu"] [data-event-pid="finana-ryugu"]').count() === 1 && await page.locator('[data-lane="lan-philia"] [data-event-pid="lan-philia"]').count() === 1)
+  ok('event marks: close times cluster, outside the day and unmatched rows do not show', (await page.locator('[data-event-pid="finana-ryugu"]').getAttribute('data-count')) === '2' && await page.locator('[data-lane="ghost"]').count() === 0 && await page.locator('[data-event]').count() === 2)
+  const x = Number(await page.locator('[data-event-pid="finana-ryugu"]').getAttribute('data-x')), pph = Number(await page.getByTestId('scroller').getAttribute('data-pph'))
+  const expectX = (Date.parse('2026-11-04T04:00:00Z') - Date.parse('2026-11-03T23:00:00Z')) / 36e5 * pph
+  ok('event marks: stamp sits on the post time', Math.abs(x - expectX) < 1, [x, expectX])
+  ok('event marks: pointer cursor', await page.locator('[data-event-pid="finana-ryugu"]').evaluate(el => getComputedStyle(el).cursor) === 'pointer')
+  const mark = page.locator('[data-event-pid="finana-ryugu"]')
+  await mark.hover(); await page.waitForTimeout(250)
+  const tip = page.getByTestId('event-tip')
+  const text = await tip.evaluate(el => el.textContent || '')
+  ok('event popover: summaries, text type, source, event log, disclaimer', await tip.getAttribute('data-state') === 'open' && text.includes('Finana Ryugu promoted to Officer') && text.includes('Clover Field files a report') && text.includes('Role change') && text.includes('Event log') && text.includes('Generated summaries may be inaccurate.') && !/grok|streamer|\u2014/i.test(text))
+  ok('event popover: source link and on-screen', (await tip.locator('a[href="https://x.com/FinanaRyugu/status/x:e1"]').count()) === 1 && await tip.evaluate(el => { const r = el.getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1 && r.top >= -1 }))
+  const box = await tip.boundingBox(); await page.mouse.move(box.x + 24, box.y + 24, { steps: 4 }); await page.waitForTimeout(400)
+  ok('event popover: moving into it keeps it open', await tip.getAttribute('data-state') === 'open')
+  await mark.focus(); await page.keyboard.press('Tab')
+  ok('event popover: tab reaches a link in the dialog', await page.evaluate(() => !!document.activeElement?.closest('#event-tip')))
+  await page.keyboard.press('Escape'); await page.waitForTimeout(400)
+  ok('event popover: escape closes', await page.getByTestId('event-tip').count() === 0)
+  await page.getByTestId('events-toggle').click()
+  ok('event toggle hides markers and keeps streams', await page.locator('[data-event]').count() === 0 && await page.locator('[data-bar]').count() > 10 && qp(page, 'ev') === '0')
+  await page.getByTestId('events-toggle').click()
+  ok('event toggle shows markers again', await page.locator('[data-event]').count() === 2 && qp(page, 'ev') === null)
+})
+await run('event marks touch', { ...devices['iPhone 13'], viewport: { width: 390, height: 844 } }, async page => {
+  await routeEvents(page)
+  await page.load('?day=1')
+  const mark = page.locator('[data-event-pid="lan-philia"]')
+  await mark.scrollIntoViewIfNeeded(); await mark.tap(); await page.waitForTimeout(300)
+  const tip = page.getByTestId('event-tip')
+  ok('event touch: tap opens the popover and stays on the timeline', await tip.getAttribute('data-state') === 'open' && page.url().includes('/timeline') && (await tip.textContent() || '').includes('Lan Philia opens the cafe'))
+  await page.waitForTimeout(500)
+  ok('event touch: popover stays open', await tip.count() === 1)
+  ok('event touch: popover stays on screen', await tip.evaluate(el => { const r = el.getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1 && r.top >= -1 && r.bottom <= innerHeight + 1 }))
+  await page.locator('h1').tap(); await page.waitForTimeout(500)
+  ok('event touch: tap away closes', await page.getByTestId('event-tip').count() === 0)
+})
 await b.close(); console.log(rows.join('\n')); console.log(fail ? `\n${fail} failed` : '\nall passed'); process.exit(fail ? 1 : 0)

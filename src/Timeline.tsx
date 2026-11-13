@@ -1,9 +1,12 @@
 // /timeline: swimlane Gantt of stream history (/api/streams). One lane per VTuber, bars link to the VOD.
-// URL state: view=all (default: day), day=1..12, z=zoom multiple of "fit to width" , q, g. Only DistrictV-matched streams are shown (legacy dv param is dropped).
+// Event log entries (/api/events) sit on the rows of the VTubers they match, at the post time.
+// URL state: view=all (default: day), day=1..12, z=zoom multiple of "fit to width", q, g, ev=0 hides events.
+// Only DistrictV-matched streams are shown (legacy dv param is dropped).
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Broadcast, Play, ArrowSquareOut, Clock, Users, MagnifyingGlassPlus, MagnifyingGlassMinus, ArrowsCounterClockwise, CalendarBlank, GlobeHemisphereWest, CircleNotch, TwitchLogo } from '@phosphor-icons/react'
 import { ChipScroller, SearchBox, SiteNav, chip } from './App'
 import { pageTitle } from './site'
+import { eventKindLabel, eventMarkLabel, placeTimelineEvents, type CastPerson, type LogEntry, type TimelineEventMark } from './timeline-events'
 
 type S = { id: string; pid: string; vtuber: string | null; character: string | null; group: string | null; avatar: string | null; platform: string; title: string | null; url: string; start: string; end: string | null; duration: number | null; peak: number | null; status: 'live' | 'ended'; is_districtv: boolean; matched_by: string | null }
 type Bar = S & { a: number; b: number }
@@ -18,13 +21,13 @@ const tzLabel = (() => { const o = -new Date().getTimezoneOffset(), h = Math.tru
 const clean = (x: string | null) => (x ?? '').replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/\s{2,}/g, ' ').trim() // titles are streamer-written; keep the UI emoji-free
 const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x))
 
-type St = { view: 'day' | 'all'; day: number; z: number; q: string; g: string }
+type St = { view: 'day' | 'all'; day: number; z: number; q: string; g: string; ev: boolean }
 const readUrl = (now: number): St => { const u = new URLSearchParams(location.search), d = Number(u.get('day')), z = Number(u.get('z'))
-  return { view: u.get('view') === 'all' ? 'all' : 'day', day: d >= 1 && d <= DAYS ? Math.floor(d) : dayOf(now), z: z >= 1 ? z : 1, q: u.get('q') ?? '', g: u.get('g') ?? 'All' } }
+  return { view: u.get('view') === 'all' ? 'all' : 'day', day: d >= 1 && d <= DAYS ? Math.floor(d) : dayOf(now), z: z >= 1 ? z : 1, q: u.get('q') ?? '', g: u.get('g') ?? 'All', ev: u.get('ev') !== '0' } }
 const writeUrl = (s: St) => { const u = new URL(location.href), p = u.searchParams
   const set = (k: string, v: string | null) => v == null ? p.delete(k) : p.set(k, v)
   set('view', s.view === 'all' ? 'all' : null); set('day', s.view === 'day' ? String(s.day) : null)
-  set('z', s.z > 1.001 ? String(Math.round(s.z * 100) / 100) : null); set('dv', null); set('q', s.q || null); set('g', s.g !== 'All' ? s.g : null)
+  set('z', s.z > 1.001 ? String(Math.round(s.z * 100) / 100) : null); set('dv', null); set('q', s.q || null); set('g', s.g !== 'All' ? s.g : null); set('ev', s.ev ? null : '0')
   const next = u.pathname + u.search; if (next !== location.pathname + location.search) history.replaceState(null, '', next) }
 
 function useStreams() {
@@ -33,6 +36,46 @@ function useStreams() {
     const load = () => fetch('/api/streams?dv=1', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => { if (!dead && Array.isArray(j?.streams)) setList(j.streams) }).catch(() => { if (!dead) setList(l => l ?? []) }).finally(() => { if (!dead) t = window.setTimeout(load, 60_000) })
     load(); return () => { dead = true; clearTimeout(t) } }, [])
   return list
+}
+function usePeople() {
+  const [people, setPeople] = useState<CastPerson[]>([])
+  useEffect(() => {
+    let dead = false
+    fetch('/api/participants', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+      if (!dead && Array.isArray(j?.participants)) setPeople(j.participants)
+    }).catch(() => { if (!dead) setPeople([]) })
+    return () => { dead = true }
+  }, [])
+  return people
+}
+function useEventEntries() {
+  const [entries, setEntries] = useState<LogEntry[] | null>(null)
+  useEffect(() => {
+    let dead = false, gen = 0
+    const load = async () => {
+      const mine = ++gen
+      const all: LogEntry[] = []
+      let cursor = ''
+      try {
+        for (let i = 0; i < 40; i++) {
+          const res = await fetch('/api/events?limit=50' + (cursor ? '&cursor=' + encodeURIComponent(cursor) : ''), { cache: 'no-store' })
+          if (!res.ok) throw new Error('events')
+          const body = await res.json()
+          if (!body?.ok || !Array.isArray(body.entries)) throw new Error('events')
+          all.push(...body.entries)
+          cursor = typeof body.page?.nextCursor === 'string' ? body.page.nextCursor : ''
+          if (!cursor) break
+        }
+        if (!dead && mine === gen) setEntries(all)
+      } catch {
+        if (!dead && mine === gen) setEntries(prev => (prev && prev.length ? prev : all))
+      }
+    }
+    load()
+    const timer = window.setInterval(load, 60_000)
+    return () => { dead = true; clearInterval(timer) }
+  }, [])
+  return entries
 }
 function useNow() { const [n, setN] = useState(Date.now()); useEffect(() => { const i = setInterval(() => setN(Date.now()), 30_000); return () => clearInterval(i) }, []); return n }
 function useWidth<T extends HTMLElement>() { const ref = useRef<T>(null), [w, setW] = useState(0)
@@ -57,21 +100,73 @@ function Tip({ s, x, y, open, enter, leave }: { s: Bar; x: number; y: number; op
   </div>
 }
 
+const eventWhen = (t: number) => tzLabel === 'UTC+0' ? `${md(t)} ${hm(t)} ${tzLabel}` : `${md(t)} ${hm(t)} ${tzLabel} · ${new Date(t).toISOString().slice(11, 16)} UTC`
+function EventTip({ mark, x, y, open, enter, leave, escape }: { mark: TimelineEventMark; x: number; y: number; open: boolean; enter: () => void; leave: () => void; escape: () => void }) {
+  const ref = useRef<HTMLDivElement>(null), [pos, setPos] = useState({ left: x, top: y + 14 })
+  useLayoutEffect(() => { const h = ref.current?.offsetHeight ?? 0, w = ref.current?.offsetWidth ?? 300; setPos({ left: clamp(x - w / 2, 8, innerWidth - w - 12), top: y + h + 16 > innerHeight ? Math.max(8, y - h - 12) : y + 14 }) }, [x, y, mark.key])
+  return <div ref={ref} id="event-tip" role="dialog" aria-label="Event log" data-testid="event-tip" data-state={open ? 'open' : 'closed'} onMouseEnter={enter} onMouseLeave={leave}
+    onKeyDown={e => { if (e.key === 'Escape') { e.preventDefault(); escape() } }}
+    style={pos} className={`passport fixed z-[60] w-[min(300px,calc(100vw-16px))] max-h-[min(70vh,420px)] overflow-y-auto p-3 text-white transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none ${open ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1 pointer-events-none'}`}>
+    <div className="flex items-center justify-between gap-3">
+      <span className="pp-logo text-[13px]">DISTRICT<span className="text-white">V</span></span>
+      <a href="/events" className="font-display text-[11px] font-bold text-[#5FD0F7] underline underline-offset-2 focus-visible:ring-2 ring-cyan">Event log</a>
+    </div>
+    <div className="mt-2 space-y-2">{mark.entries.map(e => <section key={e.id} data-testid="event-tip-entry" className="border-t border-white/15 pt-2 first:border-t-0 first:pt-0">
+      <p className="pp-label">{eventKindLabel(e.kind)}</p>
+      <p className="mt-0.5 break-words font-display text-[13px] font-bold leading-snug text-[#C9D6FF]">{e.summary}</p>
+      <p className="mt-1 text-[11px] tabular-nums text-white/70">{eventWhen(e.t)}</p>
+      {e.sources.length > 0 && <p className="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 text-[11px]">{e.sources.map(s => <a key={s.url} href={s.url} target="_blank" rel="noreferrer" aria-label={`Source post by @${s.author}`} className="text-white/60 underline decoration-white/30 underline-offset-2 hover:text-white focus-visible:ring-2 ring-cyan">@{s.author}</a>)}</p>}
+    </section>)}</div>
+    <p className="mt-2 text-[10px] text-white/50">Generated summaries may be inaccurate.</p>
+  </div>
+}
+function EventMark({ mark, vtuber, hover, open, skipFocus, onOpen, onClose }: { mark: TimelineEventMark; vtuber: string; hover: boolean; open: boolean; skipFocus: React.RefObject<boolean>; onOpen: (x: number, y: number) => void; onClose: (delay?: number) => void }) {
+  const show = (el: HTMLElement, clientX?: number) => { const r = el.getBoundingClientRect(); onOpen(clientX || r.left + r.width / 2, r.bottom) }
+  const utc = new Date(mark.t).toISOString().slice(11, 16)
+  return <button type="button" data-event={mark.key} data-event-pid={mark.pid} data-count={mark.entries.length} data-at={mark.t} data-x={mark.x}
+    aria-label={`${eventMarkLabel(vtuber, mark.entries)}, ${utc} UTC`} aria-haspopup="dialog" aria-expanded={open} aria-controls="event-tip"
+    onMouseEnter={e => hover && show(e.currentTarget, e.clientX)} onMouseLeave={() => hover && onClose(280)}
+    onFocus={e => { if (skipFocus.current) { skipFocus.current = false; return } show(e.currentTarget) }}
+    onBlur={e => { const next = e.relatedTarget; if (next instanceof Node && document.getElementById('event-tip')?.contains(next)) return; if (hover) onClose(280) }}
+    onClick={e => { if (!hover) show(e.currentTarget, e.clientX) }}
+    onKeyDown={e => {
+      if (e.key === 'Escape') { e.preventDefault(); onClose(0); return }
+      if (e.key === 'Tab' && !e.shiftKey && open) { const link = document.getElementById('event-tip')?.querySelector('a'); if (link instanceof HTMLElement) { e.preventDefault(); link.focus() } }
+    }}
+    className="absolute top-1/2 z-[5] grid h-6 w-6 -translate-x-1/2 -translate-y-1/2 place-items-center focus-visible:ring-2 ring-cyan" style={{ left: mark.x }}>
+    <span aria-hidden className="block h-2.5 w-2.5 rotate-45 bg-[#1C1F3A] shadow-[inset_0_0_0_1.5px_#5FD0F7]" />
+    {mark.entries.length > 1 && <span aria-hidden className="absolute -right-0.5 -top-0.5 grid h-3.5 min-w-3.5 place-items-center bg-tower px-0.5 font-display text-[9px] font-bold leading-none text-white">{mark.entries.length}</span>}
+  </button>
+}
+
 export default function Timeline() {
-  const now = useNow(), list = useStreams()
+  const now = useNow(), list = useStreams(), people = usePeople(), eventEntries = useEventEntries()
   useEffect(() => { document.title = pageTitle('Timeline') }, [])
   const [st, setSt] = useState<St>(() => readUrl(Date.now()))
   const set = useCallback((p: Partial<St>) => setSt(s => ({ ...s, ...p })), [])
   useEffect(() => writeUrl(st), [st])
   const [tip, setTipRaw] = useState<{ s: Bar; x: number; y: number } | null>(null), [tipOpen, setTipOpen] = useState(false)
+  const [evTip, setEvTip] = useState<{ mark: TimelineEventMark; x: number; y: number } | null>(null), [evOpen, setEvOpen] = useState(false)
   // Tooltip: opens on hover (pointer) / tap (touch) / focus; hover hides ~140ms after the pointer leaves both the bar and
   // the tooltip (moving into the tooltip cancels it). Fades 150ms; prefers-reduced-motion skips the fade.
-  const tipT = useRef(0), tipT2 = useRef(0)
+  const tipT = useRef(0), tipT2 = useRef(0), evT = useRef(0), evT2 = useRef(0)
+  const fadeOut = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 160
+  const dismissEvent = () => { clearTimeout(evT.current); clearTimeout(evT2.current); setEvOpen(false); setEvTip(null) }
   const setTip = useCallback((t: { s: Bar; x: number; y: number } | null, delay = 0) => {
     clearTimeout(tipT.current); clearTimeout(tipT2.current)
     if (t) { setTipRaw(t); requestAnimationFrame(() => setTipOpen(true)); return }
-    tipT.current = window.setTimeout(() => { setTipOpen(false); tipT2.current = window.setTimeout(() => setTipRaw(null), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 160) }, delay) }, [])
+    tipT.current = window.setTimeout(() => { setTipOpen(false); tipT2.current = window.setTimeout(() => setTipRaw(null), fadeOut()) }, delay) }, [])
   const keepTip = () => { clearTimeout(tipT.current); clearTimeout(tipT2.current); setTipOpen(true) }
+  const closeEvent = useCallback((delay = 0) => {
+    clearTimeout(evT.current); clearTimeout(evT2.current)
+    evT.current = window.setTimeout(() => { setEvOpen(false); evT2.current = window.setTimeout(() => setEvTip(null), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 160) }, delay)
+  }, [])
+  const openEvent = useCallback((mark: TimelineEventMark, x: number, y: number) => {
+    clearTimeout(tipT.current); clearTimeout(tipT2.current); setTipOpen(false); setTipRaw(null)
+    clearTimeout(evT.current); clearTimeout(evT2.current); setEvTip({ mark, x, y }); requestAnimationFrame(() => setEvOpen(true))
+  }, [])
+  const keepEvent = () => { clearTimeout(evT.current); clearTimeout(evT2.current); setEvOpen(true) }
+  const skipEvFocus = useRef(false)
   const scRef = useRef<HTMLDivElement>(null), [wrapRef, wrapW] = useWidth<HTMLDivElement>()
   const [scroll, setScroll] = useState({ x: 0, y: 0, h: 800 })
   const LW = wrapW && wrapW < 640 ? 112 : 208
@@ -93,6 +188,12 @@ export default function Timeline() {
   const groups = useMemo(() => { const c = new Map<string, number>(); for (const l of lanesAll) if (matchQ(l)) c.set(l.group, (c.get(l.group) ?? 0) + 1); return [...c].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])) }, [lanesAll, qn]) // eslint-disable-line
   const lanes = useMemo(() => lanesAll.filter(l => matchQ(l) && (st.g === 'All' || l.group === st.g)), [lanesAll, qn, st.g]) // eslint-disable-line
   const dayCount = useMemo(() => Array.from({ length: DAYS }, (_, i) => new Set(all.filter(s => s.is_districtv && s.a < EV + (i + 1) * DAY && s.b > EV + i * DAY).map(s => s.pid)).size), [all])
+  const marksByLane = useMemo(() => {
+    const marks = st.ev ? placeTimelineEvents({ entries: eventEntries ?? [], people, laneIds: lanes.map(l => l.pid), t0, t1, xOf: t => (clamp(t, t0, t1) - t0) / H * pph }) : []
+    const by = new Map<string, TimelineEventMark[]>()
+    for (const m of marks) { const list = by.get(m.pid) ?? []; list.push(m); by.set(m.pid, list) }
+    return by
+  }, [st.ev, eventEntries, people, lanes, t0, t1, pph])
 
   // Zoom, anchored on a viewport x (px from the scroller's left edge); default anchor = centre of the track area
   const pending = useRef<{ t: number; ax: number } | null>(null)
@@ -120,7 +221,7 @@ export default function Timeline() {
     el.scrollLeft = st.view === 'all' || (now > t0 && now < t1 && z > 1) ? Math.max(0, X(now) - (el.clientWidth - LW) * 0.7) : 0 }, [st.view, st.day, wrapW, list === null]) // eslint-disable-line
 
   // Visible window (virtualised rows + ticks)
-  const onScroll = () => { const el = scRef.current; if (el) setScroll({ x: el.scrollLeft, y: el.scrollTop, h: el.clientHeight }); if (tip) setTip(null) }
+  const onScroll = () => { const el = scRef.current; if (el) setScroll({ x: el.scrollLeft, y: el.scrollTop, h: el.clientHeight }); if (tip) setTip(null); if (evTip) closeEvent(0) }
   const r0 = Math.max(0, Math.floor((scroll.y - AXIS) / RH) - 8), r1 = Math.min(lanes.length, Math.ceil((scroll.y + scroll.h) / RH) + 8)
   const vx0 = scroll.x - 200, vx1 = scroll.x + (wrapW || 1440) + 200
   const step = STEPS.find(s => s / H * pph >= 64) ?? DAY
@@ -129,8 +230,9 @@ export default function Timeline() {
   const minor = step >= DAY ? 6 * H : step <= H ? step : H // gridline spacing
   const gridBg = `repeating-linear-gradient(90deg, rgba(26,33,96,.07) 0 1px, transparent 1px ${minor / H * pph}px)`
 
-  const showTip = (s: Bar, e: React.MouseEvent | React.PointerEvent, el: HTMLElement) => { const r = el.getBoundingClientRect(); setTip({ s, x: e.clientX || r.left + r.width / 2, y: r.bottom }) }
-  useEffect(() => { const h = (e: MouseEvent) => { if (!(e.target as HTMLElement).closest('[data-testid="tip"],[data-bar]')) setTip(null) }; document.addEventListener('click', h); return () => document.removeEventListener('click', h) }, [])
+  const showTip = (s: Bar, e: React.MouseEvent | React.PointerEvent, el: HTMLElement) => { if (evOpen) return; const r = el.getBoundingClientRect(); setTip({ s, x: e.clientX || r.left + r.width / 2, y: r.bottom }) }
+  useEffect(() => { if (!st.ev) dismissEvent() }, [st.ev]) // eslint-disable-line
+  useEffect(() => { const h = (e: MouseEvent) => { const n = e.target as HTMLElement; if (!n.closest('[data-testid="tip"],[data-bar]')) setTip(null); if (!n.closest('#event-tip,[data-event]')) closeEvent(0) }; document.addEventListener('click', h); return () => document.removeEventListener('click', h) }, [closeEvent])
   const hover = typeof matchMedia !== 'undefined' && matchMedia('(hover:hover)').matches
   const curDay = dayOf(now), nowIn = now > t0 && now < t1
   const zBtn = 'grid place-items-center w-8 h-8 bg-white text-tower outline-chip hover:bg-cyan hover:text-ink disabled:opacity-35 disabled:pointer-events-none'
@@ -160,10 +262,13 @@ export default function Timeline() {
       </div>
 
       {!list ? <div role="status" aria-label="Loading" className="mt-10 grid place-items-center text-tower"><CircleNotch size={28} weight="bold" className="animate-spin" /></div> : <>
-      <div data-testid="zoom-bar" className="mt-3 flex justify-end gap-1" role="group" aria-label="Zoom">
-        <button data-testid="zoom-out" aria-label="Zoom out" title="Zoom out (-)" disabled={z <= 1.001} onClick={() => zoomTo(z / 1.5)} className={zBtn}><MagnifyingGlassMinus size={16} weight="bold" /></button>
-        <button data-testid="zoom-reset" aria-label="Reset zoom" title="Reset zoom (0)" disabled={z <= 1.001} onClick={() => zoomTo(1)} className={zBtn}><ArrowsCounterClockwise size={16} weight="bold" /></button>
-        <button data-testid="zoom-in" aria-label="Zoom in" title="Zoom in (+)" disabled={z >= zMax - 0.001} onClick={() => zoomTo(z * 1.5)} className={zBtn}><MagnifyingGlassPlus size={16} weight="bold" /></button>
+      <div data-testid="zoom-bar" className="mt-3 flex items-center justify-between gap-2">
+        <button type="button" data-testid="events-toggle" aria-pressed={st.ev} onClick={() => set({ ev: !st.ev })} className={chip(st.ev) + ' shrink-0'}>Events</button>
+        <div role="group" aria-label="Zoom" className="flex shrink-0 gap-1">
+          <button data-testid="zoom-out" aria-label="Zoom out" title="Zoom out (-)" disabled={z <= 1.001} onClick={() => zoomTo(z / 1.5)} className={zBtn}><MagnifyingGlassMinus size={16} weight="bold" /></button>
+          <button data-testid="zoom-reset" aria-label="Reset zoom" title="Reset zoom (0)" disabled={z <= 1.001} onClick={() => zoomTo(1)} className={zBtn}><ArrowsCounterClockwise size={16} weight="bold" /></button>
+          <button data-testid="zoom-in" aria-label="Zoom in" title="Zoom in (+)" disabled={z >= zMax - 0.001} onClick={() => zoomTo(z * 1.5)} className={zBtn}><MagnifyingGlassPlus size={16} weight="bold" /></button>
+        </div>
       </div>
       <div ref={scRef} data-testid="scroller" data-z={z.toFixed(3)} data-pph={pph.toFixed(2)} data-step={step / 6e4} tabIndex={0} aria-label="Stream timeline, ctrl+scroll or pinch to zoom" onScroll={onScroll}
         className="mt-1.5 relative overflow-auto overscroll-x-contain bg-paper outline-card focus:outline-none" style={{ height: Math.min(AXIS + lanes.length * RH + 14, Math.max(360, (typeof innerHeight === 'number' ? innerHeight : 900) - 140)), touchAction: 'pan-x pan-y' }}>
@@ -190,6 +295,7 @@ export default function Timeline() {
                     className={`absolute top-[7px] h-[26px] flex items-center gap-1 px-1.5 overflow-hidden whitespace-nowrap font-display font-bold text-[11px] tabular-nums shadow-[inset_0_0_0_1.5px_var(--color-ink)] ${live ? 'bg-[#FF0033] text-white' : 'bg-cyan text-ink hover:bg-ice'}`} style={{ left: x, width: w, paddingLeft: 6 + pad }}>
                     {w > 22 && (s.platform === 'Twitch' ? <TwitchLogo size={12} weight="fill" className="shrink-0" data-testid="bar-twitch" /> : live && <Broadcast size={12} weight="fill" className="shrink-0" />)}{w - pad > 74 && <span>{hm(s.a)} · {fmtDur(Math.round((s.b - s.a) / 1000))}</span>}{w - pad > 260 && s.title && <span className="font-body font-semibold opacity-70 truncate">{s.title}</span>}
                   </a> })}
+                {st.ev && (marksByLane.get(l.pid) ?? []).filter(m => m.x >= vx0 - LW - 24 && m.x <= vx1 + 24).map(m => <EventMark key={m.key} mark={m} vtuber={l.vtuber} hover={hover} open={evTip?.mark.key === m.key && evOpen} skipFocus={skipEvFocus} onOpen={(x, y) => openEvent(m, x, y)} onClose={closeEvent} />)}
               </div>
             </div> })}
         </div>
@@ -198,10 +304,12 @@ export default function Timeline() {
       <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-ink/65">
         <span className="inline-flex items-center gap-1.5"><i className="inline-block w-3.5 h-2.5 bg-cyan shadow-[inset_0_0_0_1.5px_var(--color-ink)]" />Ended, opens the VOD</span>
         <span className="inline-flex items-center gap-1.5"><i className="inline-block w-3.5 h-2.5 bg-[#FF0033] shadow-[inset_0_0_0_1.5px_var(--color-ink)]" />Live now</span>
+        {st.ev && <span className="inline-flex items-center gap-1.5"><i aria-hidden className="inline-block h-2.5 w-2.5 rotate-45 bg-[#1C1F3A] shadow-[inset_0_0_0_1.5px_#5FD0F7]" />Event log</span>}
         <span className="inline-flex items-center gap-1.5"><MagnifyingGlassPlus size={13} weight="bold" className="text-tower" />Ctrl + scroll or pinch to zoom</span>
         <span>Stream data from <a href="https://holodex.net" target="_blank" rel="noreferrer" className="underline">Holodex</a> &amp; <a href="https://www.twitch.tv" target="_blank" rel="noreferrer" className="underline">Twitch</a></span>
       </div></>}
     </main>
     {tip && <Tip s={tip.s} x={tip.x} y={tip.y} open={tipOpen} enter={() => hover && keepTip()} leave={() => hover && setTip(null, 140)} />}
+    {evTip && <EventTip mark={evTip.mark} x={evTip.x} y={evTip.y} open={evOpen} enter={() => hover && keepEvent()} leave={() => hover && closeEvent(280)} escape={() => { skipEvFocus.current = true; closeEvent(0); document.querySelector<HTMLElement>(`[data-event="${CSS.escape(evTip.mark.key)}"]`)?.focus() }} />}
   </div>
 }
