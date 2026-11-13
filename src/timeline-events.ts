@@ -29,6 +29,12 @@ export type TimelineEventMark = { key: string; pid: string; x: number; t: number
 
 export const eventKindLabel = (kind: string) => KIND[kind] ?? 'Event'
 
+export const eventMarkIcon = (entries: { kind: string }[]) => {
+  const kinds = [...new Set(entries.map(e => e.kind))]
+  if (kinds.length !== 1) return 'mixed'
+  return kinds[0] in KIND ? kinds[0] : 'event'
+}
+
 export const eventMarkLabel = (vtuber: string, entries: { kind: string; summary: string }[]) => {
   const body = entries.map(e => `${eventKindLabel(e.kind)}, ${e.summary}`).join('. ')
   return entries.length === 1 ? `${vtuber}, ${body}` : `${vtuber}, ${entries.length} events. ${body}`

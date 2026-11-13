@@ -1,6 +1,6 @@
 // Event log markers on the timeline: which VTuber row, and where along the time axis.
 // node --experimental-strip-types scripts/timeline-events-test.mjs
-import { placeTimelineEvents, eventKindLabel, eventMarkLabel, CLUSTER_PX } from '../src/timeline-events.ts'
+import { placeTimelineEvents, eventKindLabel, eventMarkIcon, eventMarkLabel, CLUSTER_PX } from '../src/timeline-events.ts'
 
 let fail = 0
 const ok = (label, cond, extra = '') => {
@@ -33,6 +33,8 @@ const place = (entries, over = {}) => placeTimelineEvents({ entries, people, lan
 const byPid = marks => Object.fromEntries(marks.map(m => [m.pid + ':' + m.entries.map(e => e.id).join('+'), m]))
 
 ok('kind labels are the event log text', eventKindLabel('promotion') === 'Promotion' && eventKindLabel('role_change') === 'Role change' && eventKindLabel('event') === 'Event' && eventKindLabel('rp') === 'RP development' && eventKindLabel('other') === 'Event')
+ok('one event keeps its type icon', eventMarkIcon([{ kind: 'promotion' }]) === 'promotion' && eventMarkIcon([{ kind: 'role_change' }]) === 'role_change' && eventMarkIcon([{ kind: 'event' }]) === 'event' && eventMarkIcon([{ kind: 'rp' }]) === 'rp')
+ok('a repeated type keeps that icon and a mix uses the stack icon', eventMarkIcon([{ kind: 'rp' }, { kind: 'rp' }]) === 'rp' && eventMarkIcon([{ kind: 'role_change' }, { kind: 'event' }]) === 'mixed' && eventMarkIcon([{ kind: 'nope' }]) === 'event')
 ok('mark label names the VTuber, the type, and the summary', eventMarkLabel('Finana Ryugu', [{ kind: 'role_change', summary: 'Finana Ryugu promoted to Officer' }]) === 'Finana Ryugu, Role change, Finana Ryugu promoted to Officer')
 ok('cluster label counts events', eventMarkLabel('CROC', [{ kind: 'rp', summary: 'One' }, { kind: 'event', summary: 'Two' }]) === 'CROC, 2 events. RP development, One. Event, Two')
 ok('labels do not say streamer or name the model', !/streamer|grok|\u2014/i.test(eventMarkLabel('Finana Ryugu', [{ kind: 'event', summary: 'A post' }])))

@@ -3,10 +3,10 @@
 // URL state: view=all (default: day), day=1..12, z=zoom multiple of "fit to width", q, g, ev=0 hides events.
 // Only DistrictV-matched streams are shown (legacy dv param is dropped).
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Broadcast, Play, ArrowSquareOut, Clock, Users, MagnifyingGlassPlus, MagnifyingGlassMinus, ArrowsCounterClockwise, CalendarBlank, GlobeHemisphereWest, CircleNotch, TwitchLogo } from '@phosphor-icons/react'
+import { Broadcast, Play, ArrowSquareOut, Clock, Users, MagnifyingGlassPlus, MagnifyingGlassMinus, ArrowsCounterClockwise, CalendarBlank, GlobeHemisphereWest, CircleNotch, TwitchLogo, Medal, IdentificationBadge, Flag, BookOpen, Stack } from '@phosphor-icons/react'
 import { ChipScroller, SearchBox, SiteNav, chip } from './App'
 import { pageTitle } from './site'
-import { eventKindLabel, eventMarkLabel, placeTimelineEvents, type CastPerson, type LogEntry, type TimelineEventMark } from './timeline-events'
+import { eventKindLabel, eventMarkIcon, eventMarkLabel, placeTimelineEvents, type CastPerson, type LogEntry, type TimelineEventMark } from './timeline-events'
 
 type S = { id: string; pid: string; vtuber: string | null; character: string | null; group: string | null; avatar: string | null; platform: string; title: string | null; url: string; start: string; end: string | null; duration: number | null; peak: number | null; status: 'live' | 'ended'; is_districtv: boolean; matched_by: string | null }
 type Bar = S & { a: number; b: number }
@@ -101,6 +101,12 @@ function Tip({ s, x, y, open, enter, leave }: { s: Bar; x: number; y: number; op
 }
 
 const eventWhen = (t: number) => tzLabel === 'UTC+0' ? `${md(t)} ${hm(t)} ${tzLabel}` : `${md(t)} ${hm(t)} ${tzLabel} · ${new Date(t).toISOString().slice(11, 16)} UTC`
+const MARK_ICON = { promotion: Medal, role_change: IdentificationBadge, event: Flag, rp: BookOpen, mixed: Stack }
+const pin = 'grid place-items-center bg-ink text-white shadow-[0_0_0_1.5px_#fff,0_0_0_3px_var(--color-ink)]'
+function MarkGlyph({ kind, size }: { kind: string; size: number }) {
+  const Icon = MARK_ICON[kind as keyof typeof MARK_ICON] ?? Flag
+  return <Icon size={size} weight="fill" />
+}
 function EventTip({ mark, x, y, open, enter, leave, escape }: { mark: TimelineEventMark; x: number; y: number; open: boolean; enter: () => void; leave: () => void; escape: () => void }) {
   const ref = useRef<HTMLDivElement>(null), [pos, setPos] = useState({ left: x, top: y + 14 })
   useLayoutEffect(() => { const h = ref.current?.offsetHeight ?? 0, w = ref.current?.offsetWidth ?? 300; setPos({ left: clamp(x - w / 2, 8, innerWidth - w - 12), top: y + h + 16 > innerHeight ? Math.max(8, y - h - 12) : y + 14 }) }, [x, y, mark.key])
@@ -123,7 +129,8 @@ function EventTip({ mark, x, y, open, enter, leave, escape }: { mark: TimelineEv
 function EventMark({ mark, vtuber, hover, open, skipFocus, onOpen, onClose }: { mark: TimelineEventMark; vtuber: string; hover: boolean; open: boolean; skipFocus: React.RefObject<boolean>; onOpen: (x: number, y: number) => void; onClose: (delay?: number) => void }) {
   const show = (el: HTMLElement, clientX?: number) => { const r = el.getBoundingClientRect(); onOpen(clientX || r.left + r.width / 2, r.bottom) }
   const utc = new Date(mark.t).toISOString().slice(11, 16)
-  return <button type="button" data-event={mark.key} data-event-pid={mark.pid} data-count={mark.entries.length} data-at={mark.t} data-x={mark.x}
+  const icon = eventMarkIcon(mark.entries)
+  return <button type="button" data-event={mark.key} data-event-pid={mark.pid} data-kind={icon} data-count={mark.entries.length} data-at={mark.t} data-x={mark.x}
     aria-label={`${eventMarkLabel(vtuber, mark.entries)}, ${utc} UTC`} aria-haspopup="dialog" aria-expanded={open} aria-controls="event-tip"
     onMouseEnter={e => hover && show(e.currentTarget, e.clientX)} onMouseLeave={() => hover && onClose(280)}
     onFocus={e => { if (skipFocus.current) { skipFocus.current = false; return } show(e.currentTarget) }}
@@ -133,9 +140,9 @@ function EventMark({ mark, vtuber, hover, open, skipFocus, onOpen, onClose }: { 
       if (e.key === 'Escape') { e.preventDefault(); onClose(0); return }
       if (e.key === 'Tab' && !e.shiftKey && open) { const link = document.getElementById('event-tip')?.querySelector('a'); if (link instanceof HTMLElement) { e.preventDefault(); link.focus() } }
     }}
-    className="absolute top-1/2 z-[5] grid h-6 w-6 -translate-x-1/2 -translate-y-1/2 place-items-center focus-visible:ring-2 ring-cyan" style={{ left: mark.x }}>
-    <span aria-hidden className="block h-2.5 w-2.5 rotate-45 bg-[#1C1F3A] shadow-[inset_0_0_0_1.5px_#5FD0F7]" />
-    {mark.entries.length > 1 && <span aria-hidden className="absolute -right-0.5 -top-0.5 grid h-3.5 min-w-3.5 place-items-center bg-tower px-0.5 font-display text-[9px] font-bold leading-none text-white">{mark.entries.length}</span>}
+    className="absolute top-1/2 z-[5] grid h-7 w-7 -translate-x-1/2 -translate-y-1/2 place-items-center focus-visible:ring-2 ring-cyan" style={{ left: mark.x }}>
+    <span aria-hidden className={`${pin} h-5 w-5`}><MarkGlyph kind={icon} size={14} /></span>
+    {mark.entries.length > 1 && <span aria-hidden className="absolute -right-0.5 -top-0.5 grid h-3.5 min-w-3.5 place-items-center bg-cyan px-0.5 font-display text-[9px] font-bold leading-none text-ink shadow-[0_0_0_1px_var(--color-ink)]">{mark.entries.length}</span>}
   </button>
 }
 
@@ -295,7 +302,7 @@ export default function Timeline() {
                     className={`absolute top-[7px] h-[26px] flex items-center gap-1 px-1.5 overflow-hidden whitespace-nowrap font-display font-bold text-[11px] tabular-nums shadow-[inset_0_0_0_1.5px_var(--color-ink)] ${live ? 'bg-[#FF0033] text-white' : 'bg-cyan text-ink hover:bg-ice'}`} style={{ left: x, width: w, paddingLeft: 6 + pad }}>
                     {w > 22 && (s.platform === 'Twitch' ? <TwitchLogo size={12} weight="fill" className="shrink-0" data-testid="bar-twitch" /> : live && <Broadcast size={12} weight="fill" className="shrink-0" />)}{w - pad > 74 && <span>{hm(s.a)} · {fmtDur(Math.round((s.b - s.a) / 1000))}</span>}{w - pad > 260 && s.title && <span className="font-body font-semibold opacity-70 truncate">{s.title}</span>}
                   </a> })}
-                {st.ev && (marksByLane.get(l.pid) ?? []).filter(m => m.x >= vx0 - LW - 24 && m.x <= vx1 + 24).map(m => <EventMark key={m.key} mark={m} vtuber={l.vtuber} hover={hover} open={evTip?.mark.key === m.key && evOpen} skipFocus={skipEvFocus} onOpen={(x, y) => openEvent(m, x, y)} onClose={closeEvent} />)}
+                {st.ev && (marksByLane.get(l.pid) ?? []).filter(m => m.x >= vx0 - LW - 32 && m.x <= vx1 + 32).map(m => <EventMark key={m.key} mark={m} vtuber={l.vtuber} hover={hover} open={evTip?.mark.key === m.key && evOpen} skipFocus={skipEvFocus} onOpen={(x, y) => openEvent(m, x, y)} onClose={closeEvent} />)}
               </div>
             </div> })}
         </div>
@@ -304,7 +311,7 @@ export default function Timeline() {
       <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-ink/65">
         <span className="inline-flex items-center gap-1.5"><i className="inline-block w-3.5 h-2.5 bg-cyan shadow-[inset_0_0_0_1.5px_var(--color-ink)]" />Ended, opens the VOD</span>
         <span className="inline-flex items-center gap-1.5"><i className="inline-block w-3.5 h-2.5 bg-[#FF0033] shadow-[inset_0_0_0_1.5px_var(--color-ink)]" />Live now</span>
-        {st.ev && <span className="inline-flex items-center gap-1.5"><i aria-hidden className="inline-block h-2.5 w-2.5 rotate-45 bg-[#1C1F3A] shadow-[inset_0_0_0_1.5px_#5FD0F7]" />Event log</span>}
+        {st.ev && ([['promotion', 'Promotion'], ['role_change', 'Role change'], ['event', 'Event'], ['rp', 'RP development']] as const).map(([k, label]) => <span key={k} className="inline-flex items-center gap-1.5"><span aria-hidden className={`${pin} h-4 w-4`}><MarkGlyph kind={k} size={11} /></span>{label}</span>)}
         <span className="inline-flex items-center gap-1.5"><MagnifyingGlassPlus size={13} weight="bold" className="text-tower" />Ctrl + scroll or pinch to zoom</span>
         <span>Stream data from <a href="https://holodex.net" target="_blank" rel="noreferrer" className="underline">Holodex</a> &amp; <a href="https://www.twitch.tv" target="_blank" rel="noreferrer" className="underline">Twitch</a></span>
       </div></>}

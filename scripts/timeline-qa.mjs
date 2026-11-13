@@ -235,11 +235,12 @@ await run('event marks', { viewport: { width: 1440, height: 900 } }, async page 
   const expectX = (Date.parse('2026-11-04T04:00:00Z') - Date.parse('2026-11-03T23:00:00Z')) / 36e5 * pph
   ok('event marks: stamp sits on the post time', Math.abs(x - expectX) < 1, [x, expectX])
   ok('event marks: pointer cursor', await page.locator('[data-event-pid="finana-ryugu"]').evaluate(el => getComputedStyle(el).cursor) === 'pointer')
+  ok('event marks: type icon on the stamp, stack icon on a mix', await page.locator('[data-event-pid="lan-philia"][data-kind="rp"] svg').count() === 1 && await page.locator('[data-event-pid="finana-ryugu"][data-kind="mixed"] svg').count() === 1)
   const mark = page.locator('[data-event-pid="finana-ryugu"]')
   await mark.hover(); await page.waitForTimeout(250)
   const tip = page.getByTestId('event-tip')
   const text = await tip.evaluate(el => el.textContent || '')
-  ok('event popover: summaries, text type, source, event log, disclaimer', await tip.getAttribute('data-state') === 'open' && text.includes('Finana Ryugu promoted to Officer') && text.includes('Clover Field files a report') && text.includes('Role change') && text.includes('Event log') && text.includes('Generated summaries may be inaccurate.') && !/grok|streamer|\u2014/i.test(text))
+  ok('event popover: summaries, text type, source, event log, disclaimer', await tip.getAttribute('data-state') === 'open' && text.includes('Finana Ryugu promoted to Officer') && text.includes('Clover Field files a report') && text.includes('Role change') && text.includes('Event log') && text.includes('Generated summaries may be inaccurate.') && !/grok|streamer|\u2014/i.test(text) && await tip.locator('svg').count() === 0)
   ok('event popover: source link and on-screen', (await tip.locator('a[href="https://x.com/FinanaRyugu/status/x:e1"]').count()) === 1 && await tip.evaluate(el => { const r = el.getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1 && r.top >= -1 }))
   const box = await tip.boundingBox(); await page.mouse.move(box.x + 24, box.y + 24, { steps: 4 }); await page.waitForTimeout(400)
   ok('event popover: moving into it keeps it open', await tip.getAttribute('data-state') === 'open')
