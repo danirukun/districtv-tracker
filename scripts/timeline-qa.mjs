@@ -266,4 +266,16 @@ await run('event marks touch', { ...devices['iPhone 13'], viewport: { width: 390
   await page.locator('h1').tap(); await page.waitForTimeout(500)
   ok('event touch: tap away closes', await page.getByTestId('event-tip').count() === 0)
 })
+// All-days headers: a phone packs ~10 days into the track. Master shows "Day N" plus a date on every column and they overlap.
+for (const [w, dev, compact] of [[390, { ...devices['iPhone 13'], viewport: { width: 390, height: 844 } }, true], [1440, { viewport: { width: 1440, height: 900 } }, false]]) await run(`day heads ${w}`, dev, async page => {
+  await page.clock.setFixedTime('2026-11-13T18:00:00Z')
+  await page.load('?view=all')
+  const marks = page.locator('[data-day-mark]')
+  const texts = (await marks.allTextContents()).map(t => t.trim())
+  const boxes = await marks.evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(); return { x: r.x, r: r.right, t: e.textContent.trim() } }).sort((a, b) => a.x - b.x))
+  const overlap = boxes.some((b, i) => i && b.x < boxes[i - 1].r - 1)
+  ok(`day heads ${w}: ${compact ? 'D1 style, no overlap' : 'Day N on desktop'}`, texts.length > 3 && texts.every(t => compact ? /^D\d+$/.test(t) : /^Day \d+$/.test(t)) && !overlap, texts.slice(0, 6))
+  const ticks = await page.locator('[data-tick]').allTextContents()
+  ok(`day heads ${w}: ${compact ? 'date row hidden' : 'date row kept'}`, compact ? !ticks.some(t => /[A-Za-z]/.test(t)) : ticks.some(t => /[A-Za-z]/.test(t)), ticks.slice(0, 4))
+})
 await b.close(); console.log(rows.join('\n')); console.log(fail ? `\n${fail} failed` : '\nall passed'); process.exit(fail ? 1 : 0)

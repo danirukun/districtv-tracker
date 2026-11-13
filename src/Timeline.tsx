@@ -232,6 +232,8 @@ export default function Timeline() {
   const r0 = Math.max(0, Math.floor((scroll.y - AXIS) / RH) - 8), r1 = Math.min(lanes.length, Math.ceil((scroll.y + scroll.h) / RH) + 8)
   const vx0 = scroll.x - 200, vx1 = scroll.x + (wrapW || 1440) + 200
   const step = STEPS.find(s => s / H * pph >= 64) ?? DAY
+  const dayPx = DAY / H * pph
+  const compactDays = dayPx < 56
   const ticks: number[] = []; for (let t = t0 + Math.max(0, Math.floor(vx0 / pph * H / step)) * step; t <= t1 && X(t) <= vx1; t += step) ticks.push(t)
   const bounds = Array.from({ length: DAYS + 1 }, (_, i) => EV + i * DAY).filter(t => t > t0 && t < t1)
   const minor = step >= DAY ? 6 * H : step <= H ? step : H // gridline spacing
@@ -283,8 +285,8 @@ export default function Timeline() {
           <div className="sticky top-0 z-20 flex bg-paper border-b-2 border-ink" style={{ height: AXIS, width: LW + trackW }}>
             <div className="sticky left-0 z-10 shrink-0 bg-paper border-r-2 border-ink flex items-end pb-1.5 pl-2.5 label text-ink/70" style={{ width: LW }}>{st.view === 'day' ? `Day ${st.day}${LW > 150 ? ' · ' + md(t0) : ''}` : 'Days 1 – ' + dayOf(t1 - 1)}</div>
             <div data-testid="axis" className="relative" style={{ width: trackW }}>
-              {ticks.filter(t => X(t) - scroll.x > 18 && X(t) < trackW - 16).map(t => <span key={t} data-tick={t} className="absolute bottom-1 -translate-x-1/2 font-display font-bold text-[11px] text-tower tabular-nums whitespace-nowrap" style={{ left: X(t) }}>{step >= DAY ? md(t) : hm(t)}</span>)}
-              {bounds.map(t => <span key={'d' + t} data-day-mark={dayOf(t)} className="absolute top-0.5 translate-x-1 label text-[9px] bg-tower text-white px-1" style={{ left: X(t) }}>Day {dayOf(t)}</span>)}
+              {ticks.filter(t => X(t) - scroll.x > 18 && X(t) < trackW - 16 && !(compactDays && step >= DAY)).map(t => <span key={t} data-tick={t} className="absolute bottom-1 -translate-x-1/2 font-display font-bold text-[11px] text-tower tabular-nums whitespace-nowrap" style={{ left: X(t) }}>{step >= DAY ? md(t) : hm(t)}</span>)}
+              {bounds.map(t => <span key={'d' + t} data-day-mark={dayOf(t)} className={compactDays ? 'absolute top-1/2 -translate-y-1/2 font-display font-bold text-[10px] leading-none bg-tower text-white px-0.5' : 'absolute top-0.5 translate-x-1 label text-[9px] bg-tower text-white px-1'} style={{ left: X(t) }}>{compactDays ? `D${dayOf(t)}` : `Day ${dayOf(t)}`}</span>)}
             </div>
           </div>
           {bounds.map(t => <div key={'b' + t} aria-hidden className="absolute bottom-0 w-0.5 bg-tower/45 z-[1] pointer-events-none" style={{ left: LW + X(t), top: AXIS }} />)}
